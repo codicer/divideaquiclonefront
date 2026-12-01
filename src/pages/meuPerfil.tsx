@@ -1,4 +1,4 @@
-﻿import { FaPen } from "react-icons/fa";
+import { FaPen } from "react-icons/fa";
 import { useAuth } from "../hooks/useAuth";
 import LogoBranco from "../assets/Icons/logo1Branca.png";
 import "../css/meuPerfil.css";
@@ -43,7 +43,7 @@ export function MeuPerfil() {
   const [senhaDefinida, setSenhaDefinida] = useState(false);
   const regexSenha =
     /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_])[A-Za-z\d@$!%*?&_]{8,}$/;
-  const regexNome = /^[A-Za-zÃ€-Ã–Ã˜-Ã¶Ã¸-Ã¿\s]+$/;
+  const regexNome = /^[\\p{L}\\s]+$/u;
   const regexTelefone = /^\(\d{2}\)\s\d{5}-\d{4}$/;
 
   useEffect(() => {
@@ -65,7 +65,7 @@ export function MeuPerfil() {
       );
 
       if (!resposta.ok) {
-        throw new Error("Erro ao buscar dados do usuÃ¡rio.");
+        throw new Error("Erro ao buscar dados do usuário.");
       }
 
       const usu_prf = await resposta.json();
@@ -74,7 +74,7 @@ export function MeuPerfil() {
         setPerfilusu(usu_prf);
       }
     } catch (erro) {
-      console.error("Erro ao buscar usuÃ¡rio:", erro);
+      console.error("Erro ao buscar usuário:", erro);
     }
   };
 
@@ -89,7 +89,7 @@ export function MeuPerfil() {
     const parts = name?.trim().split(/\s+/).filter(Boolean) ?? [];
 
     if (!parts.length) {
-      return "UsuÃ¡rio";
+      return "Usuário";
     }
 
     return parts[0];
@@ -119,13 +119,13 @@ export function MeuPerfil() {
       showLoaderOnConfirm: true,
       inputValidator: (valor) => {
         const v = valor.trim();
-        if (!v) return "VocÃª precisa preencher todos os campos.";
+        if (!v) return "Você precisa preencher todos os campos.";
 
         if (campo === "usu_nome" && !regexNome.test(v)) {
-          return "Digite um nome vÃ¡lido.";
+          return "Digite um nome válido.";
         }
         if (campo === "usu_telefone" && !regexTelefone.test(v)) {
-          return "Digite um telefone vÃ¡lido.";
+          return "Digite um telefone válido.";
         }
         return null;
       },
@@ -168,7 +168,7 @@ export function MeuPerfil() {
 
     const result = await Swal.fire({
       title: "Criar sua senha",
-      text: "Sua conta entrou pelo Google e ainda nÃ£o tem uma senha.",
+      text: "Sua conta entrou pelo Google e ainda não tem uma senha.",
       html: `
       <input id="novaSenha" type="password" class="swal2-input" placeholder="Nova senha">
       <input id="confirmaSenha" type="password" class="swal2-input" placeholder="Confirmar a nova senha">
@@ -192,17 +192,17 @@ export function MeuPerfil() {
         ).value;
 
         if (!novaSenha || !confirmaSenha) {
-          Swal.showValidationMessage("VocÃª precisa preencher todos os campos.");
+          Swal.showValidationMessage("Você precisa preencher todos os campos.");
           return;
         }
         if (!regexSenha.test(novaSenha)) {
           Swal.showValidationMessage(
-            "A senha deve ter pelo menos 8 caracteres, uma letra maiÃºscula, um nÃºmero e um caractere especial.",
+            "A senha deve ter pelo menos 8 caracteres, uma letra maiúscula, um número e um caractere especial.",
           );
           return;
         }
         if (novaSenha !== confirmaSenha) {
-          Swal.showValidationMessage("As senhas nÃ£o sÃ£o iguais.");
+          Swal.showValidationMessage("As senhas não são iguais.");
           return;
         }
 
@@ -231,7 +231,7 @@ export function MeuPerfil() {
       Swal.fire({
         icon: "success",
         title: "Senha criada!",
-        text: "Agora vocÃª pode usar e-mail ou CPF com senha para entrar.",
+        text: "Agora você pode usar e-mail ou CPF com senha para entrar.",
         timer: 2500,
         showConfirmButton: false,
       });
@@ -241,8 +241,8 @@ export function MeuPerfil() {
   const editarSenha = async () => {
     if (!usuarioLogadoId) return;
 
-    // Contas criadas via Google nÃ£o tÃªm senha: abre o fluxo de "primeira senha",
-    // que nÃ£o pede a senha atual (ela nÃ£o existe ainda).
+    // Contas criadas via Google não têm senha: abre o fluxo de "primeira senha",
+    // que não pede a senha atual (ela não existe ainda).
     const temSenhaAtual = Boolean(perfilusu?.usu_senha) || senhaDefinida;
 
     if (!temSenhaAtual) {
@@ -279,17 +279,17 @@ export function MeuPerfil() {
         ).value;
 
         if (!senhaAtual || !novaSenha || !confirmaSenha) {
-          Swal.showValidationMessage("VocÃª precisa preencher todos os campos.");
+          Swal.showValidationMessage("Você precisa preencher todos os campos.");
           return;
         }
         if (!regexSenha.test(novaSenha)) {
           Swal.showValidationMessage(
-            "A senha deve ter pelo menos 8 caracteres, uma letra maiÃºscula, um nÃºmero e um caractere especial.",
+            "A senha deve ter pelo menos 8 caracteres, uma letra maiúscula, um número e um caractere especial.",
           );
           return;
         }
         if (novaSenha !== confirmaSenha) {
-          Swal.showValidationMessage("As senhas nÃ£o sÃ£o iguais.");
+          Swal.showValidationMessage("As senhas não são iguais.");
           return;
         }
 
@@ -348,7 +348,7 @@ export function MeuPerfil() {
       if (!["image/jpeg", "image/png", "image/webp"].includes(arquivo.type)) {
         await Swal.fire({
           icon: "warning",
-          title: "Formato invÃ¡lido!",
+          title: "Formato inválido!",
           text: "Selecione uma imagem JPEG, PNG ou WebP.",
         });
         return;
@@ -358,13 +358,13 @@ export function MeuPerfil() {
         await Swal.fire({
           icon: "warning",
           title: "Imagem muito grande!",
-          text: "A imagem deve ter no mÃ¡ximo 2 MB.",
+          text: "A imagem deve ter no máximo 2 MB.",
         });
         return;
       }
 
       if (!usuarioLogadoId) {
-        throw new Error("UsuÃ¡rio nÃ£o identificado.");
+        throw new Error("Usuário não identificado.");
       }
 
       const foto = await new Promise<string>((resolve, reject) => {
@@ -374,7 +374,7 @@ export function MeuPerfil() {
           if (typeof reader.result === "string") {
             resolve(reader.result);
           } else {
-            reject(new Error("NÃ£o foi possÃ­vel ler a imagem."));
+            reject(new Error("Não foi possível ler a imagem."));
           }
         };
 
@@ -382,7 +382,7 @@ export function MeuPerfil() {
         reader.readAsDataURL(arquivo);
       });
 
-      // Exibe o carregamento sem bloquear a execuÃ§Ã£o
+      // Exibe o carregamento sem bloquear a execução
       void Swal.fire({
         title: "Salvando foto...",
         text: "Aguarde um instante.",
@@ -410,7 +410,7 @@ export function MeuPerfil() {
         );
       }
 
-      // Atualiza a foto globalmente somente apÃ³s o sucesso
+      // Atualiza a foto globalmente somente após o sucesso
       updateUserPicture(foto);
 
       const fotoSalva =
@@ -434,7 +434,7 @@ export function MeuPerfil() {
 
       await Swal.fire({
         icon: "error",
-        title: "NÃ£o foi possÃ­vel salvar!",
+        title: "Não foi possível salvar!",
         text:
           erro instanceof Error ? erro.message : "Ocorreu um erro inesperado.",
         confirmButtonText: "Fechar",
@@ -459,7 +459,7 @@ export function MeuPerfil() {
         </div>
 
         <p className="ola-usuario">
-          OlÃ¡,{" "}
+          Olá,{" "}
           <span className="nome-usuario-color">
             {formatDisplayName(perfilusu?.usu_nome || user?.name)}
           </span>
@@ -479,7 +479,7 @@ export function MeuPerfil() {
             <img
               src={fotoPreview || perfilusu?.usu_foto || user?.picture}
               className="avatar-img"
-              alt={user?.name || "Foto do usuÃ¡rio"}
+              alt={user?.name || "Foto do usuário"}
             />
           ) : (
             <div className="avatar-fallback">
@@ -495,7 +495,7 @@ export function MeuPerfil() {
       <div className="context">
         <div className="perfil-card">
           <div className="form-group">
-            <label>Nome do UsuÃ¡rio:</label>
+            <label>Nome do Usuário:</label>
             <div className="input-wrapper" onClick={() => editarCampo("usu_nome", "nome")}>
               <input
                 type="text"
@@ -512,12 +512,12 @@ export function MeuPerfil() {
           </div>
 
           <div className="form-group">
-            <label>DescriÃ§Ã£o:</label>
-            <div className="input-wrapper" onClick={() => editarCampo("usu_descricao", "DescriÃ§Ã£o")}>
+            <label>Descrição:</label>
+            <div className="input-wrapper" onClick={() => editarCampo("usu_descricao", "Descrição")}>
               <input
                 type="text"
                 name="descricao"
-                placeholder="Escreva uma breve descriÃ§Ã£o sobre vocÃª."
+                placeholder="Escreva uma breve descrição sobre você."
                 value={perfilusu?.usu_descricao ?? ""}
                 readOnly
               />
@@ -562,7 +562,7 @@ export function MeuPerfil() {
           </div>
 
           <div className="form-group">
-            <label>NÃºmero de Telefone:</label>
+            <label>Número de Telefone:</label>
             <div className="input-wrapper"  onClick={() => editarCampo("usu_telefone", "telefone")}>
               <input
                 type="tel"

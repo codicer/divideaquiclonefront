@@ -1,4 +1,4 @@
-﻿import { type CSSProperties, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { Nav } from "../components/Nav";
@@ -143,7 +143,7 @@ const AvatarComFoto = ({
   className: string;
   alt: string;
 }) => {
-  // Se tem foto base64/data URL, usa direto; caso contrÃ¡rio usa DiceBear (png para preencher a bolinha)
+  // Se tem foto base64/data URL, usa direto; caso contrário usa DiceBear (png para preencher a bolinha)
   const avatarUrl = fotoBase64 && !fotoBase64.startsWith("http")
     ? fotoBase64
     : `https://api.dicebear.com/7.x/avataaars/png?seed=${encodeURIComponent(seed)}&backgroundColor=b6e3f4,c0aede,d1d4f9`;
@@ -196,25 +196,25 @@ const getGroupDescription = (leaderName: string, category: CategoryKey) => {
   const categoryLabel = getCategoryTitle(category === "streaming" ? "streaming" : category === "viagens" ? "viagem" : category === "despesas" ? "despesa" : "outros");
 
   if (category === "streaming") {
-    return `Grupo de ${categoryLabel.toLowerCase()} organizado por ${leaderName}, com divisÃ£o de custos e acesso compartilhado entre os participantes.`;
+    return `Grupo de ${categoryLabel.toLowerCase()} organizado por ${leaderName}, com divisão de custos e acesso compartilhado entre os participantes.`;
   }
 
   if (category === "viagens") {
-    return `Grupo de ${categoryLabel.toLowerCase()} organizado por ${leaderName}, com o custo compartilhado e a organizaÃ§Ã£o da viagem mais acessÃ­vel para todos.`;
+    return `Grupo de ${categoryLabel.toLowerCase()} organizado por ${leaderName}, com o custo compartilhado e a organização da viagem mais acessível para todos.`;
   }
 
   if (category === "despesas") {
-    return `Grupo de ${categoryLabel.toLowerCase()} organizado por ${leaderName}, com as despesas da casa distribuÃ­das de forma clara e equilibrada.`;
+    return `Grupo de ${categoryLabel.toLowerCase()} organizado por ${leaderName}, com as despesas da casa distribuídas de forma clara e equilibrada.`;
   }
 
-  return `Grupo organizado por ${leaderName}, com divisÃ£o de custos e organizaÃ§Ã£o compartilhada entre os participantes.`;
+  return `Grupo organizado por ${leaderName}, com divisão de custos e organização compartilhada entre os participantes.`;
 };
 
 const buildCardItemFromGroup = (group: BackendGroup, currentUserId?: string | null): CardItem => {
   const category = getCategoryKey(group.categoria?.cat_nome, group.gru_icone);
   const streamData = getStream(group.stream);
   const viagem = group.viagem ?? (category === "viagens" ? group.detalhes : null);
-  const leaderName = group.criador?.usu_nome?.trim() || group.gru_criador_nome?.trim() || "Criador da divisÃ£o";
+  const leaderName = group.criador?.usu_nome?.trim() || group.gru_criador_nome?.trim() || "Criador da divisão";
   const participationCount = group._count?.participacoes ?? 0;
   const creatorIsParticipant = group.gru_criador_id != null;
   const memberCount = Math.max(1, participationCount + (creatorIsParticipant ? 0 : 1));
@@ -237,17 +237,17 @@ const buildCardItemFromGroup = (group: BackendGroup, currentUserId?: string | nu
     ? formatarBRL(perParticipantTotal ?? streamTotal)
     : valorAtualItens ?? (group.mensalidade?.men_valor != null
       ? `R$ ${group.mensalidade.men_valor}`
-      : "R$ â€”");
+      : "R$ —");
 
   // Construir lista de participantes
   const participantes = (group.participacoes ?? []).map((participacao) => ({
     id: String(participacao.usuario?.usu_id ?? participacao.usu_id),
-    nome: participacao.usuario?.usu_nome || `UsuÃ¡rio ${participacao.usu_id}`,
+    nome: participacao.usuario?.usu_nome || `Usuário ${participacao.usu_id}`,
     avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(String(participacao.usuario?.usu_id ?? participacao.usu_id))}`,
     foto: participacao.usuario?.usu_foto,
   }));
 
-  // Verificar se o usuÃ¡rio atual jÃ¡ participa do grupo
+  // Verificar se o usuário atual já participa do grupo
   const userParticipates = currentUserId
     ? participantes.some((p) => p.id === currentUserId)
     : false;
@@ -368,11 +368,11 @@ function MapaViagem({ partida, destino }: { partida: string; destino: string }) 
           const chegada = coordenadasDestino.join(",");
           try {
             const resposta = await fetch(`https://api.mapbox.com/directions/v5/mapbox/driving/${origem};${chegada}?geometries=geojson&overview=full&access_token=${MAPBOX_TOKEN}`);
-            if (!resposta.ok) throw new Error("NÃ£o foi possÃ­vel consultar a rota.");
+            if (!resposta.ok) throw new Error("Não foi possível consultar a rota.");
 
             const dados: { routes?: Array<{ distance: number; geometry: { type: "LineString"; coordinates: [number, number][] } }> } = await resposta.json();
             const rota = dados.routes?.[0];
-            if (!rota || !Number.isFinite(rota.distance)) throw new Error("A rota nÃ£o possui distÃ¢ncia disponÃ­vel.");
+            if (!rota || !Number.isFinite(rota.distance)) throw new Error("A rota não possui distância disponível.");
             if (!ativo) return;
 
             setDistanciaMetros(rota.distance);
@@ -420,7 +420,7 @@ function MapaViagem({ partida, destino }: { partida: string; destino: string }) 
   return (
     <>
       <p className="division-dialog__distance" aria-live="polite">
-        DistÃ¢ncia da viagem: <strong>{distanciaFormatada ? `${distanciaFormatada} km` : calculandoDistancia ? "Calculando..." : erroDistancia ? "IndisponÃ­vel" : "â€”"}</strong>
+        Distância da viagem: <strong>{distanciaFormatada ? `${distanciaFormatada} km` : calculandoDistancia ? "Calculando..." : erroDistancia ? "Indisponível" : "—"}</strong>
       </p>
       <div className="division-dialog__map" ref={mapaRef} role="application" aria-label={`Mapa do trajeto entre ${partida} e ${destino}`} />
     </>
@@ -635,13 +635,13 @@ function VagasLinha({
                     {item.price}{item.category === "streaming" ? " / pessoa" : ""}
                   </span>
                 </div>
-                <p>LÃ­der: {item.leaderName}</p>
+                <p>Líder: {item.leaderName}</p>
                 {item.planName && <p className="vagas-card__hide-mobile">Plano: {item.planName}</p>}
                 <p className="vagas-card__hide-mobile">{item.memberCount} pessoa(s) no grupo</p>
-                <p className="vagas-card__hide-mobile">Vagas disponÃ­veis: {item.slots}</p>
+                <p className="vagas-card__hide-mobile">Vagas disponíveis: {item.slots}</p>
               </div>
 
-              <button type="button" className="vagas-card__more" aria-label="Mais opÃ§Ãµes">
+              <button type="button" className="vagas-card__more" aria-label="Mais opções">
                 <FaEllipsisH />
               </button>
             </article>
@@ -652,7 +652,7 @@ function VagasLinha({
           type="button"
           className={`vagas-row__arrow vagas-row__arrow--right ${showRight ? "is-visible" : "is-hidden"}`}
           onClick={() => handleScroll("right")}
-          aria-label="PrÃ³ximo"
+          aria-label="Próximo"
         >
           <FaArrowCircleRight
             key={`right-${arrowAnimationId}`}
@@ -676,6 +676,7 @@ export function Divisoes() {
   >({});
   const heroRef = useRef<HTMLElement | null>(null);
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
   const { garantirCpf } = useCpfUsuario(user);
 
@@ -694,7 +695,7 @@ export function Divisoes() {
       .map((group) => {
         const streamDataSearch = getStream(group.stream);
         const category = getCategoryKey(group.categoria?.cat_nome, group.gru_icone);
-        const leaderName = group.criador?.usu_nome?.trim() || group.gru_criador_nome?.trim() || "Criador da divisÃ£o";
+        const leaderName = group.criador?.usu_nome?.trim() || group.gru_criador_nome?.trim() || "Criador da divisão";
         const participationCount = group._count?.participacoes ?? 0;
         const creatorIsParticipant = group.gru_criador_id != null;
         const memberCount = Math.max(1, participationCount + (creatorIsParticipant ? 0 : 1));
@@ -791,7 +792,7 @@ export function Divisoes() {
     };
   }, []);
 
-  // Abre o diÃ¡logo quando hÃ¡ um ID na URL (vindo da pesquisa da Home)
+  // Abre o diálogo quando há um ID na URL (vindo da pesquisa da Home)
   useEffect(() => {
     const groupId = searchParams.get("id");
     if (groupId && allGroups.length > 0) {
@@ -799,7 +800,7 @@ export function Divisoes() {
       if (group) {
         const cardItem = buildCardItemFromGroup(group, user?.id);
         setSelectedItem(cardItem);
-        // Limpa o parÃ¢metro da URL sem recarregar
+        // Limpa o parâmetro da URL sem recarregar
         const newParams = new URLSearchParams(searchParams);
         newParams.delete("id");
         setSearchParams(newParams, { replace: true });
@@ -872,7 +873,7 @@ export function Divisoes() {
     setSearchParams(nextParams);
   };
 
-  // Grupo privado: ao abrir o diÃ¡logo, verifica se o usuÃ¡rio jÃ¡ tem solicitaÃ§Ã£o.
+  // Grupo privado: ao abrir o diálogo, verifica se o usuário já tem solicitação.
   useEffect(() => {
     if (!selectedItem || !selectedItem.privado || !isAuthenticated || !user?.token) {
       return;
@@ -910,8 +911,8 @@ export function Divisoes() {
   const handleParticipate = async (item: CardItem) => {
     if (!isAuthenticated) {
       Swal.fire({
-        title: "AtenÃ§Ã£o",
-        text: "VocÃª precisa estar logado para participar de uma divisÃ£o.",
+        title: "Atenção",
+        text: "Você precisa estar logado para participar de uma divisão.",
         icon: "warning",
         confirmButtonText: "Entendi",
       });
@@ -947,7 +948,7 @@ export function Divisoes() {
 
         if (!response.ok) {
           throw new Error(
-            data.erro || data.message || "NÃ£o foi possÃ­vel enviar a solicitaÃ§Ã£o.",
+            data.erro || data.message || "Não foi possível enviar a solicitação.",
           );
         }
 
@@ -957,10 +958,10 @@ export function Divisoes() {
         }));
 
         await Swal.fire({
-          title: "SolicitaÃ§Ã£o enviada!",
+          title: "Solicitação enviada!",
           text:
             data.mensagem ||
-            "O lÃ­der vai analisar seu pedido e vocÃª receberÃ¡ uma notificaÃ§Ã£o quando ele responder.",
+            "O líder vai analisar seu pedido e você receberá uma notificação quando ele responder.",
           icon: "success",
           confirmButtonText: "OK",
           customClass: {
@@ -974,7 +975,7 @@ export function Divisoes() {
           text:
             error instanceof Error
               ? error.message
-              : "NÃ£o foi possÃ­vel enviar a solicitaÃ§Ã£o. Tente novamente.",
+              : "Não foi possível enviar a solicitação. Tente novamente.",
           icon: "error",
           confirmButtonText: "Entendi",
           customClass: {
@@ -991,7 +992,7 @@ export function Divisoes() {
     if (item.slots <= 0) {
       Swal.fire({
         title: "Grupo cheio",
-        text: "Este grupo nÃ£o possui mais vagas disponÃ­veis.",
+        text: "Este grupo não possui mais vagas disponíveis.",
         icon: "info",
         confirmButtonText: "Entendi",
       });
@@ -1016,10 +1017,10 @@ export function Divisoes() {
       }
 
       await Swal.fire({
-        title: "ParabÃ©ns!",
-        text: data.mensagem || "VocÃª entrou no grupo com sucesso!",
+        title: "Parabéns!",
+        text: data.mensagem || "Você entrou no grupo com sucesso!",
         icon: "success",
-        confirmButtonText: "Ã“timo",
+        confirmButtonText: "Ótimo",
       });
 
       // Recarregar os grupos para atualizar a UI
@@ -1042,7 +1043,7 @@ export function Divisoes() {
       console.error("Erro ao participar:", error);
       Swal.fire({
         title: "Erro",
-        text: error instanceof Error ? error.message : "NÃ£o foi possÃ­vel participar do grupo. Tente novamente.",
+        text: error instanceof Error ? error.message : "Não foi possível participar do grupo. Tente novamente.",
         icon: "error",
         confirmButtonText: "Entendi",
       });
@@ -1102,7 +1103,7 @@ export function Divisoes() {
               ))
             ) : (
               <div className="vagas-row__title">
-                <h3>Nenhuma divisÃ£o encontrada no momento.</h3>
+                <h3>Nenhuma divisão encontrada no momento.</h3>
               </div>
             )}
           </div>
@@ -1115,7 +1116,7 @@ export function Divisoes() {
                 type="button"
                 className="division-dialog__close"
                 onClick={() => setSelectedItem(null)}
-                aria-label="Fechar detalhes da divisÃ£o"
+                aria-label="Fechar detalhes da divisão"
               >
                 <FiX />
               </button>
@@ -1137,10 +1138,10 @@ export function Divisoes() {
                       />
                     </div>
                     <div className="division-dialog__leader-info">
-                      <strong>LÃ­der: {selectedItem.leaderName}</strong>
-                      <div className="division-dialog__stars" aria-label={selectedItem.leaderRating === null ? "Sem avaliaÃ§Ãµes" : `AvaliaÃ§Ã£o de ${selectedItem.leaderRating} estrelas`}>
+                      <strong>Líder: {selectedItem.leaderName}</strong>
+                      <div className="division-dialog__stars" aria-label={selectedItem.leaderRating === null ? "Sem avaliações" : `Avaliação de ${selectedItem.leaderRating} estrelas`}>
                         {selectedItem.leaderRating === null
-                          ? "Sem avaliaÃ§Ãµes"
+                          ? "Sem avaliações"
                           : Array.from({ length: selectedItem.leaderRating }).map((_, index) => (
                               <FaStar key={index} className="division-dialog__star-icon" />
                             ))}
@@ -1159,22 +1160,22 @@ export function Divisoes() {
                 </div>
                 {selectedItem.category === "streaming" && (
                   <div className="division-dialog__stream-details">
-                    <p>Plano: <strong>{selectedItem.planName || "NÃ£o informado"}</strong></p>
-                    <p>Valor total atual: <strong>{selectedItem.totalPlanPrice || "R$ â€”"}</strong></p>
-                    <p>DivisÃ£o entre {selectedItem.divisionCount} {selectedItem.divisionCount === 1 ? "pessoa" : "pessoas"}: <strong>{selectedItem.price}</strong></p>
+                    <p>Plano: <strong>{selectedItem.planName || "Não informado"}</strong></p>
+                    <p>Valor total atual: <strong>{selectedItem.totalPlanPrice || "R$ —"}</strong></p>
+                    <p>Divisão entre {selectedItem.divisionCount} {selectedItem.divisionCount === 1 ? "pessoa" : "pessoas"}: <strong>{selectedItem.price}</strong></p>
                   </div>
                 )}
-                <p className="division-dialog__slots">Vagas disponÃ­veis: {selectedItem.slots}</p>
+                <p className="division-dialog__slots">Vagas disponíveis: {selectedItem.slots}</p>
 
                 {selectedItem.category === "viagens" && (
                   <div className="division-dialog__trip-details">
                     <div>
                       <strong>Partida</strong>
-                      <span>{selectedItem.partida || "NÃ£o informado"}</span>
+                      <span>{selectedItem.partida || "Não informado"}</span>
                     </div>
                     <div>
                       <strong>Destino</strong>
-                      <span>{selectedItem.destino || "NÃ£o informado"}</span>
+                      <span>{selectedItem.destino || "Não informado"}</span>
                     </div>
                     {selectedItem.partida && selectedItem.destino && (
                       <MapaViagem partida={selectedItem.partida} destino={selectedItem.destino} />
@@ -1204,17 +1205,17 @@ export function Divisoes() {
                 >
                   {isParticipating
                     ? selectedItem.privado
-                      ? "Enviando solicitaÃ§Ã£o..."
+                      ? "Enviando solicitação..."
                       : "Participando..."
                     : selectedItem.userParticipates
                       ? "Ver grupo"
                       : selectedItem.privado
                         ? statusSolicitacoes[selectedItem.id] === "PENDENTE"
-                          ? "SolicitaÃ§Ã£o enviada â€” aguardando o lÃ­der"
-                          : "Solicitar participaÃ§Ã£o"
+                          ? "Solicitação enviada — aguardando o líder"
+                          : "Solicitar participação"
                         : selectedItem.slots <= 0
                           ? "Grupo cheio"
-                          : "Participar da DivisÃ£o"}
+                          : "Participar da Divisão"}
                 </button>
               </div>
             </DialogContent>

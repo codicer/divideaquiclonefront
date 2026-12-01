@@ -1,9 +1,9 @@
-﻿import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaComments, FaTimes, FaPaperPlane, FaUser, FaUsers, FaRobot } from "react-icons/fa";
 import { useAuth } from "../hooks/useAuth";
 import "../css/DivideAI.css";
-import DivIconBranco from "../assets/Icons/Ã­coneBranco.png";
+import DivIconBranco from "../assets/Icons/iconeBranco.png";
 
 interface Mensagem {
   id: string;
@@ -23,8 +23,8 @@ interface RespostaIA {
 }
 
 const SUGESTOES_INICIAIS = [
-  "Onde eu crio uma divisÃ£o?",
-  "Quantas divisÃµes tenho ativas agora?",
+  "Onde eu crio uma divisão?",
+  "Quantas divisões tenho ativas agora?",
   "Como funciona o DivideAqui?",
 ];
 
@@ -82,7 +82,7 @@ export function DivideAI() {
 
     const token = localStorage.getItem("token");
     if (!token) {
-      setError("FaÃ§a login para usar o Divide A.i");
+      setError("Faça login para usar o Divide A.i");
       return;
     }
 
@@ -113,16 +113,16 @@ export function DivideAI() {
           const data = await response.json();
           errorMsg = data.erro || errorMsg;
         } catch {
-          // Response nÃ£o Ã© JSON, tenta pegar texto do erro
+          // Response não é JSON, tenta pegar texto do erro
           try {
             const text = await response.text();
             if (text.includes("<!DOCTYPE") || text.includes("<html")) {
-              errorMsg = "Servidor indisponÃ­vel. Tente novamente mais tarde.";
+              errorMsg = "Servidor indisponível. Tente novamente mais tarde.";
             } else {
               errorMsg = text.substring(0, 200) || errorMsg;
             }
           } catch {
-            // MantÃ©m a mensagem padrÃ£o
+            // Mantém a mensagem padrão
           }
         }
         throw new Error(errorMsg);
@@ -242,7 +242,7 @@ export function DivideAI() {
   return (
     <>
       {isMenuOpen && !isOpen && (
-        <div className="divideai-launcher-options" role="group" aria-label="OpÃ§Ãµes de conversa">
+        <div className="divideai-launcher-options" role="group" aria-label="Opções de conversa">
           <button type="button" className="divideai-launcher-option" onClick={openGroupChats}>
             <span className="divideai-launcher-option-icon"><FaUsers aria-hidden="true" /></span>
             <span>Chats dos grupos</span>
@@ -257,7 +257,7 @@ export function DivideAI() {
         type="button"
         className="divideai-fab"
         onClick={toggleLauncher}
-        aria-label={isOpen ? "Fechar conversas" : isMenuOpen ? "Fechar opÃ§Ãµes de conversa" : "Abrir opÃ§Ãµes de conversa"}
+        aria-label={isOpen ? "Fechar conversas" : isMenuOpen ? "Fechar opções de conversa" : "Abrir opções de conversa"}
         aria-expanded={isOpen || isMenuOpen}
       >
         {isOpen ? <FaTimes /> : <FaComments />}
@@ -294,9 +294,9 @@ export function DivideAI() {
             {mensagens.length === 0 && (
               <div className="divideai-empty">
                 <p className="divideai-empty-title">
-                  OlÃ¡! Sou o Divide A.i 
+                  Olá! Sou o Divide A.i 
                 </p>
-                <p className="divideai-empty-subtitle">Como posso ajudar vocÃª hoje?</p>
+                <p className="divideai-empty-subtitle">Como posso ajudar você hoje?</p>
                 <div className="divideai-suggestions">
                   {SUGESTOES_INICIAIS.map((sugestao, index) => (
                     <button

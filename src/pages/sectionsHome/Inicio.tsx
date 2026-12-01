@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { useAuth } from '../../hooks/useAuth';
@@ -70,7 +70,7 @@ const getCategoryTitle = (value?: string | null) => {
     case "viagens":
       return "Viagens";
     case "despesas":
-      return "Despesas DomÃ©sticas";
+      return "Despesas Domésticas";
     default:
       return "Outros";
   }
@@ -192,7 +192,7 @@ export function Inicio(){
       .map((group) => {
         const streamData = getStream(group.stream);
         const category = getCategoryKey(group.categoria?.cat_nome);
-        const leaderName = group.criador?.usu_nome ?? group.lider?.usuario?.usu_nome ?? 'LÃ­der do grupo';
+        const leaderName = group.criador?.usu_nome ?? group.lider?.usuario?.usu_nome ?? 'Líder do grupo';
         const participationCount = group._count?.participacoes ?? 0;
         const creatorIsParticipant = group.gru_criador_id != null;
         const memberCount = Math.max(1, participationCount + (creatorIsParticipant ? 0 : 1));
@@ -238,8 +238,8 @@ export function Inicio(){
             <img src={spotify} alt="Spotify" id="ImgIconeFlutuante" className={isFocused ? 'ImgIconeFlutuante-animado-DBaixo' : ''}/>
           </div>
         </div>
-        <h3 className="H3Subtitulo">Simples, RÃ¡pido e Justo.</h3>
-        <h1 className="H1Titulo">O que vocÃª vai <b className="BDestaque-verde">dividir</b> hoje?</h1>
+        <h3 className="H3Subtitulo">Simples, Rápido e Justo.</h3>
+        <h1 className="H1Titulo">O que você vai <b className="BDestaque-verde">dividir</b> hoje?</h1>
         <SearchInput
           value={searchTerm}
           onChange={setSearchTerm}
@@ -257,8 +257,8 @@ export function Inicio(){
         >
           {hasUserName ? (
             <>
-              <Link to="/criarDivisao" className="BtnLogin">Criar divisÃ£o</Link>
-              <Link to="/divisoes" className="BtnCadastrar">Participar de divisÃ£o</Link>
+              <Link to="/criarDivisao" className="BtnLogin">Criar divisão</Link>
+              <Link to="/divisoes" className="BtnCadastrar">Participar de divisão</Link>
             </>
           ) : (
             <>

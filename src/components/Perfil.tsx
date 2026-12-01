@@ -1,4 +1,4 @@
-﻿import axios from "axios";
+import axios from "axios";
 
 const API_BASE_URL = (
    import.meta.env.VITE_API_URL || "https://divideaquiclone-nuvv88e2e-t-este2.vercel.app"
@@ -7,7 +7,7 @@ const API_BASE_URL = (
 export async function carregarPerfil() {
    const token = localStorage.getItem("token");
    if (!token) {
-      console.log("Perfil nÃ£o encontrado");
+      console.log("Perfil não encontrado");
       return;
    }
 

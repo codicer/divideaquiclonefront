@@ -1,4 +1,4 @@
-﻿import "../css/CriarDivisÃ£o.css";
+import "../css/CriarDivisão.css";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { useEffect, useRef, useState } from "react";
@@ -53,24 +53,24 @@ type PlanoCatalogoStreaming = {
 };
 
 const catalogoStreaming: PlanoCatalogoStreaming[] = [
-  { servico: "Netflix", plano: "PadrÃ£o c/ anÃºncios", preco: 20.90, telas: 2 },
-  { servico: "Netflix", plano: "PadrÃ£o", preco: 44.90, telas: 2 },
+  { servico: "Netflix", plano: "Padrão c/ anúncios", preco: 20.90, telas: 2 },
+  { servico: "Netflix", plano: "Padrão", preco: 44.90, telas: 2 },
   { servico: "Netflix", plano: "Premium", preco: 59.90, telas: 4 },
-  { servico: "Disney+", plano: "PadrÃ£o c/ anÃºncios", preco: 29.90, telas: 2 },
-  { servico: "Disney+", plano: "PadrÃ£o", preco: 49.90, telas: 2 },
+  { servico: "Disney+", plano: "Padrão c/ anúncios", preco: 29.90, telas: 2 },
+  { servico: "Disney+", plano: "Padrão", preco: 49.90, telas: 2 },
   { servico: "Disney+", plano: "Premium", preco: 69.90, telas: 4 },
-  { servico: "Max", plano: "BÃ¡sico c/ anÃºncios", preco: 29.90, telas: 2 },
+  { servico: "Max", plano: "Básico c/ anúncios", preco: 29.90, telas: 2 },
   { servico: "Max", plano: "Standard", preco: 39.90, telas: 2 },
   { servico: "Max", plano: "Platinum", preco: 55.90, telas: 4 },
   { servico: "Prime Video", plano: "Prime", preco: 19.90, telas: 3 },
   { servico: "Apple TV+", plano: "Apple TV+", preco: 34.90, telas: null },
   { servico: "Spotify", plano: "Duo", preco: 31.90, telas: 2 },
-  { servico: "Spotify", plano: "FamÃ­lia", preco: 40.90, telas: 6 },
-  { servico: "Apple Music", plano: "FamÃ­lia", preco: 40.90, telas: 6 },
-  { servico: "YouTube Premium", plano: "FamÃ­lia", preco: 49.90, telas: null },
-  { servico: "Deezer", plano: "FamÃ­lia", preco: 39.90, telas: 6 },
-  { servico: "TIDAL", plano: "FamÃ­lia", preco: null, telas: null },
-  { servico: "Amazon Music Unlimited", plano: "FamÃ­lia", preco: null, telas: 6 },
+  { servico: "Spotify", plano: "Família", preco: 40.90, telas: 6 },
+  { servico: "Apple Music", plano: "Família", preco: 40.90, telas: 6 },
+  { servico: "YouTube Premium", plano: "Família", preco: 49.90, telas: null },
+  { servico: "Deezer", plano: "Família", preco: 39.90, telas: 6 },
+  { servico: "TIDAL", plano: "Família", preco: null, telas: null },
+  { servico: "Amazon Music Unlimited", plano: "Família", preco: null, telas: 6 },
   { servico: "Crunchyroll", plano: "Mega Fan", preco: 17.99, telas: 4 },
   { servico: "Crunchyroll", plano: "Ultimate Fan", preco: 23.99, telas: 6 },
   { servico: "MUBI", plano: "MUBI", preco: 34.90, telas: 2 },
@@ -81,15 +81,15 @@ const catalogoStreaming: PlanoCatalogoStreaming[] = [
   { servico: "Audible", plano: "Audible", preco: 19.90, telas: null },
   { servico: "Ubook", plano: "Premium", preco: 18.90, telas: null },
   { servico: "Ubook", plano: "Premium+", preco: 26.90, telas: null },
-  { servico: "Nintendo Switch Online", plano: "FamÃ­lia", preco: null, telas: null },
+  { servico: "Nintendo Switch Online", plano: "Família", preco: null, telas: null },
   { servico: "Apple One", plano: "Familiar", preco: null, telas: null },
-  { servico: "Google One", plano: "FamÃ­lia", preco: null, telas: null },
+  { servico: "Google One", plano: "Família", preco: null, telas: null },
   { servico: "Microsoft 365", plano: "Family", preco: null, telas: null },
 ];
 
 const planosComPrecoAproximado = new Set([
-  "YouTube Premium|FamÃ­lia",
-  "Deezer|FamÃ­lia",
+  "YouTube Premium|Família",
+  "Deezer|Família",
   "Crunchyroll|Mega Fan",
   "Crunchyroll|Ultimate Fan",
   "MUBI|MUBI",
@@ -105,12 +105,12 @@ const lerArquivoComoDataUrl = (arquivo: File) => new Promise<string>((resolve, r
   const leitor = new FileReader();
   leitor.onload = () => typeof leitor.result === "string"
     ? resolve(leitor.result)
-    : reject(new Error("NÃ£o foi possÃ­vel ler a foto do comprovante."));
-  leitor.onerror = () => reject(new Error("NÃ£o foi possÃ­vel ler a foto do comprovante."));
+    : reject(new Error("Não foi possível ler a foto do comprovante."));
+  leitor.onerror = () => reject(new Error("Não foi possível ler a foto do comprovante."));
   leitor.readAsDataURL(arquivo);
 });
 
-export function CriarDivisÃ£o() {
+export function CriarDivisão() {
   const { user } = useAuth();
   const { garantirCpf } = useCpfUsuario(user);
   const navigate = useNavigate();
@@ -145,27 +145,27 @@ export function CriarDivisÃ£o() {
   const [criandoDivisao, setCriandoDivisao] = useState(false);
 
   const etapasLegado = [
-    "Escolha o Ã­cone e cor ideal para seu grupo!",
+    "Escolha o ícone e cor ideal para seu grupo!",
     "Confira os valores",
-    "Revise sua divisÃ£o",
+    "Revise sua divisão",
   ];
   const etapasStreaming = [
-    "InformaÃ§Ãµes do grupo",
-    "ConfiguraÃ§Ã£o do Streaming",
+    "Informações do grupo",
+    "Configuração do Streaming",
   ];
   const etapasViagem = [
-    "InformaÃ§Ãµes do grupo",
-    "Como serÃ¡ o pagamento?",
-    "InformaÃ§Ãµes da viagem",
+    "Informações do grupo",
+    "Como será o pagamento?",
+    "Informações da viagem",
   ];
   const etapasDespesas = [
-    "InformaÃ§Ãµes do grupo",
-    "Como serÃ¡ o pagamento?",
-    "EndereÃ§o da residÃªncia",
+    "Informações do grupo",
+    "Como será o pagamento?",
+    "Endereço da residência",
   ];
   const etapasOutros = [
-    "InformaÃ§Ãµes do grupo",
-    "Como serÃ¡ o pagamento?",
+    "Informações do grupo",
+    "Como será o pagamento?",
     "Adicionar despesas",
   ];
   const fluxoStreaming = divisaoSelecionada === "streaming";
@@ -173,7 +173,7 @@ export function CriarDivisÃ£o() {
   const fluxoDespesas = divisaoSelecionada === "despesas";
   const fluxoOutros = divisaoSelecionada === "outros";
   const etapas = fluxoViagem ? etapasViagem : fluxoStreaming ? etapasStreaming : fluxoDespesas ? etapasDespesas : fluxoOutros ? etapasOutros : etapasLegado;
-  const tituloEtapa = !divisaoSelecionada ? "O que vocÃª quer dividir?" : etapas[etapaAtual];
+  const tituloEtapa = !divisaoSelecionada ? "O que você quer dividir?" : etapas[etapaAtual];
   const servicosStreaming = [...new Set(catalogoStreaming.map(({ servico }) => servico))];
   const planosDoServico = catalogoStreaming.filter(({ servico }) => servico === streamingSelecionado);
   const planoStreamingAtual = catalogoStreaming.find(({ servico, plano }) => servico === streamingSelecionado && plano === planoSelecionado);
@@ -380,8 +380,8 @@ export function CriarDivisÃ£o() {
   const avancar = () => {
     if (!etapaValida()) {
       setErroValidacao(fluxoStreaming && etapaAtual === 1 && !participantesStreamingValidos
-        ? "Informe um nÃºmero inteiro de participantes igual ou maior que 2 e dentro do limite de telas do plano."
-        : "Preencha os campos obrigatÃ³rios para continuar.");
+        ? "Informe um número inteiro de participantes igual ou maior que 2 e dentro do limite de telas do plano."
+        : "Preencha os campos obrigatórios para continuar.");
       return;
     }
 
@@ -401,18 +401,18 @@ export function CriarDivisÃ£o() {
   const finalizar = async () => {
     if (!etapaValida()) {
       setErroValidacao(fluxoStreaming && !participantesStreamingValidos
-        ? "Informe um nÃºmero inteiro de participantes igual ou maior que 2 e dentro do limite de telas do plano."
-        : "Preencha os campos obrigatÃ³rios para finalizar.");
+        ? "Informe um número inteiro de participantes igual ou maior que 2 e dentro do limite de telas do plano."
+        : "Preencha os campos obrigatórios para finalizar.");
       return;
     }
 
     if (!divisaoSelecionada) return;
     if (nomeDoGrupo.trim().length > 20) {
-      setErroValidacao("O nome do grupo deve ter no mÃ¡ximo 20 caracteres.");
+      setErroValidacao("O nome do grupo deve ter no máximo 20 caracteres.");
       return;
     }
     if (descricaoDoGrupo.trim().length > 150) {
-      setErroValidacao("A descriÃ§Ã£o deve ter no mÃ¡ximo 150 caracteres.");
+      setErroValidacao("A descrição deve ter no máximo 150 caracteres.");
       return;
     }
 
@@ -421,7 +421,7 @@ export function CriarDivisÃ£o() {
       0,
     );
     if (tamanhoTotalComprovantes > 3 * 1024 * 1024) {
-      setErroValidacao("O tamanho total das fotos dos comprovantes deve ser de atÃ© 3 MB.");
+      setErroValidacao("O tamanho total das fotos dos comprovantes deve ser de até 3 MB.");
       return;
     }
 
@@ -445,8 +445,8 @@ export function CriarDivisÃ£o() {
       gru_cor: divisaoSelecionada === "streaming" ? "#00A8E1" : "#79C734",
       gru_icone: divisaoSelecionada,
       gru_num_vagas: Math.max(0, Number(numeroDeParticipantes) - 1),
-      gru_criador_nome: user?.name ?? "Criador da divisÃ£o",
-      men_divisao: formaPagamento === "personalizada" ? "Personalizada" : "IgualitÃ¡ria",
+      gru_criador_nome: user?.name ?? "Criador da divisão",
+      men_divisao: formaPagamento === "personalizada" ? "Personalizada" : "Igualitária",
       ...(user && Number.isSafeInteger(Number(user.id)) && Number(user.id) > 0
         ? { gru_criador_id: usuarioId }
         : {}),
@@ -490,14 +490,14 @@ export function CriarDivisÃ£o() {
 
       const dados: { erro?: string } = await resposta.json().catch(() => ({}));
       if (!resposta.ok) {
-        throw new Error(dados.erro || "NÃ£o foi possÃ­vel criar a divisÃ£o.");
+        throw new Error(dados.erro || "Não foi possível criar a divisão.");
       }
 
       await Swal.fire({
         icon: "success",
-        title: "DivisÃ£o criada!",
-        text: "Sua divisÃ£o foi criada com sucesso.",
-        confirmButtonText: "Ver divisÃµes",
+        title: "Divisão criada!",
+        text: "Sua divisão foi criada com sucesso.",
+        confirmButtonText: "Ver divisões",
         customClass: {
           icon: "meu-icone-verde",
           confirmButton: "meu-botao-verde",
@@ -506,7 +506,7 @@ export function CriarDivisÃ£o() {
       });
       navigate("/divisoes", { replace: true });
     } catch (error) {
-      setErroValidacao(error instanceof Error ? error.message : "NÃ£o foi possÃ­vel criar a divisÃ£o.");
+      setErroValidacao(error instanceof Error ? error.message : "Não foi possível criar a divisão.");
     } finally {
       setCriandoDivisao(false);
     }
@@ -530,7 +530,7 @@ export function CriarDivisÃ£o() {
       ? await lerArquivoComoDataUrl(comprovante).catch(() => null)
       : null;
     setDespesasAdicionais((despesas) =>
-      despesas.map((despesa, posicao) =>
+      despesas.map((despesa) =>
         despesa.id === despesaId ? { ...despesa, comprovante, comprovantePreview } : despesa,
       ),
     );
@@ -568,7 +568,7 @@ export function CriarDivisÃ£o() {
                 id={`${prefixo}-Nome-${indice}`}
                 type="text"
                 className="InputText"
-                placeholder="Ex.: PedÃ¡gio, hospedagem, gÃ¡s..."
+                placeholder="Ex.: Pedágio, hospedagem, gás..."
                 value={despesa.nome}
                 onChange={(event) => atualizarDespesa(indice, "nome", event.target.value)}
               />
@@ -611,7 +611,7 @@ export function CriarDivisÃ£o() {
                   <img
                     className="MiniaturaComprovante"
                     src={despesa.comprovantePreview}
-                    alt={`PrÃ©via do comprovante da despesa ${indice + 1}`}
+                    alt={`Prévia do comprovante da despesa ${indice + 1}`}
                   />
                 ) : (
                   <FaImage aria-hidden="true" />
@@ -620,7 +620,7 @@ export function CriarDivisÃ£o() {
                 <button type="button" onClick={() => atualizarComprovanteDespesa(despesa.id, null)} aria-label={`Remover comprovante da despesa ${indice + 1}`}>Remover</button>
               </div>
             ) : (
-              <p className="AvisoSemComprovante">Sem o comprovante a validaÃ§Ã£o da conta Ã© feita pelos usuÃ¡rios</p>
+              <p className="AvisoSemComprovante">Sem o comprovante a validação da conta é feita pelos usuários</p>
             )}
           </div>
           <span className="DespesaResponsavel">Valor registrado por {user?.name || "criador do grupo"}</span>
@@ -667,7 +667,7 @@ export function CriarDivisÃ£o() {
           />
           <span id={`${id}-ajuda`}>{ajuda}</span>
         </div>
-        <div className="ControlesParticipantes" aria-label="Ajustar nÃºmero de participantes">
+        <div className="ControlesParticipantes" aria-label="Ajustar número de participantes">
           <button type="button" aria-label="Diminuir participantes" disabled={quantidade <= minimo} onClick={() => ajustar(-1)}>
             <FiMinus aria-hidden="true" />
           </button>
@@ -681,8 +681,8 @@ export function CriarDivisÃ£o() {
 
   const renderBlocoPagamento = (nomeCampo: string) => (
     <div className="ConteudoEtapa">
-      <label>Como serÃ¡ o pagamento? *</label>
-      <p className="SubtituloPagamento">Selecione como os valores serÃ£o divididos</p>
+      <label>Como será o pagamento? *</label>
+      <p className="SubtituloPagamento">Selecione como os valores serão divididos</p>
       <div className="RadioGroup RadioGroupPagamento" role="radiogroup" aria-label="Forma de pagamento">
         <label className="RadioOption">
           <input
@@ -693,7 +693,7 @@ export function CriarDivisÃ£o() {
             onChange={(event) => setFormaPagamento(event.target.value)}
           />
           <MdOutlineAttachMoney className="iconPagamento" aria-hidden="true" />
-          <span className="RadioOptionTexto"><strong>DivisÃ£o IgualitÃ¡ria</strong><small>Todos os participantes pagam o mesmo valor.</small></span>
+          <span className="RadioOptionTexto"><strong>Divisão Igualitária</strong><small>Todos os participantes pagam o mesmo valor.</small></span>
         </label>
         <label className="RadioOption">
           <input
@@ -704,7 +704,7 @@ export function CriarDivisÃ£o() {
             onChange={(event) => setFormaPagamento(event.target.value)}
           />
           <FaDivide className="iconPagamento" aria-hidden="true" />
-          <span className="RadioOptionTexto"><strong>DivisÃ£o Personalizada</strong><small>Defina valores diferentes para todos ou apenas selecionados.</small></span>
+          <span className="RadioOptionTexto"><strong>Divisão Personalizada</strong><small>Defina valores diferentes para todos ou apenas selecionados.</small></span>
         </label>
       </div>
     </div>
@@ -715,7 +715,7 @@ export function CriarDivisÃ£o() {
       <section className="CriarDivisao">
         <BtnClose onClick={() => navigate("/divisoes")} />
         <section className="SctTop">
-          <h2>Crie a sua <b className="Bdestaque">DivisÃ£o!</b></h2>
+          <h2>Crie a sua <b className="Bdestaque">Divisão!</b></h2>
           <div className="IndicadorEtapas" aria-label={`Etapa ${etapaAtual + 1} de ${etapas.length}`}>
             {etapas.map((_, indice) => (
               <span
@@ -743,7 +743,7 @@ export function CriarDivisÃ£o() {
                   <FaPlay className="icone" />
                 </button>
                 <button type="button" className="Card" onClick={() => selecionarDivisao("despesas")}>
-                  <h2>Custo DomÃ©stico</h2>
+                  <h2>Custo Doméstico</h2>
                   <h2>3</h2>
                   <FaHouseUser className="icone" />
                 </button>
@@ -760,18 +760,18 @@ export function CriarDivisÃ£o() {
                   type="text"
                   id="NomeDoGrupo"
                   className="InputText"
-                  placeholder="Ex.: Netflix, Hospedagem SÃ£o Paulo"
+                  placeholder="Ex.: Netflix, Hospedagem São Paulo"
                   maxLength={20}
                   value={nomeDoGrupo}
                   onChange={(event) => setNomeDoGrupo(event.target.value)}
                   required={fluxoStreaming}
                 />
-                <label htmlFor="DescricaoDoGrupo">DescriÃ§Ã£o curta *</label>
+                <label htmlFor="DescricaoDoGrupo">Descrição curta *</label>
                 <input
                   type="text"
                   id="DescricaoDoGrupo"
                   className="InputText"
-                  placeholder="Conte mais sobre a sua divisÃ£o!"
+                  placeholder="Conte mais sobre a sua divisão!"
                   maxLength={150}
                   value={descricaoDoGrupo}
                   onChange={(event) => setDescricaoDoGrupo(event.target.value)}
@@ -782,7 +782,7 @@ export function CriarDivisÃ£o() {
                   <label className="RadioOption">
                     <input type="radio" name="VisibilidadeDoGrupo" value="publico" checked={visibilidade === "publico"} onChange={(event) => setVisibilidade(event.target.value)} required={fluxoStreaming} />
                     <FaUnlock className="iconCadeado" aria-hidden="true" />
-                    <span className="RadioOptionTexto"><strong>Grupo pÃºblico</strong><small>VisÃ­vel para todos</small></span>
+                    <span className="RadioOptionTexto"><strong>Grupo público</strong><small>Visível para todos</small></span>
                   </label>
                   <label className="RadioOption">
                     <input type="radio" name="VisibilidadeDoGrupo" value="privado" checked={visibilidade === "privado"} onChange={(event) => setVisibilidade(event.target.value)} />
@@ -792,8 +792,8 @@ export function CriarDivisÃ£o() {
                 </div>
                 {!fluxoStreaming && (
                   <>
-                    <label htmlFor="NumeroDeParticipantes">NÃºmero de participantes *</label>
-                    {renderCampoParticipantes("NumeroDeParticipantes", 0, undefined, "Pessoas que farÃ£o parte desta divisÃ£o", "1")}
+                    <label htmlFor="NumeroDeParticipantes">Número de participantes *</label>
+                    {renderCampoParticipantes("NumeroDeParticipantes", 0, undefined, "Pessoas que farão parte desta divisão", "1")}
                   </>
                 )}
               </div>
@@ -804,7 +804,7 @@ export function CriarDivisÃ£o() {
                 <label htmlFor="LocalPartida">Local de Partida *</label>
                 <div className="CampoLocalizacao">
                   <FaMapMarkerAlt aria-hidden="true" />
-                  <input type="text" id="LocalPartida" className="InputText" placeholder="Busque pelo endereÃ§o" value={localPartida} onChange={(event) => { setLocalPartida(event.target.value); void buscarLocalViagem(event.target.value, setSugestoesPartida, setLocalizacaoPartida); }} list="SugestoesPartida" required />
+                  <input type="text" id="LocalPartida" className="InputText" placeholder="Busque pelo endereço" value={localPartida} onChange={(event) => { setLocalPartida(event.target.value); void buscarLocalViagem(event.target.value, setSugestoesPartida, setLocalizacaoPartida); }} list="SugestoesPartida" required />
                 </div>
                 <datalist id="SugestoesPartida">
                   {sugestoesPartida.map((sugestao) => <option key={sugestao.id} value={sugestao.place_name} />)}
@@ -812,7 +812,7 @@ export function CriarDivisÃ£o() {
                 <label htmlFor="LocalDestino">Local de Destino *</label>
                 <div className="CampoLocalizacao">
                   <FaMapMarkerAlt aria-hidden="true" />
-                  <input type="text" id="LocalDestino" className="InputText" placeholder="Busque pelo endereÃ§o" value={localDestino} onChange={(event) => { setLocalDestino(event.target.value); void buscarLocalViagem(event.target.value, setSugestoesDestino, setLocalizacaoDestino); }} list="SugestoesDestino" required />
+                  <input type="text" id="LocalDestino" className="InputText" placeholder="Busque pelo endereço" value={localDestino} onChange={(event) => { setLocalDestino(event.target.value); void buscarLocalViagem(event.target.value, setSugestoesDestino, setLocalizacaoDestino); }} list="SugestoesDestino" required />
                 </div>
                 <datalist id="SugestoesDestino">
                   {sugestoesDestino.map((sugestao) => <option key={sugestao.id} value={sugestao.place_name} />)}
@@ -848,13 +848,13 @@ export function CriarDivisÃ£o() {
                   </button>
                 </div>
                 {renderListaDespesas("ViagemDespesa")}
-                <p className="TextoAuxiliar">As despesas serÃ£o vinculadas ao grupo e ao participante informado em cada item.</p>
+                <p className="TextoAuxiliar">As despesas serão vinculadas ao grupo e ao participante informado em cada item.</p>
               </div>
             ) : fluxoStreaming && etapaAtual === 1 ? (
               <div className="ConteudoEtapa">
-                <label htmlFor="StreamingSelecionado">Selecione o serviÃ§o *</label>
+                <label htmlFor="StreamingSelecionado">Selecione o serviço *</label>
                 <select id="StreamingSelecionado" className="InputText" value={streamingSelecionado} onChange={(event) => { setStreamingSelecionado(event.target.value); setPlanoSelecionado(""); setValorStreaming(""); setNumeroDeParticipantes(""); }} required>
-                  <option value="">Selecione um serviÃ§o</option>
+                  <option value="">Selecione um serviço</option>
                   {servicosStreaming.map((servico) => <option key={servico} value={servico}>{servico}</option>)}
                 </select>
                 <label htmlFor="PlanoSelecionado">Selecione o Plano *</label>
@@ -875,8 +875,8 @@ export function CriarDivisÃ£o() {
                     const detalhes = [
                       preco !== null ? formatarBRL(preco) : null,
                       telas !== null ? `${telas} telas` : null,
-                    ].filter(Boolean).join(" Â· ");
-                    return <option key={plano} value={plano}>{detalhes ? `${plano} â€” ${detalhes}` : plano}</option>;
+                    ].filter(Boolean).join(" · ");
+                    return <option key={plano} value={plano}>{detalhes ? `${plano} — ${detalhes}` : plano}</option>;
                   })}
                 </select>
                 <label htmlFor="ValorStreaming">Valor mensal total do plano *</label>
@@ -894,10 +894,10 @@ export function CriarDivisÃ£o() {
                 />
                 <label htmlFor="DataVencimento">Data de Vencimento *</label>
                 <input type="date" id="DataVencimento" className="InputText" value={dataVencimento} onChange={(event) => setDataVencimento(event.target.value)} required />
-                <label htmlFor="NumeroParticipantesStreaming">NÃºmero de participantes *</label>
-                {renderCampoParticipantes("NumeroParticipantesStreaming", 2, planoStreamingAtual?.telas ?? undefined, "Participantes que dividirÃ£o este plano", "MÃ­nimo 2")}
+                <label htmlFor="NumeroParticipantesStreaming">Número de participantes *</label>
+                {renderCampoParticipantes("NumeroParticipantesStreaming", 2, planoStreamingAtual?.telas ?? undefined, "Participantes que dividirão este plano", "Mínimo 2")}
                 {planoStreamingAtual?.telas !== null && planoStreamingAtual?.telas !== undefined && (
-                  <p className="TextoAuxiliar">Este plano permite atÃ© {planoStreamingAtual.telas} participantes simultÃ¢neos.</p>
+                  <p className="TextoAuxiliar">Este plano permite até {planoStreamingAtual.telas} participantes simultâneos.</p>
                 )}
                 <div className="ResumoStreaming" aria-live="polite">
                   <div className="ResumoStreamingItem">
@@ -906,7 +906,7 @@ export function CriarDivisÃ£o() {
                   </div>
                   <div className="ResumoStreamingItem">
                     <span>Valor por participante</span>
-                    <strong>{valorPorParticipante !== null ? formatarBRL(valorPorParticipante) : "Aguardando dados vÃ¡lidos"}</strong>
+                    <strong>{valorPorParticipante !== null ? formatarBRL(valorPorParticipante) : "Aguardando dados válidos"}</strong>
                   </div>
                 </div>
               </div>
@@ -916,9 +916,9 @@ export function CriarDivisÃ£o() {
               <div className="ConteudoEtapa">
                 <div className="InfoEndereco">
                   <CiCircleInfo className="IconeInfoEndereco" />
-                  <p>Informe o endereÃ§o apenas se quiser encontrar pessoas para dividir a residÃªncia e os custos.</p>
+                  <p>Informe o endereço apenas se quiser encontrar pessoas para dividir a residência e os custos.</p>
                 </div>
-                <label htmlFor="EnderecoResidencia">EndereÃ§o da residÃªncia</label>
+                <label htmlFor="EnderecoResidencia">Endereço da residência</label>
                 <div className="CampoLocalizacao">
                   <FaMapMarkerAlt aria-hidden="true" />
                   <input
@@ -926,7 +926,7 @@ export function CriarDivisÃ£o() {
                     id="EnderecoResidencia"
                     className="InputText"
                     list="SugestoesEndereco"
-                    placeholder="Busque pelo endereÃ§o (apenas bairro e cidade)"
+                    placeholder="Busque pelo endereço (apenas bairro e cidade)"
                     value={endereco}
                     onChange={(event) => buscarEndereco(event.target.value)}
                     onBlur={(event) => selecionarEndereco(event.target.value)}
@@ -978,7 +978,7 @@ export function CriarDivisÃ£o() {
                 </button>
               ) : (
                 <button className="BtnAvancar" onClick={avancar}>
-                  {fluxoViagem ? "Prosseguir" : "AvanÃ§ar"} {fluxoViagem ? <FiArrowRight /> : <FaArrowCircleRight />}
+                  {fluxoViagem ? "Prosseguir" : "Avançar"} {fluxoViagem ? <FiArrowRight /> : <FaArrowCircleRight />}
                 </button>
               )}
             </div>

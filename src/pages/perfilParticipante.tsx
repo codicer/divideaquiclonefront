@@ -1,4 +1,4 @@
-﻿import "../css/perfilParticipante.css";
+import "../css/perfilParticipante.css";
 import "../css/MinCss/perfilParticipanteMin.css";
 import "../css/divisoes.css";
 import { DivisionSkeleton } from "../components/DivisionSkeleton";
@@ -100,7 +100,7 @@ export function PerfilParticipante() {
 const { user } = useAuth();
 const { id } = useParams();
 
-const [nomePerfil, setNomePerfil] = useState("UsuÃ¡rio");
+const [nomePerfil, setNomePerfil] = useState("Usuário");
 const [fotoPerfil, setFotoPerfil] = useState("");
 
 const navigate = useNavigate();
@@ -121,37 +121,37 @@ const podeAvaliar =
 
 const [mediaAvaliacoes, setMediaAvaliacoes] = useState(0);
 
-// CARROSSEL DE AVALIAÃ‡Ã•ES
+// CARROSSEL DE AVALIAÇÕES
 const [currentIndex, setCurrentIndex] = useState(0);
 const [slideWidth, setSlideWidth] = useState(33.333);
 
-// CARROSSEL DE DIVISÃ•ES
+// CARROSSEL DE DIVISÕES
 const [currentDivisaoIndex, setCurrentDivisaoIndex] = useState(0);
 const [divisaoSlideWidth, setDivisaoSlideWidth] = useState(33.333);
 
-// DIVISÃƒO SELECIONADA
+// DIVISÃO SELECIONADA
 const [divisaoSelecionada, setDivisaoSelecionada] =
 useState<Divisao | null>(null);
 
 // CONTROLE DO ZOOM DA FOTO
 const [fotoZoom, setFotoZoom] = useState(false);
 
-// Este estado Ã© usado somente para EXIBIR as divisÃµes.
+// Este estado é usado somente para EXIBIR as divisões.
 const [divisoesUsuarioState, setDivisoesUsuarioState] =
 useState<Divisao[]>([]);
 const [carregandoDivisoes, setCarregandoDivisoes] = useState(true);
 
-// GRUPOS EM COMUM: usado para verificar se o usuÃ¡rio pode avaliar o perfil do outro usuÃ¡rio.
+// GRUPOS EM COMUM: usado para verificar se o usuário pode avaliar o perfil do outro usuário.
 const [gruposEmComum, setGruposEmComum] = useState<Divisao[]>([]);
 
-// DESCRIÃ‡ÃƒO DO USUÃRIO
+// DESCRIÇÃO DO USUÁRIO
 const [descricaoUsuario, setDescricaoUsuario] = useState("");
 
-// AVALIAÃ‡Ã•ES (carrossel)
+// AVALIAÇÕES (carrossel)
 const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
 const [carregandoAvaliacoes, setCarregandoAvaliacoes] = useState(true);
 
-// AVALIAÃ‡ÃƒO (estrelas e comentÃ¡rio)
+// AVALIAÇÃO (estrelas e comentário)
 const [avaliacao, setAvaliacao] = useState(0);
 const [mostrarComentario, setMostrarComentario] = useState(false);
 const [comentario, setComentario] = useState("");
@@ -172,7 +172,7 @@ useEffect(() => {
   setMediaAvaliacoes(0);
 }, [perfilUsuarioId]);
 
-// RESPONSIVIDADE DOS CARROSSÃ‰IS
+// RESPONSIVIDADE DOS CARROSSÉIS
 useEffect(() => {
 const handleResize = () => {
 setSlideWidth(window.innerWidth <= 768 ? 100 : 50);
@@ -206,18 +206,18 @@ if (!perfilUsuarioId) return;
   setCarregandoDivisoes(true);
 
   try {
-    // DADOS DO USUÃRIO
+    // DADOS DO USUÁRIO
     const usuarioResponse = await fetch(
       `${API_BASE_URL}/usuario/${perfilUsuarioId}`
     );
 
     if (!usuarioResponse.ok) {
-      throw new Error("Erro ao buscar dados do usuÃ¡rio.");
+      throw new Error("Erro ao buscar dados do usuário.");
     }
 
     const usuarioData = await usuarioResponse.json();
     if (cancelado) return;
-    setNomePerfil(usuarioData.usu_nome || "UsuÃ¡rio");
+    setNomePerfil(usuarioData.usu_nome || "Usuário");
     setFotoPerfil(usuarioData.usu_foto || "");
     setDescricaoUsuario(usuarioData.usu_descricao || "");
 
@@ -233,7 +233,7 @@ if (!perfilUsuarioId) return;
     const gruposData = await gruposResponse.json();
     if (cancelado) return;
 
-    /* Isso Ã© usado para EXIBIR as divisÃµes.*/
+    /* Isso é usado para EXIBIR as divisões.*/
 
     const gruposDoUsuario = gruposData.filter(
       (grupo: any) =>
@@ -277,7 +277,7 @@ if (!perfilUsuarioId) return;
         } else if (
           categoria
             .toLowerCase()
-            .includes("domÃ©st") ||
+            .includes("domést") ||
           categoria
             .toLowerCase()
             .includes("domest")
@@ -288,14 +288,14 @@ if (!perfilUsuarioId) return;
         // Construir lista de participantes
         const participantes = (grupo.participacoes ?? []).map((participacao: any) => ({
           id: String(participacao.usuario?.usu_id ?? participacao.usu_id),
-          nome: participacao.usuario?.usu_nome || `UsuÃ¡rio ${participacao.usu_id}`,
+          nome: participacao.usuario?.usu_nome || `Usuário ${participacao.usu_id}`,
           foto: participacao.usuario?.usu_foto || null,
           avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(String(participacao.usuario?.usu_id ?? participacao.usu_id))}`,
         }));
 
-        // Identificar o lÃ­der (criador do grupo)
+        // Identificar o líder (criador do grupo)
         const liderId = String(grupo.gru_criador_id ?? grupo.criador?.usu_id ?? "");
-        const liderNome = grupo.gru_criador_nome || grupo.criador?.usu_nome || "LÃ­der";
+        const liderNome = grupo.gru_criador_nome || grupo.criador?.usu_nome || "Líder";
         const liderAvatar = grupo.criador?.usu_foto
           || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(liderNome)}`;
 
@@ -326,7 +326,7 @@ if (!perfilUsuarioId) return;
         const monthlyPrice = parseValor(mensalidadeData?.men_valor);
         const perParticipantPrice = streamTotal !== null
           ? formatarBRL(perParticipantTotal ?? streamTotal)
-          : itemPrice ?? (monthlyPrice !== null ? formatarBRL(monthlyPrice) : "R$ â€”");
+          : itemPrice ?? (monthlyPrice !== null ? formatarBRL(monthlyPrice) : "R$ —");
 
         // Dados da viagem
         const viagem = grupo.viagem ?? null;
@@ -337,14 +337,14 @@ if (!perfilUsuarioId) return;
           categoria,
           valor: streamTotal !== null
             ? formatarBRL(streamTotal)
-            : itemPrice ?? (monthlyPrice !== null ? formatarBRL(monthlyPrice) : "Valor nÃ£o informado"),
+            : itemPrice ?? (monthlyPrice !== null ? formatarBRL(monthlyPrice) : "Valor não informado"),
           price: perParticipantPrice,
           totalPlanPrice: streamTotal != null ? formatarBRL(streamTotal) : null,
           planName: streamData?.str_plano ?? null,
           vagas: grupo.gru_num_vagas || 0,
           memberCount,
           slots,
-          description: grupo.gru_descricao || "Nenhuma descriÃ§Ã£o informada.",
+          description: grupo.gru_descricao || "Nenhuma descrição informada.",
           lider: liderNome,
           liderAvatar: liderAvatar,
           liderId: liderId,
@@ -358,7 +358,7 @@ if (!perfilUsuarioId) return;
 
     setDivisoesUsuarioState(gruposFormatados);
 
-    /* VerificaÃ§Ã£o dos grupos em comum entre avaliador e avaliado. */
+    /* Verificação dos grupos em comum entre avaliador e avaliado. */
 
     const gruposCompartilhados = gruposDoUsuario.filter(
       (grupo: any) =>
@@ -391,7 +391,7 @@ return () => {
 };
 }, [perfilUsuarioId, usuarioLogadoId]);
 
-// BUSCAR AS AVALIAÃ‡Ã•ES
+// BUSCAR AS AVALIAÇÕES
 useEffect(() => {
 let cancelado = false;
 
@@ -414,7 +414,7 @@ if (!perfilUsuarioId) return;
     );
 
     if (!response.ok) {
-      throw new Error("Erro ao buscar avaliaÃ§Ãµes.");
+      throw new Error("Erro ao buscar avaliações.");
     }
 
     const data = await response.json();
@@ -424,9 +424,9 @@ if (!perfilUsuarioId) return;
       (data.avaliacoes || []).map(
         (avaliacao: any) => ({
           id: Number(avaliacao.ava_id),
-          name: avaliacao.usuario_avaliacao_ava_avaliadorTousuario?.usu_nome || "UsuÃ¡rio",
+          name: avaliacao.usuario_avaliacao_ava_avaliadorTousuario?.usu_nome || "Usuário",
           rating: Number( avaliacao.ava_nota ),
-          text: avaliacao.ava_descricao || "Nenhum comentÃ¡rio informado.",
+          text: avaliacao.ava_descricao || "Nenhum comentário informado.",
           avatar: avaliacao.usuario_avaliacao_ava_avaliadorTousuario?.usu_foto || `https://api.dicebear.com/7.x/avataaars/svg?seed=${
               avaliacao.usuario_avaliacao_ava_avaliadorTousuario?.usu_nome || "Usuario"
             }`,
@@ -435,7 +435,7 @@ if (!perfilUsuarioId) return;
 
     setFeedbacks(avaliacoesFormatadas);
   } catch (error) {
-    console.error("Erro ao carregar avaliaÃ§Ãµes:",error
+    console.error("Erro ao carregar avaliações:",error
     );
   } finally {
     if (!cancelado) setCarregandoAvaliacoes(false);
@@ -449,7 +449,7 @@ return () => {
 };
 }, [perfilUsuarioId]);
 
-// BUSCAR MÃ‰DIA DAS AVALIAÃ‡Ã•ES
+// BUSCAR MÉDIA DAS AVALIAÇÕES
 useEffect(() => {
 let cancelado = false;
 
@@ -471,7 +471,7 @@ if (!perfilUsuarioId) return;
     );
 
     if (!response.ok) {
-      throw new Error("Erro ao buscar mÃ©dia das avaliaÃ§Ãµes."
+      throw new Error("Erro ao buscar média das avaliações."
       );
     }
 
@@ -482,7 +482,7 @@ if (!perfilUsuarioId) return;
       Number(data.media) || 0
     );
   } catch (error) {
-    console.error("Erro ao carregar mÃ©dia das avaliaÃ§Ãµes:",
+    console.error("Erro ao carregar média das avaliações:",
       error
     );
   }
@@ -495,7 +495,7 @@ return () => {
 };
 }, [perfilUsuarioId]);
 
-// CARROSSEL DE AVALIAÃ‡Ã•ES
+// CARROSSEL DE AVALIAÇÕES
 useEffect(() => {
 if (feedbacks.length === 0) return;
 const interval = setInterval(() => {
@@ -508,7 +508,7 @@ return () =>
   clearInterval(interval);
 }, [feedbacks.length]);
 
-// CARROSSEL DE DIVISÃ•ES
+// CARROSSEL DE DIVISÕES
 useEffect(() => {
   if ( divisoesUsuarioState.length === 0 ) {
     return;
@@ -524,7 +524,7 @@ return () => clearInterval(interval);
 
 }, [divisoesUsuarioState.length]);
 
-// NAVEGAÃ‡ÃƒO DAS AVALIAÃ‡Ã•ES
+// NAVEGAÇÃO DAS AVALIAÇÕES
 const goToPrevious = () => {
   if (feedbacks.length === 0) return;
   setCurrentIndex(
@@ -541,7 +541,7 @@ const goToNext = () => {
 
 const goToSlide = (index: number) => { setCurrentIndex(index); };
 
-// NAVEGAÃ‡ÃƒO DAS DIVISÃ•ES
+// NAVEGAÇÃO DAS DIVISÕES
 const goToPreviousDivisao = () => {
   if ( divisoesUsuarioState.length === 0 ) {
    return;
@@ -583,7 +583,7 @@ const renderStars = (rating: number) => {
   ));
 };
 
-// ENVIAR AVALIAÃ‡ÃƒO
+// ENVIAR AVALIAÇÃO
 const enviarAvaliacao = async () => {
   if (avaliacaoEnviada || !podeAvaliar) {
     return;
@@ -592,7 +592,7 @@ const enviarAvaliacao = async () => {
 if (avaliacao === 0) {
   Swal.fire({
     icon: "warning",
-    title: "AtenÃ§Ã£o!",
+    title: "Atenção!",
     text: "Selecione pelo menos 1 estrela.",
     confirmButtonText: "OK",
   });
@@ -602,8 +602,8 @@ if (avaliacao === 0) {
 if (!comentario.trim()) {
   Swal.fire({
     icon: "warning",
-    title: "AtenÃ§Ã£o!",
-    text: "Escreva uma avaliaÃ§Ã£o.",
+    title: "Atenção!",
+    text: "Escreva uma avaliação.",
     confirmButtonText: "OK",
   });
   return;
@@ -612,8 +612,8 @@ if (!comentario.trim()) {
 if (gruposEmComum.length === 0) {
   Swal.fire({
     icon: "warning",
-    title: "AtenÃ§Ã£o!",
-    text: "VocÃª nÃ£o pode avaliar este usuÃ¡rio pois nÃ£o hÃ¡ grupos em comum.",
+    title: "Atenção!",
+    text: "Você não pode avaliar este usuário pois não há grupos em comum.",
     confirmButtonText: "OK",
   });
   return;
@@ -625,8 +625,8 @@ try {
   if (!token) {
     Swal.fire({
       icon: "warning",
-      title: "AtenÃ§Ã£o!",
-      text: "VocÃª precisa estar logado para avaliar.",
+      title: "Atenção!",
+      text: "Você precisa estar logado para avaliar.",
       confirmButtonText: "OK",
     });
     return;
@@ -652,8 +652,8 @@ try {
     if (response.status === 409) {
       Swal.fire({
         icon: "warning",
-        title: "AvaliaÃ§Ã£o Duplicada",
-        text: "VocÃª jÃ¡ avaliou este usuÃ¡rio.",
+        title: "Avaliação Duplicada",
+        text: "Você já avaliou este usuário.",
         confirmButtonText: "OK",
       });
       return;
@@ -663,14 +663,14 @@ try {
       Swal.fire({
         icon: "warning",
         title: "Acesso Negado",
-        text: erro.erro || "VocÃª nÃ£o pode avaliar este usuÃ¡rio.",
+        text: erro.erro || "Você não pode avaliar este usuário.",
         confirmButtonText: "OK",
       });
       return;
     }
 
     throw new Error(
-      erro.erro || "Erro ao enviar avaliaÃ§Ã£o."
+      erro.erro || "Erro ao enviar avaliação."
     );
   }
 
@@ -683,7 +683,7 @@ try {
 
   const novaAvaliacao: Feedback = {
     id: Number(avaliacaoCriada?.ava_id) || Date.now(),
-    name: user?.name || "UsuÃ¡rio",
+    name: user?.name || "Usuário",
     rating: avaliacao,
     text: comentario.trim(),
     avatar: user?.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.name || "Usuario"}`,
@@ -692,7 +692,7 @@ try {
   setFeedbacks((prev) => [ novaAvaliacao,...prev,]);
   setCurrentIndex(0);
 
-  // Atualiza a mÃ©dia
+  // Atualiza a média
   const mediaResponse = await fetch( `${API_BASE_URL}/avaliacoes/${perfilUsuarioId}/media`,{
       headers: { Authorization: `Bearer ${token}`,},
     }
@@ -705,17 +705,17 @@ try {
 
   Swal.fire({
     icon: "success",
-    title: "AvaliaÃ§Ã£o enviada!",
-    text: "Sua avaliaÃ§Ã£o foi registrada.",
+    title: "Avaliação enviada!",
+    text: "Sua avaliação foi registrada.",
     confirmButtonText: "OK",
   });
 } catch (error) {
-  console.error( "Erro ao enviar avaliaÃ§Ã£o:", error);
+  console.error( "Erro ao enviar avaliação:", error);
 
   Swal.fire({
     icon: "error",
     title: "Erro!",
-    text: error instanceof Error? error.message: "NÃ£o foi possÃ­vel enviar sua avaliaÃ§Ã£o.",
+    text: error instanceof Error? error.message: "Não foi possível enviar sua avaliação.",
     confirmButtonText: "OK",
   });
 }
@@ -737,7 +737,7 @@ return (
 
         <div className="foto-participante">
           {fotoPerfil ? (
-            <button type="button" className="foto-participante-button" onClick={() => setFotoZoom(true)} aria-label="Ampliar foto do usuÃ¡rio">
+            <button type="button" className="foto-participante-button" onClick={() => setFotoZoom(true)} aria-label="Ampliar foto do usuário">
               <img
                 src={fotoPerfil}
                 alt={ displayName }
@@ -760,7 +760,7 @@ return (
           <div className="estrelas">
             {[1, 2, 3, 4, 5].map(
               (estrela) => (
-                <span key={estrela} className="estrela" title="MÃ©dia das avaliaÃ§Ãµes recebidas.">
+                <span key={estrela} className="estrela" title="Média das avaliações recebidas.">
                   <IoMdStar className={ estrela <= Math.round( mediaAvaliacoes )
                         ? "estrela-preenchida"
                         : "estrela-vazia"
@@ -774,7 +774,7 @@ return (
           <h1 className="nome-usuario">{displayName}</h1>
         </div>
 
-        {/* EDITAR PRÃ“PRIO PERFIL */}
+        {/* EDITAR PRÓPRIO PERFIL */}
         {proprioPerfil && (
           <button
             type="button"
@@ -796,28 +796,28 @@ return (
           >
             <IoCloseSharp size={28} />
           </button>
-          <img src={fotoPerfil} alt={displayName || "UsuÃ¡rio"}
+          <img src={fotoPerfil} alt={displayName || "Usuário"}
             className="foto-dialog-imagem" referrerPolicy="no-referrer"
           />
         </div>
       </div>
       )}
 
-      {/* DESCRIÃ‡ÃƒO DO USUÃRIO */}
+      {/* DESCRIÇÃO DO USUÁRIO */}
       <div className="descricao-usuario">
         <h3 className={descricaoUsuario ? "com-descricao" : "sem-descricao"}>
-          {descricaoUsuario || "Este usuÃ¡rio ainda nÃ£o adicionou uma descriÃ§Ã£o."}
+          {descricaoUsuario || "Este usuário ainda não adicionou uma descrição."}
         </h3>
       </div>
 
-      {/* AVALIAR USUÃRIO (somente em perfis de outros usuÃ¡rios) */}
+      {/* AVALIAR USUÁRIO (somente em perfis de outros usuários) */}
       {podeAvaliar && (
       <div className="avaliar-usuario">
         <span className="estrela2"><IoMdStar /></span>
 
         <div className="textos-avaliacao">
-          <h1>JÃ¡ dividiu algo com esse usuÃ¡rio?</h1>
-          <h2>Deixe sua avaliaÃ§Ã£o e ajude outros usuÃ¡rios.</h2>
+          <h1>Já dividiu algo com esse usuário?</h1>
+          <h2>Deixe sua avaliação e ajude outros usuários.</h2>
         </div>
 
         <div className="estrelas-avaliar">
@@ -849,7 +849,7 @@ return (
             if (avaliacao === 0) {
               Swal.fire({
                 icon: "warning",
-                title: "AtenÃ§Ã£o!",
+                title: "Atenção!",
                 text: "Selecione pelo menos 1 estrela.",
                 confirmButtonText:"OK",
               });
@@ -859,8 +859,8 @@ return (
             if ( gruposEmComum.length === 0 ) {
               Swal.fire({
                 icon: "warning",
-                title: "AtenÃ§Ã£o!",
-                text: "VocÃª nÃ£o pode avaliar este usuÃ¡rio pois nÃ£o hÃ¡ grupos em comum.",
+                title: "Atenção!",
+                text: "Você não pode avaliar este usuário pois não há grupos em comum.",
                 confirmButtonText: "OK",
               });
               return;
@@ -878,7 +878,7 @@ return (
       </div>
       )}
 
-      {/* MODAL DA AVALIAÃ‡ÃƒO */}
+      {/* MODAL DA AVALIAÇÃO */}
       <Dialog open={mostrarComentario} onOpenChange={ setMostrarComentario }>
         {mostrarComentario ? (
           <DialogContent>
@@ -892,7 +892,7 @@ return (
             <DialogHeader>
               <DialogTitle>Como foi essa parceria?</DialogTitle>
               <DialogDescription>
-                Diga o que achou de dividir com esse usuÃ¡rio.
+                Diga o que achou de dividir com esse usuário.
               </DialogDescription>
             </DialogHeader>
 
@@ -922,9 +922,9 @@ return (
         ) : null}
       </Dialog>
 
-      {/* DIVISÃ•ES */}
+      {/* DIVISÕES */}
       <div className="participante-divisoes">
-        <h1 className="titulo-participante">DivisÃµes de {displayName}:</h1>
+        <h1 className="titulo-participante">Divisões de {displayName}:</h1>
 
         {carregandoDivisoes ? (
           <DivisionSkeleton rows={1} />
@@ -933,7 +933,7 @@ return (
             <div className="participante-divisoes-carousel-wrapper">
               <button type="button"
                 className="participante-divisoes-carousel-arrow participante-divisoes-carousel-arrow-left"
-                onClick={ goToPreviousDivisao} aria-label="DivisÃ£o anterior"
+                onClick={ goToPreviousDivisao} aria-label="Divisão anterior"
               >
                 <FaChevronLeft />
               </button>
@@ -1004,13 +1004,13 @@ return (
                                 {divisao.price}{divisao.icone === "streaming" ? " / pessoa" : ""}
                               </span>
                             </div>
-                            <p>LÃ­der: {divisao.lider}</p>
+                            <p>Líder: {divisao.lider}</p>
                             {divisao.planName && <p className="vagas-card__hide-mobile">Plano: {divisao.planName}</p>}
                             <p className="vagas-card__hide-mobile">{divisao.memberCount} pessoa(s) no grupo</p>
-                            <p>{divisao.slots} vagas disponÃ­veis</p>
+                            <p>{divisao.slots} vagas disponíveis</p>
                           </div>
 
-                          <button type="button" className="vagas-card__more" aria-label="Abrir divisÃ£o" onClick={(event) => { event.stopPropagation(); setDivisaoSelecionada(divisao); }}>
+                          <button type="button" className="vagas-card__more" aria-label="Abrir divisão" onClick={(event) => { event.stopPropagation(); setDivisaoSelecionada(divisao); }}>
                             <FaEllipsisH />
                           </button>
                         </article>
@@ -1023,7 +1023,7 @@ return (
               <button type="button"
                 className="participante-divisoes-carousel-arrow participante-divisoes-carousel-arrow-right"
                 onClick={goToNextDivisao}
-                aria-label="PrÃ³xima divisÃ£o"
+                aria-label="Próxima divisão"
               >
                 <FaChevronRight />
               </button>
@@ -1039,18 +1039,18 @@ return (
                         : ""
                     }`}
                     onClick={() => goToDivisaoSlide(index)}
-                    aria-label={`Ir para divisÃ£o ${index + 1}`}
+                    aria-label={`Ir para divisão ${index + 1}`}
                   />
                 )
               )}
             </div>
           </>
         ) : (
-          <p className="participante-divisoes-vazio">Este usuÃ¡rio ainda nÃ£o participa de nenhuma divisÃ£o.</p>
+          <p className="participante-divisoes-vazio">Este usuário ainda não participa de nenhuma divisão.</p>
         )}
       </div>
 
-      {/* MODAL DA DIVISÃƒO */}
+      {/* MODAL DA DIVISÃO */}
       <Dialog open={Boolean(divisaoSelecionada)}
         onOpenChange={(open) => !open && setDivisaoSelecionada(null)}
       >
@@ -1070,8 +1070,8 @@ return (
                     <img src={divisaoSelecionada.liderAvatar} alt={divisaoSelecionada.lider} className="division-dialog__leader-avatar-image" />
                   </div>
                   <div className="division-dialog__leader-info">
-                    <strong>LÃ­der: {divisaoSelecionada.lider}</strong>
-                    <div className="division-dialog__stars">Sem avaliaÃ§Ãµes</div>
+                    <strong>Líder: {divisaoSelecionada.lider}</strong>
+                    <div className="division-dialog__stars">Sem avaliações</div>
                   </div>
                 </div>
               </div>
@@ -1086,22 +1086,22 @@ return (
               </div>
               {divisaoSelecionada.icone === "streaming" && (
                 <div className="division-dialog__stream-details">
-                  <p>Plano: <strong>{divisaoSelecionada.planName || "NÃ£o informado"}</strong></p>
-                  <p>Valor total atual: <strong>{divisaoSelecionada.totalPlanPrice || "R$ â€”"}</strong></p>
-                  <p>DivisÃ£o entre {divisaoSelecionada.memberCount} {divisaoSelecionada.memberCount === 1 ? "pessoa" : "pessoas"}: <strong>{divisaoSelecionada.price}</strong></p>
+                  <p>Plano: <strong>{divisaoSelecionada.planName || "Não informado"}</strong></p>
+                  <p>Valor total atual: <strong>{divisaoSelecionada.totalPlanPrice || "R$ —"}</strong></p>
+                  <p>Divisão entre {divisaoSelecionada.memberCount} {divisaoSelecionada.memberCount === 1 ? "pessoa" : "pessoas"}: <strong>{divisaoSelecionada.price}</strong></p>
                 </div>
               )}
-              <p className="division-dialog__slots">Vagas disponÃ­veis: {divisaoSelecionada.slots}</p>
+              <p className="division-dialog__slots">Vagas disponíveis: {divisaoSelecionada.slots}</p>
 
               {divisaoSelecionada.icone === "viagens" && (
                 <div className="division-dialog__trip-details">
                   <div>
                     <strong>Partida</strong>
-                    <span>{divisaoSelecionada.partida || "NÃ£o informado"}</span>
+                    <span>{divisaoSelecionada.partida || "Não informado"}</span>
                   </div>
                   <div>
                     <strong>Destino</strong>
-                    <span>{divisaoSelecionada.destino || "NÃ£o informado"}</span>
+                    <span>{divisaoSelecionada.destino || "Não informado"}</span>
                   </div>
                 </div>
               )}
@@ -1111,19 +1111,19 @@ return (
               </DialogDescription>
 
               <button type="button" className="division-dialog__action">
-                Participar da DivisÃ£o
+                Participar da Divisão
               </button>
             </div>
           </DialogContent>
         ) : null}
       </Dialog>
 
-      {/* AVALIAÃ‡Ã•ES */}
+      {/* AVALIAÇÕES */}
       <div className="participante-avaliacoes">
-        <h1 className="titulo-participante">Como outros usuÃ¡rios avaliam{" "}{displayName}?</h1>
+        <h1 className="titulo-participante">Como outros usuários avaliam{" "}{displayName}?</h1>
 
         {carregandoAvaliacoes ? (
-          <p>Carregando avaliaÃ§Ãµes...</p>
+          <p>Carregando avaliações...</p>
         ) : feedbacks.length > 0 ? (
           <>
             <div className="participante-feedback-carousel-wrapper">
@@ -1172,7 +1172,7 @@ return (
 
               <button type="button"
                 className="participante-feedback-carousel-arrow participante-feedback-carousel-arrow-right"
-                onClick={goToNext} aria-label="PrÃ³ximo"
+                onClick={goToNext} aria-label="Próximo"
               >
                 <FaChevronRight />
               </button>
@@ -1188,14 +1188,14 @@ return (
                         : ""
                     }`}
                     onClick={() => goToSlide(index)}
-                    aria-label={`Ir para avaliaÃ§Ã£o ${index + 1}`}
+                    aria-label={`Ir para avaliação ${index + 1}`}
                   />
                 )
               )}
             </div>
           </>
         ) : (
-          <p className="participante-feedbacks-vazio">Nenhuma avaliaÃ§Ã£o recebida ainda.</p>
+          <p className="participante-feedbacks-vazio">Nenhuma avaliação recebida ainda.</p>
         )}
       </div>
     </section>

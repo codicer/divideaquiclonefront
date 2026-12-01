@@ -1,10 +1,10 @@
-﻿import { useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { ShaderGradientCanvas, ShaderGradient } from "@shadergradient/react";
 import { HiEye, HiMiniEyeSlash } from "react-icons/hi2";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import BtnClose from "../components/btnClose";
-import Logo from "../assets/Icons/Ã­coneBranco.png";
+import Logo from "../assets/Icons/iconeBranco.png";
 import "../css/Login.css";
 import "../css/MinCss/LoginMin.css";
 import "../css/RedefinirSenha.css";
@@ -70,11 +70,11 @@ export function RedefinirSenha() {
     event.preventDefault();
     setErro("");
     if (!SENHA_SEGURA.test(senha)) {
-      setErro("Use pelo menos 8 caracteres, uma letra maiÃºscula, um nÃºmero e um sÃ­mbolo (@$!%*?&_).");
+      setErro("Use pelo menos 8 caracteres, uma letra maiúscula, um número e um símbolo (@$!%*?&_).");
       return;
     }
     if (senha !== confirmacao) {
-      setErro("As senhas nÃ£o coincidem.");
+      setErro("As senhas não coincidem.");
       return;
     }
 
@@ -86,7 +86,7 @@ export function RedefinirSenha() {
       const mensagem = axios.isAxiosError(requestError)
         ? requestError.response?.data?.erro
         : undefined;
-      setErro(mensagem || "NÃ£o foi possÃ­vel redefinir a senha. Solicite um novo link.");
+      setErro(mensagem || "Não foi possível redefinir a senha. Solicite um novo link.");
     } finally {
       setEnviando(false);
     }
@@ -110,7 +110,7 @@ export function RedefinirSenha() {
         <div className="DivSideTexte">
           <h1>
             Sua conta de volta <br />
-            sem complicaÃ§Ã£o.
+            sem complicação.
           </h1>
           <p className="SubtituloLogin">Crie uma nova senha e continue dividindo.</p>
         </div>
@@ -124,9 +124,9 @@ export function RedefinirSenha() {
             <div className="conteudo-login">
               <div className="login-card redefinir-card">
                 <div className="redefinir-intro">
-                  <span>RECUPERAÃ‡ÃƒO DE SENHA</span>
+                  <span>RECUPERAÇÃO DE SENHA</span>
                   <h1>Senha atualizada!</h1>
-                  <p>Agora vocÃª jÃ¡ pode entrar com sua nova senha.</p>
+                  <p>Agora você já pode entrar com sua nova senha.</p>
                 </div>
                 <Link className="Btn-Logar redefinir-link-btn" to="/login"><span>Ir para o login</span></Link>
               </div>
@@ -137,9 +137,9 @@ export function RedefinirSenha() {
             <div className="conteudo-login">
               <div className="login-card redefinir-card">
                 <div className="redefinir-intro">
-                  <span>RECUPERAÃ‡ÃƒO DE SENHA</span>
-                  <h1>Link invÃ¡lido</h1>
-                  <p>Este link nÃ£o contÃ©m um cÃ³digo vÃ¡lido. Solicite uma nova redefiniÃ§Ã£o de senha.</p>
+                  <span>RECUPERAÇÃO DE SENHA</span>
+                  <h1>Link inválido</h1>
+                  <p>Este link não contém um código válido. Solicite uma nova redefinição de senha.</p>
                 </div>
                 <Link className="Btn-Logar redefinir-link-btn" to="/login"><span>Voltar para o login</span></Link>
               </div>
@@ -150,7 +150,7 @@ export function RedefinirSenha() {
             <div className="conteudo-login">
               <div className="login-card redefinir-card">
                 <div className="redefinir-intro">
-                  <span>RECUPERAÃ‡ÃƒO DE SENHA</span>
+                  <span>RECUPERAÇÃO DE SENHA</span>
                   <h1>Crie uma nova senha</h1>
                   <p>Escolha uma senha segura para acessar sua conta.</p>
                 </div>
@@ -197,7 +197,7 @@ export function RedefinirSenha() {
                     <button
                       type="button"
                       className="eye-button-login"
-                      aria-label={mostrarConfirmacao ? "Ocultar confirmaÃ§Ã£o" : "Mostrar confirmaÃ§Ã£o"}
+                      aria-label={mostrarConfirmacao ? "Ocultar confirmação" : "Mostrar confirmação"}
                       onClick={() => setMostrarConfirmacao((visivel) => !visivel)}
                     >
                       {mostrarConfirmacao ? <HiMiniEyeSlash /> : <HiEye />}
@@ -205,7 +205,7 @@ export function RedefinirSenha() {
                   </div>
                 </div>
 
-                <p className="redefinir-requisitos">8 caracteres ou mais, uma letra maiÃºscula, um nÃºmero e um sÃ­mbolo.</p>
+                <p className="redefinir-requisitos">8 caracteres ou mais, uma letra maiúscula, um número e um símbolo.</p>
                 {erro && <p className="redefinir-erro" role="alert">{erro}</p>}
                 <button className="Btn-Logar redefinir-submit" type="submit" disabled={enviando}>
                   <span>{enviando ? "Salvando..." : "Salvar nova senha"}</span>

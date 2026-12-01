@@ -1,4 +1,4 @@
-﻿import { useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { ShaderGradientCanvas, ShaderGradient } from "@shadergradient/react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
@@ -9,7 +9,7 @@ import "../css/Cadastro.css";
 import "../css/MinCss/CadastroMin.css";
 import "../css/sweetAlert/sweetAlert.css";
 import GoogleIcon from "../assets/Icons/google-icon.svg";
-import logoCadastro from "../assets/Icons/Ã­coneBranco.png";
+import logoCadastro from "../assets/Icons/iconeBranco.png";
 import { HiEye, HiMiniEyeSlash } from "react-icons/hi2";
 import BtnClose from "../components/btnClose";
 import { formatCPF, regexCPF, validarCPF } from "../utils/cpf";
@@ -79,7 +79,7 @@ export function Cadastro() {
     wireframe: false,
   } as any;
 
-  const regexNome = /^[A-Za-zÃ€-Ã–Ã˜-Ã¶Ã¸-Ã¿\s]+$/;
+  const regexNome = /^[\\p{L}\\s]+$/u;
   const regexTelefone = /^\(\d{2}\)\s\d{5}-\d{4}$/;
   const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const regexSenha = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_])[A-Za-z\d@$!%*?&_]{8,}$/;
@@ -120,8 +120,8 @@ export function Cadastro() {
     if (!nome || !dataNascimento || !cpf || !telefone || !email || !senha) {
       Swal.fire({
         icon: "warning",
-        title: "AtenÃ§Ã£o!",
-        text: "VocÃª precisa preencher todos os campos.",
+        title: "Atenção!",
+        text: "Você precisa preencher todos os campos.",
         confirmButtonText: "OK",
         ...estiloSwal,
       });
@@ -131,8 +131,8 @@ export function Cadastro() {
     if (!regexNome.test(nome)) {
       Swal.fire({
         icon: "error",
-        title: "Nome invÃ¡lido",
-        text: "Digite um nome vÃ¡lido.",
+        title: "Nome inválido",
+        text: "Digite um nome válido.",
         confirmButtonText: "OK",
         ...estiloSwal,
       });
@@ -142,8 +142,8 @@ export function Cadastro() {
     if (!regexCPF.test(cpf) || !validarCPF(cpf)) {
       Swal.fire({
         icon: "error",
-        title: "CPF invÃ¡lido",
-        text: "Digite um CPF vÃ¡lido.",
+        title: "CPF inválido",
+        text: "Digite um CPF válido.",
         confirmButtonText: "OK",
         ...estiloSwal,
       });
@@ -153,8 +153,8 @@ export function Cadastro() {
     if (!regexTelefone.test(telefone)) {
       Swal.fire({
         icon: "error",
-        title: "Telefone invÃ¡lido",
-        text: "Digite um telefone vÃ¡lido.",
+        title: "Telefone inválido",
+        text: "Digite um telefone válido.",
         confirmButtonText: "OK",
         ...estiloSwal,
       });
@@ -164,8 +164,8 @@ export function Cadastro() {
     if (!regexEmail.test(email)) {
       Swal.fire({
         icon: "error",
-        title: "E-mail invÃ¡lido",
-        text: "Digite um e-mail vÃ¡lido.",
+        title: "E-mail inválido",
+        text: "Digite um e-mail válido.",
         confirmButtonText: "OK",
         ...estiloSwal,
       });
@@ -175,8 +175,8 @@ export function Cadastro() {
     if (!regexSenha.test(senha)) {
       Swal.fire({
         icon: "error",
-        title: "Senha invÃ¡lida",
-        text: "A senha deve ter pelo menos 8 caracteres, uma letra maiÃºscula, um nÃºmero e um caractere especial.",
+        title: "Senha inválida",
+        text: "A senha deve ter pelo menos 8 caracteres, uma letra maiúscula, um número e um caractere especial.",
         confirmButtonText: "OK",
         ...estiloSwal,
       });
@@ -204,7 +204,7 @@ export function Cadastro() {
       const data = await response.json();
 
       if (!response.ok) {
-        if (data.erro === "Email jÃ¡ cadastrado!") {
+        if (data.erro === "Email já cadastrado!") {
           navigate("/login", { replace: true });
           return;
         }
@@ -271,7 +271,7 @@ export function Cadastro() {
           />
         </div>
         <div className="DivSideTexte-cadastro">
-          <h1>Pronto para Dividir sem DiscussÃ£o? EntÃ£o crie sua Conta aqui</h1>
+          <h1>Pronto para Dividir sem Discussão? Então crie sua Conta aqui</h1>
         </div>
       </section>
 
@@ -290,7 +290,7 @@ export function Cadastro() {
               type="text"
               autoComplete="name"
               className="InpCadastro"
-              placeholder="Ex.: JoÃ£o da Silva"
+              placeholder="Ex.: João da Silva"
               value={nome}
               onChange={(e) => setNome(e.target.value)}
             />
@@ -325,7 +325,7 @@ export function Cadastro() {
           </div>
 
           <div className="campo-cadastro telefone-card">
-            <label htmlFor="telefone">NÃºmero de Telefone: *</label>
+            <label htmlFor="telefone">Número de Telefone: *</label>
             <input
               id="telefone"
               type="tel"
@@ -386,9 +386,9 @@ export function Cadastro() {
           </button>
 
           <p className="Logar">
-            JÃ¡ tem uma conta?{" "}
+            Já tem uma conta?{" "}
             <Link to="/login" className="btn-logar">
-              FaÃ§a seu Login.
+              Faça seu Login.
             </Link>
           </p>
 

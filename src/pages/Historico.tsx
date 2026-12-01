@@ -1,4 +1,4 @@
-﻿import { Nav } from "../components/Nav";
+import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import {
   FiDivideCircle,
@@ -32,7 +32,7 @@ const categoryButtons: Array<{ key: CategoryKey | "all"; label: string; icon: Re
   { key: "all", label: "Todos", icon: <FaEllipsisH /> },
   { key: "viagens", label: "Viagens", icon: <FaCar /> },
   { key: "streaming", label: "Streamer", icon: <FaPlay /> },
-  { key: "despesas", label: "Custos DomÃ©sticos", icon: <FaHouseUser /> },
+  { key: "despesas", label: "Custos Domésticos", icon: <FaHouseUser /> },
   { key: "outros", label: "Outros", icon: <FaEllipsisH /> },
 ];
 
@@ -69,7 +69,7 @@ type BackendGroup = {
     men_valor?: string | number | null;
   } | null;
 
-  // Prisma devolve stream[] (mesmo com gru_id Ãºnico).
+  // Prisma devolve stream[] (mesmo com gru_id único).
   stream?: DadosStreaming[] | DadosStreaming | null;
 
   viagem?: {
@@ -140,7 +140,7 @@ const formatarBRL = (valor: number) =>
     currency: "BRL",
   }).format(valor);
 
-// MantÃ©m os rÃ³tulos compactos como no grÃ¡fico original (ex.: 20.000 / 10.000).
+// Mantém os rótulos compactos como no gráfico original (ex.: 20.000 / 10.000).
 const formatarValorBarra = (valor: number) =>
   new Intl.NumberFormat("pt-BR", {
     maximumFractionDigits: 2,
@@ -155,12 +155,12 @@ const resumoValido = (resumo?: ResumoFinanceiro): resumo is ResumoFinanceiro =>
   );
 
 /**
- * Exporta um PNG do quadro de economia, com os valores que estÃ£o visÃ­veis.
- * NÃ£o depende de bibliotecas externas nem de chamadas adicionais Ã  API.
- * O PNG tem resoluÃ§Ã£o 2400 Ã— 920 e nÃ£o inclui o botÃ£o de exportar.
+ * Exporta um PNG do quadro de economia, com os valores que estão visíveis.
+ * Não depende de bibliotecas externas nem de chamadas adicionais à API.
+ * O PNG tem resolução 2400 × 920 e não inclui o botão de exportar.
  */
 async function exportarGraficoComoPng(resumo: ResumoFinanceiro | null): Promise<void> {
-  // Garante que o texto use a mesma famÃ­lia de fonte da pÃ¡gina, quando carregada.
+  // Garante que o texto use a mesma família de fonte da página, quando carregada.
   if (document.fonts?.ready) {
     await document.fonts.ready;
   }
@@ -174,7 +174,7 @@ async function exportarGraficoComoPng(resumo: ResumoFinanceiro | null): Promise<
 
   const ctx = canvas.getContext("2d");
   if (!ctx) {
-    throw new Error("Seu navegador nÃ£o conseguiu preparar a imagem.");
+    throw new Error("Seu navegador não conseguiu preparar a imagem.");
   }
   ctx.scale(escala, escala);
 
@@ -210,7 +210,7 @@ async function exportarGraficoComoPng(resumo: ResumoFinanceiro | null): Promise<
     ctx.fillText(texto, x, y);
   };
 
-  // Fundo, formas geomÃ©tricas e brilho: reproduzem o estilo do painel da pÃ¡gina.
+  // Fundo, formas geométricas e brilho: reproduzem o estilo do painel da página.
   retanguloArredondado(0, 0, largura, altura, 49);
   ctx.save();
   ctx.clip();
@@ -254,28 +254,28 @@ async function exportarGraficoComoPng(resumo: ResumoFinanceiro | null): Promise<
   }
   ctx.restore();
 
-  // Coluna Ã  esquerda: economia total informada pela prÃ³pria API do HistÃ³rico.
+  // Coluna à esquerda: economia total informada pela própria API do Histórico.
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  textoAjustado("VocÃª economizou", 105, 163, 480, 37, 26, 700, "#ffffff");
+  textoAjustado("Você economizou", 105, 163, 480, 37, 26, 700, "#ffffff");
   const economia = resumo
     ? Math.max(0, resumo.totalSozinho - resumo.totalCompartilhado)
     : null;
   textoAjustado(
-    economia !== null ? formatarBRL(economia) : "IndisponÃ­vel",
+    economia !== null ? formatarBRL(economia) : "Indisponível",
     105, 238, 490, 59, 30, 800, "#b8ff36"
   );
   textoAjustado("Comparando com o valor", 105, 302, 480, 23, 19, 400, "#ffffff");
-  textoAjustado("que vocÃª pagaria", 105, 335, 330, 23, 19, 400, "#ffffff");
+  textoAjustado("que você pagaria", 105, 335, 330, 23, 19, 400, "#ffffff");
   ctx.font = `italic 23px ${fonte}`;
   ctx.fillStyle = "#ffffff";
-  const textoAnterior = "que vocÃª pagaria ";
+  const textoAnterior = "que você pagaria ";
   ctx.font = `400 23px ${fonte}`;
   const larguraAnterior = ctx.measureText(textoAnterior).width;
   ctx.font = `italic 23px ${fonte}`;
   ctx.fillText("sozinho.", 105 + larguraAnterior, 335);
 
-  // GrÃ¡fico: valores agregados de todos os grupos; a altura Ã© proporcional.
+  // Gráfico: valores agregados de todos os grupos; a altura é proporcional.
   const valorSozinho = resumo?.totalSozinho ?? null;
   const valorCompartilhado = resumo?.totalCompartilhado ?? null;
   const maiorValor = Math.max(valorSozinho ?? 0, valorCompartilhado ?? 0);
@@ -303,7 +303,7 @@ async function exportarGraficoComoPng(resumo: ResumoFinanceiro | null): Promise<
       ctx.fillRect(barra.centro - larguraBarra / 2, linhaBase - alturaBarra, larguraBarra, alturaBarra);
     }
     ctx.textAlign = "center";
-    const rotulo = barra.valor !== null ? formatarValorBarra(barra.valor) : "â€”";
+    const rotulo = barra.valor !== null ? formatarValorBarra(barra.valor) : "—";
     let tamanho = 24;
     do {
       ctx.font = `400 ${tamanho}px ${fonte}`;
@@ -376,12 +376,12 @@ const obterFoto = (id: number | string, foto?: string | null) =>
 
 const obterNomeGrupo = (grupo: BackendGroup) =>
   grupo.gru_nome?.trim() ||
-  `${grupo.categoria?.cat_nome || "DivisÃ£o"} ${grupo.gru_id}`;
+  `${grupo.categoria?.cat_nome || "Divisão"} ${grupo.gru_id}`;
 
 const obterNomeLider = (grupo: BackendGroup) =>
   grupo.criador?.usu_nome ||
   grupo.gru_criador_nome ||
-  "Criador da divisÃ£o";
+  "Criador da divisão";
 
   const API_URL = import.meta.env.VITE_API_URL || "https://divideaquiclone-nuvv88e2e-t-este2.vercel.app";
 
@@ -390,7 +390,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
 
     async function buscarMinhasDivisoes() {
       if (!user?.token) {
-        setErro("VocÃª precisa estar autenticado para ver suas divisÃµes.");
+        setErro("Você precisa estar autenticado para ver suas divisões.");
         setCarregando(false);
         return;
       }
@@ -408,7 +408,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
         if (!resposta.ok) {
   const detalhes = await resposta.text();
 
-  console.error("Erro ao buscar divisÃµes:", {
+  console.error("Erro ao buscar divisões:", {
     status: resposta.status,
     detalhes,
   });
@@ -425,7 +425,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
         }
       } catch (error) {
         if (ativo) {
-          setErro(error instanceof Error ? error.message : "Erro ao carregar suas divisÃµes.");
+          setErro(error instanceof Error ? error.message : "Erro ao carregar suas divisões.");
           setGrupos([]);
         }
       } finally {
@@ -445,7 +445,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
 
   async function buscarHistorico() {
     if (!user?.token) {
-      setHistoricoErro("VocÃª precisa estar autenticado para ver o histÃ³rico.");
+      setHistoricoErro("Você precisa estar autenticado para ver o histórico.");
       setHistorico([]);
       setResumoFinanceiro(null);
       setHistoricoCarregando(false);
@@ -483,7 +483,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
         setHistoricoErro(
           error instanceof Error
             ? error.message
-            : "Erro ao carregar o histÃ³rico financeiro."
+            : "Erro ao carregar o histórico financeiro."
         );
         setHistorico([]);
         setResumoFinanceiro(null);
@@ -526,7 +526,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
     return activeCategory === "all" || categoria === activeCategory;
   });
 
-  // O grÃ¡fico vem da API /historico e nÃ£o depende do filtro de categorias.
+  // O gráfico vem da API /historico e não depende do filtro de categorias.
   const totalSozinho = resumoFinanceiro?.totalSozinho ?? 0;
   const totalComDivideAqui = resumoFinanceiro?.totalCompartilhado ?? 0;
   const totalEconomizado = Math.max(0, totalSozinho - totalComDivideAqui);
@@ -534,10 +534,10 @@ const obterNomeLider = (grupo: BackendGroup) =>
   const alturaBarra = (valor: number) =>
     maiorValor > 0 ? `${(valor / maiorValor) * 78}%` : "0%";
   const rotuloGrafico = (valor: number) =>
-    resumoFinanceiro ? formatarValorBarra(valor) : "â€”";
+    resumoFinanceiro ? formatarValorBarra(valor) : "—";
   const valorEconomiaTexto = resumoFinanceiro
     ? formatarBRL(totalEconomizado)
-    : historicoCarregando ? "â€”" : "IndisponÃ­vel";
+    : historicoCarregando ? "—" : "Indisponível";
 
    if (carregando) {
     return <LoadingScreen forcar />;
@@ -554,17 +554,17 @@ const obterNomeLider = (grupo: BackendGroup) =>
 
             <div className="container-infograf">
               <p className="p-infograf">
-                <span className="txt-infograf">VocÃª economizou</span>
+                <span className="txt-infograf">Você economizou</span>
                 <br />
                 <span
                   className="txt-verde"
-                  title="Economia estimada com base nos custos dos grupos e na divisÃ£o entre seus participantes."
+                  title="Economia estimada com base nos custos dos grupos e na divisão entre seus participantes."
                   aria-live="polite"
                 >{valorEconomiaTexto}</span>
                 <br />
                 <span className="txt-infograf3">
                   Comparando com o valor<br />
-                  que vocÃª pagaria <i>sozinho.</i>
+                  que você pagaria <i>sozinho.</i>
                 </span>
               </p>
             </div>
@@ -574,7 +574,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
               role="img"
               aria-label={resumoFinanceiro
                 ? `Soma dos grupos: ${formatarBRL(totalSozinho)} pagando sozinho, ${formatarBRL(totalComDivideAqui)} com o DivideAqui e ${formatarBRL(totalEconomizado)} de economia.`
-                : "Resumo financeiro indisponÃ­vel no momento."}
+                : "Resumo financeiro indisponível no momento."}
             >
               <div className="grafico-area">
                 <div className="grafico-item">
@@ -605,11 +605,11 @@ const obterNomeLider = (grupo: BackendGroup) =>
             <button
               type="button"
               className="btn-upload"
-              aria-label="Baixar imagem do grÃ¡fico em PNG"
+              aria-label="Baixar imagem do gráfico em PNG"
               onClick={() => {
                 void exportarGraficoComoPng(resumoFinanceiro).catch((erro) => {
-                  console.error("Erro ao exportar grÃ¡fico:", erro);
-                  window.alert("NÃ£o foi possÃ­vel baixar o grÃ¡fico. Tente novamente.");
+                  console.error("Erro ao exportar gráfico:", erro);
+                  window.alert("Não foi possível baixar o gráfico. Tente novamente.");
                 });
               }}
             >
@@ -620,7 +620,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
           <div className="container-status">
             <div className="container-totaldiv">
               <div className="icon-dividediv"><FiDivideCircle className="icon-divide" /></div>
-              <p className="p-totaldiv">Total de DivisÃµes</p>
+              <p className="p-totaldiv">Total de Divisões</p>
               <p className="num-totaldiv">{grupos.length}</p>
             </div>
             <div className="container-atrasados">
@@ -632,7 +632,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
         </div>
 
         <div className="div-suasdivisoes">
-          <h1 className="h1-suasdivisoes">Suas DivisÃµes</h1>
+          <h1 className="h1-suasdivisoes">Suas Divisões</h1>
           <div className="DivServicos">
             {categoryButtons.map(({ key, label, icon }) => (
               <button
@@ -650,16 +650,16 @@ const obterNomeLider = (grupo: BackendGroup) =>
 
         <section className=
         {`Sct-suasdivisoes ${gruposFiltrados.length === 0 ? 
-        "sem-grupos" : ""}`}aria-label="CartÃµes das suas divisÃµes">
+        "sem-grupos" : ""}`}aria-label="Cartões das suas divisões">
           {carregando ? (
-            <p>Carregando suas divisÃµes...</p>
+            <p>Carregando suas divisões...</p>
           ) : erro ? (
             <p role="alert">{erro}</p>
           ) : gruposFiltrados.length === 0 ? (
             <p>
               {grupos.length === 0
-                ? "VocÃª ainda nÃ£o participa de nenhuma divisÃ£o."
-                : "Nenhuma divisÃ£o encontrada nesta categoria."}
+                ? "Você ainda não participa de nenhuma divisão."
+                : "Nenhuma divisão encontrada nesta categoria."}
             </p>
           ) : (
             gruposFiltrados.map((grupo) => {
@@ -727,7 +727,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
     {grupo.gru_visibilidade === false && (
       <FiLock
         className="card-cadeado"
-        aria-label="DivisÃ£o privada"
+        aria-label="Divisão privada"
       />
     )}
 
@@ -741,7 +741,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
         );
 
         const nomeParticipante =
-          participacao.usuario?.usu_nome || `UsuÃ¡rio ${idParticipante}`;
+          participacao.usuario?.usu_nome || `Usuário ${idParticipante}`;
 
         const fotoParticipante = obterFoto(
           idParticipante,
@@ -758,7 +758,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
             title={ehUsuarioAtual ? nomeParticipante : `Ver perfil de ${nomeParticipante}`}
             aria-label={
               ehUsuarioAtual
-                ? `VocÃª: ${nomeParticipante}`
+                ? `Você: ${nomeParticipante}`
                 : `Ver perfil de ${nomeParticipante}`
             }
             onClick={(event) => {
@@ -790,7 +790,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
         </strong>
       </div>
 
-      <p>Vagas disponÃ­veis: {vagasDisponiveis}</p>
+      <p>Vagas disponíveis: {vagasDisponiveis}</p>
     </div>
 
     <button
@@ -827,7 +827,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
   <tbody id="historico-registros">
     {historicoCarregando ? (
       <tr>
-        <td colSpan={5}>Carregando histÃ³rico financeiro...</td>
+        <td colSpan={5}>Carregando histórico financeiro...</td>
       </tr>
     ) : historicoErro ? (
       <tr>
@@ -836,7 +836,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
     ) : historico.length === 0 ? (
       <tr>
         <td colSpan={5} className="sem-movimentacoes">
-          VocÃª ainda nÃ£o possui movimentaÃ§Ãµes financeiras.
+          Você ainda não possui movimentações financeiras.
         </td>
       </tr>
     ) : (
@@ -895,8 +895,8 @@ const obterNomeLider = (grupo: BackendGroup) =>
                 {historicoExpandido && historico.length <= LIMITE_HISTORICO_INICIAL && (
                   <span className="historico-lista-feedback" role="status">
                     {historico.length === 1
-                      ? "O Ãºnico registro jÃ¡ estÃ¡ visÃ­vel."
-                      : `Todos os ${historico.length} registros jÃ¡ estÃ£o visÃ­veis.`}
+                      ? "O único registro já está visível."
+                      : `Todos os ${historico.length} registros já estão visíveis.`}
                   </span>
                 )}
               </div>
@@ -961,7 +961,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
 
           <DialogDescription>
             {grupo.gru_descricao?.trim() ||
-              "Confira as informaÃ§Ãµes desta divisÃ£o."}
+              "Confira as informações desta divisão."}
           </DialogDescription>
         </DialogHeader>
 
@@ -972,7 +972,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
           </p>
 
           <p>
-            <strong>LÃ­der:</strong> {obterNomeLider(grupo)}
+            <strong>Líder:</strong> {obterNomeLider(grupo)}
           </p>
 
           <p>
@@ -985,14 +985,14 @@ const obterNomeLider = (grupo: BackendGroup) =>
             <>
               <p>
                 <strong>Plano:</strong>{" "}
-                {streaming?.str_plano || "NÃ£o informado"}
+                {streaming?.str_plano || "Não informado"}
               </p>
 
               <p>
                 <strong>Valor total do plano:</strong>{" "}
                 {valorStreaming != null
                   ? formatarBRL(valorStreaming)
-                  : "NÃ£o informado"}
+                  : "Não informado"}
               </p>
             </>
           )}
@@ -1001,12 +1001,12 @@ const obterNomeLider = (grupo: BackendGroup) =>
             <>
               <p>
                 <strong>Partida:</strong>{" "}
-                {grupo.viagem?.via_partida || "NÃ£o informada"}
+                {grupo.viagem?.via_partida || "Não informada"}
               </p>
 
               <p>
                 <strong>Destino:</strong>{" "}
-                {grupo.viagem?.via_destino || "NÃ£o informado"}
+                {grupo.viagem?.via_destino || "Não informado"}
               </p>
             </>
           )}
@@ -1016,12 +1016,12 @@ const obterNomeLider = (grupo: BackendGroup) =>
           </p>
 
           <p>
-            <strong>Vagas disponÃ­veis:</strong> {vagas}
+            <strong>Vagas disponíveis:</strong> {vagas}
           </p>
 
           <p>
             <strong>Visibilidade:</strong>{" "}
-            {grupo.gru_visibilidade === false ? "Privado" : "PÃºblico"}
+            {grupo.gru_visibilidade === false ? "Privado" : "Público"}
           </p>
 
           <div className="historico-grupo-membros">
@@ -1034,7 +1034,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
                 );
 
                 const nome =
-                  participacao.usuario?.usu_nome || `UsuÃ¡rio ${id}`;
+                  participacao.usuario?.usu_nome || `Usuário ${id}`;
 
                 const ehUsuarioAtual = id === usuarioAtualId;
 
@@ -1061,7 +1061,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
 
                     <span>
                       {nome}
-                      {ehUsuarioAtual ? " (vocÃª)" : ""}
+                      {ehUsuarioAtual ? " (você)" : ""}
                     </span>
                   </button>
                 );
@@ -1075,7 +1075,7 @@ const obterNomeLider = (grupo: BackendGroup) =>
               setGrupoSelecionado(null);
               navigate(`/detalhedivisao/${grupo.gru_id}`);
             }}
-          >Detalhe da DivisÃ£o</button>
+          >Detalhe da Divisão</button>
         </div>
       </DialogContent>
     );

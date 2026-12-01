@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import Swal from "sweetalert2";
 import { FaPlay, FaCar, FaHouseUser, FaEllipsisH } from "react-icons/fa";
@@ -78,7 +78,7 @@ export function Convite() {
 
   useEffect(() => {
     if (!id) {
-      setErro("Convite invÃ¡lido ou incompleto.");
+      setErro("Convite inválido ou incompleto.");
       setCarregando(false);
       return;
     }
@@ -98,13 +98,13 @@ export function Convite() {
         if (!ativo) return;
 
         if (!resposta.ok) {
-          throw new Error("DivisÃ£o nÃ£o encontrada.");
+          throw new Error("Divisão não encontrada.");
         }
 
         const dados: Grupo = await resposta.json();
         if (ativo) setGrupo(dados);
 
-        // Logado: verifica se jÃ¡ existe solicitaÃ§Ã£o para este grupo privado.
+        // Logado: verifica se já existe solicitação para este grupo privado.
         if (ativo && token && user?.token) {
           const respostaSolicitacao = await fetch(
             `${API_BASE_URL}/grupos/${id}/solicitacoes/minha`,
@@ -122,7 +122,7 @@ export function Convite() {
           setErro(
             error instanceof Error
               ? error.message
-              : "NÃ£o foi possÃ­vel carregar o convite.",
+              : "Não foi possível carregar o convite.",
           );
           setGrupo(null);
         }
@@ -147,16 +147,16 @@ export function Convite() {
       <main className="convite-page">
         <div className="convite-card convite-card-erro">
           <div className="convite-badge convite-badge-erro">Convite</div>
-          <h1 className="convite-erro-titulo">Ops! Convite indisponÃ­vel</h1>
+          <h1 className="convite-erro-titulo">Ops! Convite indisponível</h1>
           <p className="convite-erro-texto">
-            {erro || "Este convite aponta para uma divisÃ£o que nÃ£o existe mais."}
+            {erro || "Este convite aponta para uma divisão que não existe mais."}
           </p>
           <button
             type="button"
             className="convite-botao"
             onClick={() => navigate("/divisoes")}
           >
-            Ver outras divisÃµes
+            Ver outras divisões
           </button>
         </div>
       </main>
@@ -165,7 +165,7 @@ export function Convite() {
 
   const participantes = (grupo.participacoes ?? []).map((p) => ({
     id: p.usuario?.usu_id ?? p.usu_id,
-    nome: p.usuario?.usu_nome || `UsuÃ¡rio ${p.usu_id}`,
+    nome: p.usuario?.usu_nome || `Usuário ${p.usu_id}`,
     foto: p.usuario?.usu_foto,
   }));
 
@@ -192,10 +192,10 @@ export function Convite() {
 
   const nomeGrupo =
     grupo.gru_nome?.trim() ||
-    `${grupo.categoria?.cat_nome || "DivisÃ£o"} ${grupo.gru_id}`;
+    `${grupo.categoria?.cat_nome || "Divisão"} ${grupo.gru_id}`;
 
   const nomeLider =
-    grupo.criador?.usu_nome || grupo.gru_criador_nome || "o lÃ­der";
+    grupo.criador?.usu_nome || grupo.gru_criador_nome || "o líder";
 
   const meuId = user?.dbId ?? user?.id;
   const jaParticipa = participantes.some(
@@ -215,7 +215,7 @@ export function Convite() {
       return;
     }
 
-    // Grupo privado exige a senha de convite que sÃ³ o lÃ­der compartilha.
+    // Grupo privado exige a senha de convite que só o líder compartilha.
     const grupoPrivado = grupo.gru_visibilidade === false;
     if (grupoPrivado && !validarSenhaGrupo(senha, grupo.gru_id)) {
       setErroSenha(true);
@@ -247,15 +247,15 @@ export function Convite() {
 
       if (!resposta.ok) {
         throw new Error(
-          data.erro || data.message || "NÃ£o foi possÃ­vel entrar na divisÃ£o.",
+          data.erro || data.message || "Não foi possível entrar na divisão.",
         );
       }
 
       await Swal.fire({
-        title: "ParabÃ©ns!",
-        text: data.mensagem || "VocÃª entrou na divisÃ£o com sucesso!",
+        title: "Parabéns!",
+        text: data.mensagem || "Você entrou na divisão com sucesso!",
         icon: "success",
-        confirmButtonText: "Ver divisÃ£o",
+        confirmButtonText: "Ver divisão",
         customClass: {
           icon: "meu-icone-verde",
           confirmButton: "meu-botao-verde",
@@ -269,7 +269,7 @@ export function Convite() {
         text:
           error instanceof Error
             ? error.message
-            : "NÃ£o foi possÃ­vel entrar na divisÃ£o. Tente novamente.",
+            : "Não foi possível entrar na divisão. Tente novamente.",
         icon: "error",
         confirmButtonText: "Entendi",
         customClass: {
@@ -312,17 +312,17 @@ export function Convite() {
 
       if (!resposta.ok) {
         throw new Error(
-          data.erro || data.message || "NÃ£o foi possÃ­vel enviar a solicitaÃ§Ã£o.",
+          data.erro || data.message || "Não foi possível enviar a solicitação.",
         );
       }
 
       setStatusSolicitacao(data.status || "PENDENTE");
 
       await Swal.fire({
-        title: "SolicitaÃ§Ã£o enviada!",
+        title: "Solicitação enviada!",
         text:
           data.mensagem ||
-          "O lÃ­der vai analisar seu pedido e vocÃª receberÃ¡ uma notificaÃ§Ã£o quando ele responder.",
+          "O líder vai analisar seu pedido e você receberá uma notificação quando ele responder.",
         icon: "success",
         confirmButtonText: "OK",
         customClass: {
@@ -336,7 +336,7 @@ export function Convite() {
         text:
           error instanceof Error
             ? error.message
-            : "NÃ£o foi possÃ­vel enviar a solicitaÃ§Ã£o. Tente novamente.",
+            : "Não foi possível enviar a solicitação. Tente novamente.",
         icon: "error",
         confirmButtonText: "Entendi",
         customClass: {
@@ -354,10 +354,10 @@ export function Convite() {
       <div className="convite-card">
         {jaParticipa ? (
           <div className="convite-badge convite-badge-verde">
-            VocÃª jÃ¡ estÃ¡ aqui
+            Você já está aqui
           </div>
         ) : (
-          <div className="convite-badge">Convite de divisÃ£o</div>
+          <div className="convite-badge">Convite de divisão</div>
         )}
 
         <div className="convite-topo">
@@ -371,14 +371,14 @@ export function Convite() {
           <div className="convite-info">
             <h1>{nomeGrupo}</h1>
             <p>
-              DivisÃ£o criada por <strong>{nomeLider}</strong>
+              Divisão criada por <strong>{nomeLider}</strong>
             </p>
           </div>
         </div>
 
         <p className="convite-descricao">
           {grupo.gru_descricao?.trim() ||
-            "O lÃ­der assina o plano e o valor Ã© dividido igualmente entre os participantes."}
+            "O líder assina o plano e o valor é dividido igualmente entre os participantes."}
         </p>
 
         <div className="convite-participantes">
@@ -406,13 +406,13 @@ export function Convite() {
 
         <div className="convite-valor">
           <strong>{formatarBRL(valorPorPessoa)}</strong>
-          <span>por pessoa {ehStreaming ? "Â· valor mensal" : ""}</span>
+          <span>por pessoa {ehStreaming ? "· valor mensal" : ""}</span>
         </div>
 
         {grupo.gru_visibilidade === false && !jaParticipa && (
           <div className="convite-senha">
             <label htmlFor="convite-senha-input">
-              JÃ¡ tem a senha do lÃ­der? Entre na hora
+              Já tem a senha do líder? Entre na hora
             </label>
             <input
               id="convite-senha-input"
@@ -436,13 +436,13 @@ export function Convite() {
             </button>
             {erroSenha && (
               <p className="convite-senha-aviso">
-                Senha incorreta. PeÃ§a a senha de convite ao lÃ­der da divisÃ£o.
+                Senha incorreta. Peça a senha de convite ao líder da divisão.
               </p>
             )}
             {!erroSenha && (
               <p className="convite-senha-ajuda">
-                Sem a senha? Use "Solicitar participaÃ§Ã£o" e aguarde a aprovaÃ§Ã£o
-                do lÃ­der.
+                Sem a senha? Use "Solicitar participação" e aguarde a aprovação
+                do líder.
               </p>
             )}
           </div>
@@ -454,7 +454,7 @@ export function Convite() {
             className="convite-botao convite-botao-azul"
             onClick={() => navigate(`/detalhedivisao/${grupo.gru_id}`)}
           >
-            Ver divisÃ£o
+            Ver divisão
           </button>
         ) : grupo.gru_visibilidade === false ? (
           <button
@@ -468,11 +468,11 @@ export function Convite() {
             disabled={entrando || statusSolicitacao === "PENDENTE"}
           >
             {statusSolicitacao === "PENDENTE"
-              ? "SolicitaÃ§Ã£o enviada â€” aguardando o lÃ­der"
+              ? "Solicitação enviada — aguardando o líder"
               : entrando
-                ? "Enviando solicitaÃ§Ã£o..."
+                ? "Enviando solicitação..."
                 : isAuthenticated
-                  ? "Solicitar participaÃ§Ã£o"
+                  ? "Solicitar participação"
                   : "Entrar e solicitar"}
           </button>
         ) : (

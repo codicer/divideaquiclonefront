@@ -1,4 +1,4 @@
-﻿import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { ShaderGradientCanvas, ShaderGradient } from "@shadergradient/react";
 import { HiEye, HiMiniEyeSlash } from "react-icons/hi2";
 import BtnClose from "../components/btnClose";
@@ -11,7 +11,7 @@ import { useAuth } from "../hooks/useAuth";
 import "../css/Login.css";
 import "../css/MinCss/LoginMin.css";
 import "../css/sweetAlert/sweetAlert.css"
-import Logo from "../assets/Icons/Ã­coneBranco.png";
+import Logo from "../assets/Icons/iconeBranco.png";
 import GoogleIcon from "../assets/Icons/google-icon.svg";
 
 
@@ -69,7 +69,7 @@ export function Login() {
 
   const navigate = useNavigate();
 
-  // Se o usuÃ¡rio chegou ao site por um convite e precisou logar,
+  // Se o usuário chegou ao site por um convite e precisou logar,
   // retoma o fluxo do convite em vez de ir para a home.
   const navegarPosLogin = () => {
     const convitePendente = sessionStorage.getItem("convite-pendente");
@@ -103,7 +103,7 @@ export function Login() {
   const recuperarSenha = async () => {
     const resposta = await Swal.fire({
       title: "Recuperar senha",
-      text: "Informe o email cadastrado para receber um link de redefiniÃ§Ã£o.",
+      text: "Informe o email cadastrado para receber um link de redefinição.",
       input: "email",
       inputLabel: "Seu email",
       inputPlaceholder: "voce@exemplo.com",
@@ -122,14 +122,14 @@ export function Login() {
       await Swal.fire({
         icon: "success",
         title: "Verifique seu email",
-        text: "Se existir uma conta com esse endereÃ§o, enviaremos um link para redefinir sua senha.",
+        text: "Se existir uma conta com esse endereço, enviaremos um link para redefinir sua senha.",
         confirmButtonText: "Entendi",
         confirmButtonColor: "#053cc8",
       });
     } catch {
       await Swal.fire({
         icon: "error",
-        title: "NÃ£o foi possÃ­vel enviar o link",
+        title: "Não foi possível enviar o link",
         text: "Tente novamente em instantes.",
         confirmButtonText: "OK",
         confirmButtonColor: "#053cc8",
@@ -154,7 +154,7 @@ export function Login() {
     if (!identificador) {
       Swal.fire({
         icon: "warning",
-        title: "Campo obrigatÃ³rio",
+        title: "Campo obrigatório",
         text: "Digite seu e-mail ou CPF.",
         confirmButtonText: "OK",
       }
@@ -165,7 +165,7 @@ export function Login() {
     if (!senha) {
       Swal.fire({
         icon: "warning",
-        title: "Campo obrigatÃ³rio",
+        title: "Campo obrigatório",
         text: "Digite sua senha.",
         confirmButtonText: "OK",
       });
@@ -192,7 +192,7 @@ export function Login() {
         null;
 
       if (!token) {
-        throw new Error("Resposta da API nÃ£o retornou token.");
+        throw new Error("Resposta da API não retornou token.");
       }
 
       localStorage.setItem("token", token);
@@ -208,7 +208,7 @@ export function Login() {
             error.response?.data?.erro ||
             "Verifique seu e-mail/CPF e senha e tente novamente."
           )
-        : "NÃ£o foi possÃ­vel fazer login no momento.";
+        : "Não foi possível fazer login no momento.";
 
       Swal.fire({
         icon: "error",

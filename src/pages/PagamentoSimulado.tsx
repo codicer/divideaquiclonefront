@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import QRCode from "react-qr-code";
 import {
@@ -82,14 +82,14 @@ export function PagamentoSimulado() {
     let ativo = true;
     const buscarGrupo = async () => {
       if (!id) {
-        setErro("Link de pagamento invÃ¡lido.");
+        setErro("Link de pagamento inválido.");
         setCarregando(false);
         return;
       }
 
       try {
         const resposta = await fetch(`${API_BASE_URL}/grupos/${id}`);
-        if (!resposta.ok) throw new Error("NÃ£o foi possÃ­vel carregar os dados da divisÃ£o.");
+        if (!resposta.ok) throw new Error("Não foi possível carregar os dados da divisão.");
         const dados: GrupoPagamento = await resposta.json();
         if (ativo) setGrupo(dados);
       } catch (erroBusca) {
@@ -124,7 +124,7 @@ export function PagamentoSimulado() {
     ? Number(pagamentoUsuario.men_valor_devido)
     : parcelaPadrao;
   const semValorAPagar = valorDaParte <= 0;
-  const nomeGrupo = grupo?.gru_nome?.trim() || `DivisÃ£o ${grupo?.gru_id ?? ""}`;
+  const nomeGrupo = grupo?.gru_nome?.trim() || `Divisão ${grupo?.gru_id ?? ""}`;
   const valorFinal = semValorAPagar ? 0 : valorDaParte + TAXA_SERVICO;
   const codigoPagamento = `DIVIDEAQUI|GRUPO:${grupo?.gru_id ?? id}|VALOR:${valorFinal.toFixed(2)}`;
 
@@ -134,7 +134,7 @@ export function PagamentoSimulado() {
       setCopiado(true);
       window.setTimeout(() => setCopiado(false), 1800);
     } catch {
-      setErro("NÃ£o foi possÃ­vel copiar o cÃ³digo neste navegador.");
+      setErro("Não foi possível copiar o código neste navegador.");
     }
   };
 
@@ -142,19 +142,19 @@ export function PagamentoSimulado() {
     event.preventDefault();
     setErro("");
 
-    if (semValorAPagar) return setErro("Este rateio nÃ£o tem valor pendente para vocÃª pagar.");
+    if (semValorAPagar) return setErro("Este rateio não tem valor pendente para você pagar.");
 
     if (!nome.trim()) return setErro("Informe seu nome completo.");
-    if (!validarCPF(cpf)) return setErro("Informe um CPF vÃ¡lido.");
+    if (!validarCPF(cpf)) return setErro("Informe um CPF válido.");
     if (!cep || !endereco.trim() || !numero.trim() || !bairro.trim() || !cidade.trim() || !estado.trim()) {
-      return setErro("Preencha os campos obrigatÃ³rios do endereÃ§o.");
+      return setErro("Preencha os campos obrigatórios do endereço.");
     }
 
     if (formaPagamento === "cartao") {
-      if (numeroCartao.replace(/\D/g, "").length !== 16) return setErro("Preencha os 16 dÃ­gitos do cartÃ£o.");
+      if (numeroCartao.replace(/\D/g, "").length !== 16) return setErro("Preencha os 16 dígitos do cartão.");
       if (!/^\d{2}\/\d{2}$/.test(validade)) return setErro("Informe a validade no formato MM/AA.");
-      if (!/^\d{3,4}$/.test(cvv)) return setErro("Informe um CVV vÃ¡lido.");
-      if (!titularCartao.trim()) return setErro("Informe o nome impresso no cartÃ£o.");
+      if (!/^\d{3,4}$/.test(cvv)) return setErro("Informe um CVV válido.");
+      if (!titularCartao.trim()) return setErro("Informe o nome impresso no cartão.");
     }
 
     if (!id || !user?.token) return setErro("Entre na sua conta para registrar o pagamento.");
@@ -167,7 +167,7 @@ export function PagamentoSimulado() {
         body: JSON.stringify({ formaPagamento }),
       });
       const dados: { erro?: string } = await resposta.json().catch(() => ({}));
-      if (!resposta.ok) throw new Error(dados.erro || "NÃ£o foi possÃ­vel registrar o pagamento.");
+      if (!resposta.ok) throw new Error(dados.erro || "Não foi possível registrar o pagamento.");
       setConcluido(true);
     } catch (erroPagamento) {
       setErro(erroPagamento instanceof Error ? erroPagamento.message : "Erro ao registrar pagamento.");
@@ -195,7 +195,7 @@ export function PagamentoSimulado() {
     <main className="checkout-page">
       <header className="checkout-topbar">
         <Link to={`/detalhedivisao/${grupo?.gru_id ?? id}`} className="checkout-voltar">
-          <FaArrowLeft aria-hidden="true" /> Voltar Ã  divisÃ£o
+          <FaArrowLeft aria-hidden="true" /> Voltar à divisão
         </Link>
         <span className="checkout-marca">DivideAqui</span>
         <span className="checkout-seguro"><FaLock aria-hidden="true" /> Checkout</span>
@@ -207,20 +207,20 @@ export function PagamentoSimulado() {
             <div className="checkout-sem-valor" role="status">
               <FaCheckCircle aria-hidden="true" />
               <p className="checkout-etapa">RATEIO PERSONALIZADO</p>
-              <h1>VocÃª nÃ£o tem valor a pagar</h1>
-              <p>Sua parcela desta divisÃ£o estÃ¡ zerada no rateio atual. O lÃ­der pode ajustar a divisÃ£o antes dos pagamentos.</p>
+              <h1>Você não tem valor a pagar</h1>
+              <p>Sua parcela desta divisão está zerada no rateio atual. O líder pode ajustar a divisão antes dos pagamentos.</p>
               <Link to={`/detalhedivisao/${grupo?.gru_id ?? id}`} className="checkout-botao checkout-botao-principal">
-                Voltar para a divisÃ£o
+                Voltar para a divisão
               </Link>
             </div>
           ) : concluido ? (
             <div className="checkout-sucesso" role="status">
               <FaCheckCircle aria-hidden="true" />
               <p className="checkout-etapa">PAGAMENTO</p>
-              <h1>Pagamento confirmado na divisÃ£o</h1>
-              <p>O status foi atualizado na divisÃ£o. A confirmaÃ§Ã£o da transferÃªncia depende da instituiÃ§Ã£o financeira.</p>
+              <h1>Pagamento confirmado na divisão</h1>
+              <p>O status foi atualizado na divisão. A confirmação da transferência depende da instituição financeira.</p>
               <button type="button" className="checkout-botao checkout-botao-principal" onClick={() => navigate(`/detalhedivisao/${grupo?.gru_id ?? id}`)}>
-                Voltar para a divisÃ£o
+                Voltar para a divisão
               </button>
             </div>
           ) : salvando ? (
@@ -228,24 +228,24 @@ export function PagamentoSimulado() {
               <span className="checkout-spinner" aria-hidden="true" />
               <p className="checkout-etapa">PAGAMENTO</p>
               <h1>Processando pagamento...</h1>
-              <p>Estamos atualizando o status da sua participaÃ§Ã£o.</p>
+              <p>Estamos atualizando o status da sua participação.</p>
             </div>
           ) : (
             <>
               <div className="checkout-cabecalho">
                 <p className="checkout-etapa">PAGAMENTO</p>
                 <h1>Finalize seu pagamento</h1>
-                <p>Informe os dados de cobranÃ§a e escolha uma forma de pagamento.</p>
+                <p>Informe os dados de cobrança e escolha uma forma de pagamento.</p>
               </div>
 
               <div className="checkout-aviso" role="note">
                 <FaShieldAlt aria-hidden="true" />
-                <span>O status da sua participaÃ§Ã£o serÃ¡ atualizado apÃ³s a confirmaÃ§Ã£o.</span>
+                <span>O status da sua participação será atualizado após a confirmação.</span>
               </div>
 
               <form onSubmit={finalizarPagamento}>
                 <div className="checkout-secao">
-                  <h2><FaUser aria-hidden="true" /> IdentificaÃ§Ã£o</h2>
+                  <h2><FaUser aria-hidden="true" /> Identificação</h2>
                   <label className="checkout-campo">
                     <span>Nome completo</span>
                     <input autoComplete="name" value={nome} onChange={(event) => setNome(event.target.value)} placeholder="Como aparece no documento" required />
@@ -257,21 +257,21 @@ export function PagamentoSimulado() {
                 </div>
 
                 <div className="checkout-secao">
-                  <h2><FaMapMarkerAlt aria-hidden="true" /> EndereÃ§o de cobranÃ§a</h2>
+                  <h2><FaMapMarkerAlt aria-hidden="true" /> Endereço de cobrança</h2>
                   <div className="checkout-grade checkout-grade-cep">
                     <label className="checkout-campo">
                       <span>CEP</span>
                       <input inputMode="numeric" autoComplete="postal-code" value={cep} onChange={(event) => setCep(formatarCep(event.target.value))} placeholder="00000-000" maxLength={9} required />
                     </label>
                     <label className="checkout-campo checkout-campo-endereco">
-                      <span>EndereÃ§o</span>
+                      <span>Endereço</span>
                       <input autoComplete="street-address" value={endereco} onChange={(event) => setEndereco(event.target.value)} placeholder="Rua ou avenida" required />
                     </label>
                   </div>
                   <div className="checkout-grade checkout-grade-numero">
                     <label className="checkout-campo">
-                      <span>NÃºmero</span>
-                      <input value={numero} onChange={(event) => setNumero(event.target.value)} placeholder="NÂº" required />
+                      <span>Número</span>
+                      <input value={numero} onChange={(event) => setNumero(event.target.value)} placeholder="Nº" required />
                     </label>
                     <label className="checkout-campo">
                       <span>Complemento <small>(opcional)</small></span>
@@ -298,10 +298,10 @@ export function PagamentoSimulado() {
                   <h2>Forma de pagamento</h2>
                   <div className="checkout-formas" role="radiogroup" aria-label="Forma de pagamento">
                     <button type="button" className={`checkout-forma ${formaPagamento === "pix" ? "selecionada" : ""}`} onClick={() => setFormaPagamento("pix")} aria-pressed={formaPagamento === "pix"}>
-                      <FaQrcode aria-hidden="true" /> Pix <small>Pagamento instantÃ¢neo</small>
+                      <FaQrcode aria-hidden="true" /> Pix <small>Pagamento instantâneo</small>
                     </button>
                     <button type="button" className={`checkout-forma ${formaPagamento === "cartao" ? "selecionada" : ""}`} onClick={() => setFormaPagamento("cartao")} aria-pressed={formaPagamento === "cartao"}>
-                      <FaCreditCard aria-hidden="true" /> CartÃ£o <small>CrÃ©dito</small>
+                      <FaCreditCard aria-hidden="true" /> Cartão <small>Crédito</small>
                     </button>
                   </div>
 
@@ -311,17 +311,17 @@ export function PagamentoSimulado() {
                         <QRCode value={codigoPagamento} size={176} />
                         <span>QR Code</span>
                       </div>
-                      <p>A confirmaÃ§Ã£o da transferÃªncia depende da instituiÃ§Ã£o financeira.</p>
-                      <button type="button" className="checkout-copiar-pix" onClick={() => void copiarCodigoPagamento()}>{copiado ? "CÃ³digo copiado" : "Copiar cÃ³digo"}</button>
+                      <p>A confirmação da transferência depende da instituição financeira.</p>
+                      <button type="button" className="checkout-copiar-pix" onClick={() => void copiarCodigoPagamento()}>{copiado ? "Código copiado" : "Copiar código"}</button>
                     </div>
                   ) : (
                     <div className="checkout-cartao">
                       <label className="checkout-campo">
-                        <span>NÃºmero do cartÃ£o</span>
+                        <span>Número do cartão</span>
                         <input inputMode="numeric" autoComplete="off" value={numeroCartao} onChange={(event) => setNumeroCartao(formatarNumeroCartao(event.target.value))} placeholder="0000 0000 0000 0000" maxLength={19} />
                       </label>
                       <label className="checkout-campo">
-                        <span>Nome impresso no cartÃ£o</span>
+                        <span>Nome impresso no cartão</span>
                         <input autoComplete="off" value={titularCartao} onChange={(event) => setTitularCartao(event.target.value)} placeholder="NOME DO TITULAR" />
                       </label>
                       <div className="checkout-grade checkout-grade-cartao">
@@ -334,16 +334,16 @@ export function PagamentoSimulado() {
                           <input inputMode="numeric" autoComplete="off" value={cvv} onChange={(event) => setCvv(event.target.value.replace(/\D/g, "").slice(0, 4))} placeholder="000" maxLength={4} />
                         </label>
                       </div>
-                      <p className="checkout-nota-cartao">A confirmaÃ§Ã£o do pagamento depende da instituiÃ§Ã£o financeira.</p>
+                      <p className="checkout-nota-cartao">A confirmação do pagamento depende da instituição financeira.</p>
                     </div>
                   )}
                 </div>
 
                 {erro && <p className="checkout-erro-inline" role="alert">{erro}</p>}
                 <button type="submit" className="checkout-botao checkout-botao-principal" disabled={salvando}>
-                  <FaLock aria-hidden="true" /> Registrar pagamento â€” {formatarBRL(valorFinal)}
+                  <FaLock aria-hidden="true" /> Registrar pagamento — {formatarBRL(valorFinal)}
                 </button>
-                <p className="checkout-rodape-seguro"><FaShieldAlt aria-hidden="true" /> CPF, endereÃ§o e dados do cartÃ£o nÃ£o sÃ£o enviados ao servidor.</p>
+                <p className="checkout-rodape-seguro"><FaShieldAlt aria-hidden="true" /> CPF, endereço e dados do cartão não são enviados ao servidor.</p>
               </form>
             </>
           )}
@@ -352,12 +352,12 @@ export function PagamentoSimulado() {
         <aside className="checkout-card checkout-resumo">
           <p className="checkout-resumo-label">RESUMO DO PEDIDO</p>
           <h2>{nomeGrupo}</h2>
-          <div className="checkout-resumo-linha"><span>Valor total da divisÃ£o</span><strong>{formatarBRL(totalDivisao)}</strong></div>
+          <div className="checkout-resumo-linha"><span>Valor total da divisão</span><strong>{formatarBRL(totalDivisao)}</strong></div>
           <div className="checkout-resumo-linha"><span>Participantes</span><strong>{quantidadeParticipantes}</strong></div>
           <div className="checkout-resumo-linha"><span>Sua parte</span><strong>{formatarBRL(valorDaParte)}</strong></div>
-          <div className="checkout-resumo-linha"><span>Taxa de serviÃ§o</span><strong>{formatarBRL(semValorAPagar ? 0 : TAXA_SERVICO)}</strong></div>
+          <div className="checkout-resumo-linha"><span>Taxa de serviço</span><strong>{formatarBRL(semValorAPagar ? 0 : TAXA_SERVICO)}</strong></div>
           <div className="checkout-resumo-total"><span>Total a pagar</span><strong>{formatarBRL(valorFinal)}</strong></div>
-          <p className="checkout-resumo-nota">A confirmaÃ§Ã£o do recebimento depende da instituiÃ§Ã£o financeira.</p>
+          <p className="checkout-resumo-nota">A confirmação do recebimento depende da instituição financeira.</p>
         </aside>
       </div>
     </main>

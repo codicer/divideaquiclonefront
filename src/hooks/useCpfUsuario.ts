@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { formatCPF, regexCPF, validarCPF } from "../utils/cpf";
 import "../css/sweetAlert/sweetAlert.css";
@@ -30,13 +30,13 @@ export function useCpfUsuario(user: UsuarioCpf) {
       if (!resposta.ok) return false;
 
       const dados = await resposta.json();
-      // Os endpoints de participaÃƒÂ§ÃƒÂ£o verificam se usu_cpf estÃƒÂ¡ preenchido.
-      // NÃƒÂ£o pedir um novo CPF quando jÃƒÂ¡ hÃƒÂ¡ um valor salvo (o backend nÃƒÂ£o permite trocÃƒÂ¡-lo).
+      // Os endpoints de participação verificam se usu_cpf está preenchido.
+      // Não pedir um novo CPF quando já há um valor salvo (o backend não permite trocá-lo).
       const possui = Boolean(String(dados?.usu_cpf ?? "").trim());
       setCpfCadastrado(possui);
       return possui;
     } catch (erro) {
-      console.error("Erro ao verificar CPF do usuÃ¡rio:", erro);
+      console.error("Erro ao verificar CPF do usuário:", erro);
       return false;
     }
   }, [usuarioId, user?.token]);
@@ -74,7 +74,7 @@ export function useCpfUsuario(user: UsuarioCpf) {
             const corpo = await resposta.json();
             mensagem = corpo?.error || corpo?.erro || mensagem;
           } catch {
-            // resposta sem corpo JSON: mantÃ©m a mensagem padrÃ£o
+            // resposta sem corpo JSON: mantém a mensagem padrão
           }
 
           Swal.showValidationMessage(mensagem);
@@ -94,7 +94,7 @@ export function useCpfUsuario(user: UsuarioCpf) {
   const pedirCpf = useCallback(async (): Promise<boolean> => {
     const resultado = await Swal.fire({
       title: "Complete seu cadastro",
-      text: "Para participar de uma divisÃ£o Ã© necessÃ¡rio ter o CPF cadastrado.",
+      text: "Para participar de uma divisão é necessário ter o CPF cadastrado.",
       input: "text",
       inputLabel: "CPF",
       inputPlaceholder: "000.000.000-00",
@@ -121,7 +121,7 @@ export function useCpfUsuario(user: UsuarioCpf) {
         const formatado = formatCPF(valor ?? "");
         if (!formatado) return "Digite o seu CPF.";
         if (!regexCPF.test(formatado) || !validarCPF(formatado)) {
-          return "Digite um CPF vÃ¡lido.";
+          return "Digite um CPF válido.";
         }
         return null;
       },
@@ -138,7 +138,7 @@ export function useCpfUsuario(user: UsuarioCpf) {
       await Swal.fire({
         icon: "success",
         title: "CPF salvo!",
-        text: "Agora vocÃª pode participar das divisÃµes.",
+        text: "Agora você pode participar das divisões.",
         confirmButtonText: "Continuar",
         customClass: {
           icon: "meu-icone-verde",
@@ -151,14 +151,14 @@ export function useCpfUsuario(user: UsuarioCpf) {
     return false;
   }, [salvarCpf]);
 
-  // Garante que o usuÃ¡rio tem CPF antes de participar/criar divisÃµes.
-  // Retorna true quando o CPF estÃ¡ (ou acaba de ser) cadastrado.
+  // Garante que o usuário tem CPF antes de participar/criar divisões.
+  // Retorna true quando o CPF está (ou acaba de ser) cadastrado.
   const garantirCpf = useCallback(async (): Promise<boolean> => {
     if (!usuarioId || usuarioId === "google-profile") {
       await Swal.fire({
         icon: "warning",
-        title: "AtenÃ§Ã£o",
-        text: "VocÃª precisa estar logado para continuar.",
+        title: "Atenção",
+        text: "Você precisa estar logado para continuar.",
         confirmButtonText: "Entendi",
         customClass: {
           icon: "meu-icone-verde",

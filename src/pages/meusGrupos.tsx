@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { FaArrowLeft, FaCar, FaCheckDouble, FaEllipsisH, FaFileAlt, FaHouseUser, FaPaperclip, FaPaperPlane, FaPlay, FaSearch, FaSmile, FaUsers } from "react-icons/fa";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
@@ -61,7 +61,7 @@ function renderizarMensagemComMencoes(conteudo: string, membros: ChatMember[]) {
     if (textoAntes) partes.push(textoAntes);
     if (match[1]) partes.push(match[1]);
 
-    const membro = membrosOrdenados.find(({ name }) => name.toLowerCase() === match[2].toLowerCase());
+    const membro = membrosOrdenados.find(({ name }) => name.toLowerCase() === (match?.[2] ?? "").toLowerCase());
     if (membro) {
       partes.push(
         <Link
@@ -123,8 +123,8 @@ async function readJson<T>(response: Response): Promise<T> {
 async function encodeFile(file: File) {
   const dataUrl = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("NÃ£o foi possÃ­vel ler o arquivo."));
-    reader.onerror = () => reject(new Error("NÃ£o foi possÃ­vel ler o arquivo."));
+    reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Não foi possível ler o arquivo."));
+    reader.onerror = () => reject(new Error("Não foi possível ler o arquivo."));
     reader.readAsDataURL(file);
   });
   return { nome: file.name, tipo: file.type || "application/octet-stream", dadosBase64: dataUrl.split(",")[1] ?? "" };
@@ -189,7 +189,7 @@ export function MeusGrupos() {
           const category = getCategory(group.categoria?.cat_nome, group.gru_icone);
           const participants = Array.from(new Map((group.participacoes ?? []).map((participation) => {
             const member = participation.usuario;
-            const mappedMember = { id: String(member?.usu_id ?? participation.usu_id), name: member?.usu_nome ?? `UsuÃ¡rio ${participation.usu_id}`, photo: member?.usu_foto };
+            const mappedMember = { id: String(member?.usu_id ?? participation.usu_id), name: member?.usu_nome ?? `Usuário ${participation.usu_id}`, photo: member?.usu_foto };
             return [mappedMember.id, mappedMember] as const;
           })).values());
           const creatorId = group.criador?.usu_id ?? group.gru_criador_id;
@@ -240,7 +240,7 @@ export function MeusGrupos() {
           }));
         }
       } catch (loadError) {
-        if (active) setError(loadError instanceof Error ? loadError.message : "NÃ£o foi possÃ­vel carregar seus grupos.");
+        if (active) setError(loadError instanceof Error ? loadError.message : "Não foi possível carregar seus grupos.");
       } finally {
         if (active) setLoadingGroups(false);
       }
@@ -285,7 +285,7 @@ export function MeusGrupos() {
           setChats((current) => current.map((chat) => chat.id === activeId ? { ...chat, messages: [] } : chat));
         }
       } catch (fetchError) {
-        if (active && initial) setSendError(fetchError instanceof Error ? fetchError.message : "NÃ£o foi possÃ­vel carregar as mensagens.");
+        if (active && initial) setSendError(fetchError instanceof Error ? fetchError.message : "Não foi possível carregar as mensagens.");
       } finally {
         if (active && initial) setLoadingMessages(false);
       }
@@ -331,7 +331,7 @@ export function MeusGrupos() {
       setEmojiOpen(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch (sendError) {
-      setSendError(sendError instanceof Error ? sendError.message : "NÃ£o foi possÃ­vel enviar a mensagem.");
+      setSendError(sendError instanceof Error ? sendError.message : "Não foi possível enviar a mensagem.");
     } finally {
       setSending(false);
     }
@@ -340,7 +340,7 @@ export function MeusGrupos() {
   const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
     if (file && file.size > MAX_ARQUIVO_BYTES) {
-      setSendError("O arquivo deve ter no mÃ¡ximo 3 MB.");
+      setSendError("O arquivo deve ter no máximo 3 MB.");
       setSelectedFile(null);
       event.target.value = "";
       return;
@@ -353,7 +353,7 @@ export function MeusGrupos() {
     if (!message.arquivo) return;
     try {
       const response = await fetch(`${API_URL}${message.arquivo.url}`, { headers: authHeaders(token) });
-      if (!response.ok) throw new Error("NÃ£o foi possÃ­vel baixar o arquivo.");
+      if (!response.ok) throw new Error("Não foi possível baixar o arquivo.");
       const blob = await response.blob();
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -362,7 +362,7 @@ export function MeusGrupos() {
       link.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (downloadError) {
-      setSendError(downloadError instanceof Error ? downloadError.message : "NÃ£o foi possÃ­vel baixar o arquivo.");
+      setSendError(downloadError instanceof Error ? downloadError.message : "Não foi possível baixar o arquivo.");
     }
   };
 
@@ -389,7 +389,7 @@ export function MeusGrupos() {
           <div className="chat-sidebar-top">
             <div>
               <h2>Meus grupos</h2>
-              <span>Conversas Â· {loadingGroups ? "â€¦" : `${chats.length} grupos`}</span>
+              <span>Conversas · {loadingGroups ? "…" : `${chats.length} grupos`}</span>
             </div>
           </div>
           <label className="chat-search">
@@ -419,13 +419,13 @@ export function MeusGrupos() {
                   <span className="chat-group-avatar" style={{ background: chat.color }}>{categoryIcon(chat.categoryKey)}</span>
                   <span className="chat-list-copy">
                     <span className="chat-list-title-row"><strong>{chat.name}</strong><time>{lastMessage?.time ?? ""}</time></span>
-                    <span className="chat-list-preview">{lastMessage ? `${lastMessage.mine ? "VocÃª: " : `${lastMessage.autor.nome}: `}${lastMessage.conteudo || lastMessage.arquivo?.nome || "Arquivo"}` : "Nenhuma mensagem ainda"}</span>
-                    <span className="chat-list-meta">{chat.category} Â· {chat.members.length} participantes</span>
+                    <span className="chat-list-preview">{lastMessage ? `${lastMessage.mine ? "Você: " : `${lastMessage.autor.nome}: `}${lastMessage.conteudo || lastMessage.arquivo?.nome || "Arquivo"}` : "Nenhuma mensagem ainda"}</span>
+                    <span className="chat-list-meta">{chat.category} · {chat.members.length} participantes</span>
                   </span>
                 </button>
               );
             })}
-            {!loadingGroups && !error && chats.length === 0 && <p className="chat-empty-search">VocÃª ainda nÃ£o participa de nenhum grupo.</p>}
+            {!loadingGroups && !error && chats.length === 0 && <p className="chat-empty-search">Você ainda não participa de nenhum grupo.</p>}
             {!loadingGroups && !error && chats.length > 0 && visibleChats.length === 0 && <p className="chat-empty-search">Nenhum grupo encontrado.</p>}
           </div>
           <div className="chat-sidebar-foot"><span className="chat-live-dot" /> Mensagens atualizadas automaticamente</div>
@@ -438,11 +438,11 @@ export function MeusGrupos() {
               <span className="chat-group-avatar chat-group-avatar--header" style={{ background: activeChat.color }}>{categoryIcon(activeChat.categoryKey)}</span>
               <div className="chat-conversation-title">
                 <h2>{activeChat.name}</h2>
-                <span>{activeChat.members.length} participantes Â· {activeChat.category}</span>
+                <span>{activeChat.members.length} participantes · {activeChat.category}</span>
               </div>
               <div className="chat-header-actions">
                 <button type="button" className={`chat-header-button ${membersOpen ? "is-selected" : ""}`} onClick={() => setMembersOpen((open) => !open)} aria-label="Ver participantes" aria-expanded={membersOpen}><FaUsers /><span>Participantes</span></button>
-                <button type="button" className="chat-header-button chat-more-button" onClick={() => setMembersOpen((open) => !open)} aria-label="Ver opÃ§Ãµes do grupo"><FaEllipsisH /></button>
+                <button type="button" className="chat-header-button chat-more-button" onClick={() => setMembersOpen((open) => !open)} aria-label="Ver opções do grupo"><FaEllipsisH /></button>
               </div>
               {membersOpen && (
                 <div className="chat-members-popover">
@@ -452,7 +452,7 @@ export function MeusGrupos() {
                       <span className="chat-member-avatar" style={{ background: activeChat.color }}>
                         {member.photo ? <img src={member.photo} alt="" /> : initialsFor(member.name)}
                       </span>
-                      <span>{member.id === currentUserId ? "VocÃª" : member.name}</span>
+                      <span>{member.id === currentUserId ? "Você" : member.name}</span>
                     </div>
                   ))}
                 </div>
@@ -461,8 +461,8 @@ export function MeusGrupos() {
 
             <div className="chat-message-area" role="log" aria-live="polite" aria-label="Mensagens da conversa">
               <div className="chat-date-divider"><span>{activeDateLabel}</span></div>
-              {loadingMessages && <p className="chat-empty-messages">Carregando mensagensâ€¦</p>}
-              {!loadingMessages && activeChat.messages.length === 0 && <p className="chat-empty-messages">Ainda nÃ£o hÃ¡ mensagens neste grupo. Comece a conversa!</p>}
+              {loadingMessages && <p className="chat-empty-messages">Carregando mensagens…</p>}
+              {!loadingMessages && activeChat.messages.length === 0 && <p className="chat-empty-messages">Ainda não há mensagens neste grupo. Comece a conversa!</p>}
               {activeChat.messages.map((message) => (
                 <article key={message.id} className={`chat-message ${message.mine ? "chat-message--mine" : ""}`}>
                   {!message.mine && <span className="chat-message-avatar" style={{ background: activeChat.color }}>{message.autor.foto ? <img src={message.autor.foto} alt="" /> : initialsFor(message.autor.nome)}</span>}
@@ -470,7 +470,7 @@ export function MeusGrupos() {
                     {!message.mine && <span className="chat-message-author">{message.autor.nome}</span>}
                     <div className="chat-bubble">
                       {message.arquivo && <button type="button" className="chat-attachment-card" onClick={() => void downloadAttachment(message)} title={`Baixar ${message.arquivo.nome}`}>
-                        <span><FaFileAlt /></span><div><strong>{message.arquivo.nome}</strong><small>{(message.arquivo.tamanho / 1024).toFixed(0)} KB Â· Baixar arquivo</small></div>
+                        <span><FaFileAlt /></span><div><strong>{message.arquivo.nome}</strong><small>{(message.arquivo.tamanho / 1024).toFixed(0)} KB · Baixar arquivo</small></div>
                       </button>}
                       {message.conteudo && <p>{renderizarMensagemComMencoes(message.conteudo, activeChat.members)}</p>}
                       <span className="chat-message-time">{message.time}{message.mine && <FaCheckDouble aria-label="Enviada" />}</span>
@@ -484,7 +484,7 @@ export function MeusGrupos() {
             <div className="chat-composer-wrap">
               {sendError && <p className="chat-send-error" role="alert">{sendError}</p>}
               {selectedFile && (
-                <div className="chat-pending-file"><FaFileAlt /><span>{selectedFile.name}</span><button type="button" onClick={() => { setSelectedFile(null); if (fileInputRef.current) fileInputRef.current.value = ""; }} aria-label="Remover arquivo">Ã—</button></div>
+                <div className="chat-pending-file"><FaFileAlt /><span>{selectedFile.name}</span><button type="button" onClick={() => { setSelectedFile(null); if (fileInputRef.current) fileInputRef.current.value = ""; }} aria-label="Remover arquivo">×</button></div>
               )}
               {mentionQuery !== null && (
                 <div className="chat-mention-suggestions" role="listbox" aria-label="Participantes para mencionar">
@@ -514,9 +514,9 @@ export function MeusGrupos() {
                 <button type="button" className="chat-composer-action" onClick={() => fileInputRef.current?.click()} aria-label="Anexar arquivo" title="Anexar arquivo"><FaPaperclip /></button>
                 <textarea value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} placeholder="Escreva uma mensagem..." rows={1} maxLength={2000} aria-label="Escreva uma mensagem" disabled={sending || loadingMessages} />
                 <button type="button" className={`chat-composer-action ${emojiOpen ? "is-selected" : ""}`} onClick={() => setEmojiOpen((open) => !open)} aria-label="Escolher emoji" aria-expanded={emojiOpen} title="Emoji"><FaSmile /></button>
-                <button type="submit" className="chat-send-button" disabled={sending || (!draft.trim() && !selectedFile)} aria-label="Enviar mensagem" title="Enviar mensagem">{sending ? "â€¦" : <FaPaperPlane />}</button>
+                <button type="submit" className="chat-send-button" disabled={sending || (!draft.trim() && !selectedFile)} aria-label="Enviar mensagem" title="Enviar mensagem">{sending ? "…" : <FaPaperPlane />}</button>
               </form>
-              <p className="chat-composer-hint">Enter para enviar <span>Â·</span> Shift + Enter para nova linha <span>Â·</span> Arquivos atÃ© 3 MB</p>
+              <p className="chat-composer-hint">Enter para enviar <span>·</span> Shift + Enter para nova linha <span>·</span> Arquivos até 3 MB</p>
             </div>
           </section>
         ) : loadingGroups ? (
@@ -537,7 +537,7 @@ export function MeusGrupos() {
           </section>
         ) : (
           <section className="chat-window chat-no-selection" aria-label="Nenhum grupo selecionado">
-            <div><FaUsers /><h2>{loadingGroups ? "Carregando gruposâ€¦" : error || "Selecione um grupo para abrir a conversa"}</h2><p>As mensagens e os participantes aparecem aqui.</p></div>
+            <div><FaUsers /><h2>{loadingGroups ? "Carregando grupos…" : error || "Selecione um grupo para abrir a conversa"}</h2><p>As mensagens e os participantes aparecem aqui.</p></div>
           </section>
         )}
       </section>

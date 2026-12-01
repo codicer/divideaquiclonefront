@@ -1,4 +1,4 @@
-﻿import type { PaginaNotificacoes } from "../types/notificacao";
+import type { PaginaNotificacoes } from "../types/notificacao";
 
 const API_URL = (import.meta.env.VITE_API_URL || "https://divideaquiclone-nuvv88e2e-t-este2.vercel.app").replace(/\/$/, "");
 
@@ -32,7 +32,7 @@ export async function contarNaoLidas(token: string): Promise<number> {
   });
 
   if (!resposta.ok) {
-    throw new Error(`Erro ${resposta.status} ao contar nÃ£o lidas.`);
+    throw new Error(`Erro ${resposta.status} ao contar não lidas.`);
   }
 
   const dados = (await resposta.json()) as { count: number };

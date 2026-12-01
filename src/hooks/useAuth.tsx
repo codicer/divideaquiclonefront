@@ -1,4 +1,4 @@
-﻿
+
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 type GoogleCredentialResponse = {
@@ -97,7 +97,7 @@ function parseJwtToken(token: string): AuthUser | null {
     return {
       id: String(payload.id ?? payload.sub ?? ""),
       email: String(payload.email || ""),
-      name: String(payload.name || "UsuÃ¡rio"),
+      name: String(payload.name || "Usuário"),
       picture:
         typeof payload.picture === "string"
           ? payload.picture
@@ -125,7 +125,7 @@ function loadUserFromCookie(): AuthUser | null {
       return null;
     }
 
-    // Restaurar o token do localStorage se nÃ£o estiver no cookie.
+    // Restaurar o token do localStorage se não estiver no cookie.
     const storedToken = localStorage.getItem("token");
 
     if (storedToken && !user.token) {
@@ -187,7 +187,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [user]);
 
-  // Busca a foto salva no banco para manter a imagem atualizada entre as pÃ¡ginas e sessÃµes.
+  // Busca a foto salva no banco para manter a imagem atualizada entre as páginas e sessões.
   useEffect(() => {
     if (!user?.id || user.id === "google-profile") return;
 
@@ -229,7 +229,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           });
         }
       } catch (erro) {
-        console.error("Erro ao buscar foto do usuÃ¡rio:", erro);
+        console.error("Erro ao buscar foto do usuário:", erro);
       }
     };
 
@@ -257,7 +257,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         const db = await res.json();
 
-        if (!db.token) throw new Error("Servidor nÃ£o retornou token");
+        if (!db.token) throw new Error("Servidor não retornou token");
 
         setUser({
           id: String(db.id),
@@ -272,7 +272,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         return;
       } catch (e) {
-        console.error("Erro ao salvar usuÃ¡rio no banco:", e);
+        console.error("Erro ao salvar usuário no banco:", e);
       }
 
       try {
@@ -295,7 +295,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             setUser({
               id: String(info.sub || ""),
               email: String(info.email || ""),
-              name: String(info.name || profileObj?.name || "UsuÃ¡rio"),
+              name: String(info.name || profileObj?.name || "Usuário"),
               picture: safePicture,
               token: "",
               expiresAt: Date.now() + 3600 * 1000,
@@ -324,7 +324,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       const db = await res.json();
 
-      if (!db.token) throw new Error("Servidor nÃ£o retornou token");
+      if (!db.token) throw new Error("Servidor não retornou token");
 
       const expiresIn = credentialResponse?.expires_in;
 
@@ -355,7 +355,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser({
         id: "google-profile",
         email: profileObj.email || "",
-        name: profileObj.name || "UsuÃ¡rio",
+        name: profileObj.name || "Usuário",
         picture: safePicture,
         token: "",
         expiresAt: Date.now() + 3600 * 1000,
@@ -367,7 +367,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const parsedUser = parseJwtToken(token);
 
     if (!parsedUser) {
-      throw new Error("Token invÃ¡lido.");
+      throw new Error("Token inválido.");
     }
 
     setUser(parsedUser);

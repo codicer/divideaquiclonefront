@@ -1,4 +1,4 @@
-﻿const API_URL = (import.meta.env.VITE_API_URL || "https://divideaquiclone-nuvv88e2e-t-este2.vercel.app").replace(/\/$/, "");
+const API_URL = (import.meta.env.VITE_API_URL || "https://divideaquiclone-nuvv88e2e-t-este2.vercel.app").replace(/\/$/, "");
 
 type SolicitacaoPendente = {
   sol_id: number;
@@ -18,8 +18,8 @@ function authHeaders(token: string): HeadersInit {
 }
 
 /**
- * Responde (aprova/rejeita) a solicitaÃ§Ã£o de participaÃ§Ã£o apontada por uma
- * notificaÃ§Ã£o. A notificaÃ§Ã£o nÃ£o guarda o id da solicitaÃ§Ã£o, entÃ£o buscamos
+ * Responde (aprova/rejeita) a solicitação de participação apontada por uma
+ * notificação. A notificação não guarda o id da solicitação, então buscamos
  * as pendentes do grupo e casamos pelo nome do solicitante.
  */
 export async function responderSolicitacao(
@@ -37,7 +37,7 @@ export async function responderSolicitacao(
     return {
       ok: false,
       mensagem:
-        corpo.erro || `NÃ£o foi possÃ­vel carregar as solicitaÃ§Ãµes (erro ${respostaPendentes.status}).`,
+        corpo.erro || `Não foi possível carregar as solicitações (erro ${respostaPendentes.status}).`,
     };
   }
 
@@ -50,7 +50,7 @@ export async function responderSolicitacao(
     (pendentes.length === 1 ? pendentes[0] : undefined);
 
   if (!alvo) {
-    return { ok: false, mensagem: "SolicitaÃ§Ã£o nÃ£o encontrada ou jÃ¡ foi respondida." };
+    return { ok: false, mensagem: "Solicitação não encontrada ou já foi respondida." };
   }
 
   const resposta = await fetch(
@@ -66,7 +66,7 @@ export async function responderSolicitacao(
   if (!resposta.ok) {
     return {
       ok: false,
-      mensagem: corpo.erro || `Erro ao responder Ã  solicitaÃ§Ã£o (${resposta.status}).`,
+      mensagem: corpo.erro || `Erro ao responder à solicitação (${resposta.status}).`,
     };
   }
 
@@ -74,6 +74,6 @@ export async function responderSolicitacao(
     ok: true,
     mensagem:
       corpo.mensagem ||
-      (acao === "aprovar" ? "SolicitaÃ§Ã£o aprovada!" : "SolicitaÃ§Ã£o recusada."),
+      (acao === "aprovar" ? "Solicitação aprovada!" : "Solicitação recusada."),
   };
 }
