@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react"
-import "../css/DetalheDivisão.css"
+import "../css/DetalheDivisÃ£o.css"
 import "../css/Global.css"
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "https://divideaquiclone-nuvv88e2e-t-este2.vercel.app"
+  ((import.meta.env.VITE_API_URL || "https://divideaquiclone-nuvv88e2e-t-este2.vercel.app").replace(/\/+$/, ""))
 ).replace(/\/$/, "");
 
-export function DetalheDivisão() {
+export function DetalheDivisÃ£o() {
 
 const [ltParticipante, setLtparticipante] = useState<any[]>([]);
 const id = 16;
@@ -43,7 +43,7 @@ const buscarPart = async() =>{
     <div className="iconApp"></div>
     <div className="tituloBloco">
       <h1 className="titulo">Nome do grupo</h1>
-      <p className="subtitulo">Divisão criada por <span>NomeLider</span></p>
+      <p className="subtitulo">DivisÃ£o criada por <span>NomeLider</span></p>
     </div>
     <div className="infoValor">
       <div className="valor">R$Valor</div>
@@ -53,7 +53,7 @@ const buscarPart = async() =>{
 
           <div className="comoFunciona">
             <span className="icone">!</span>
-            <p><strong>Como funciona:</strong> O líder assina o plano e o valor é dividido igualmente entre os participantes. Cada membro paga sua parte pelo link da plataforma.</p>
+            <p><strong>Como funciona:</strong> O lÃ­der assina o plano e o valor Ã© dividido igualmente entre os participantes. Cada membro paga sua parte pelo link da plataforma.</p>
           </div>
           {/*pagamento */}
            <div className="pagamento">
@@ -61,16 +61,16 @@ const buscarPart = async() =>{
                <div className="pagamento-heard">
                 <div className="pagamento-titulo-box">
                   <h3 className="pagamento-titulo">Link do pagamento</h3>
-                   <span className="pagamento-status">Disponível</span>
+                   <span className="pagamento-status">DisponÃ­vel</span>
                  </div>
                    <p className="pagamento-subtitulo">
-                     Ao efetuar o pagamento, o líder será notificado.
+                     Ao efetuar o pagamento, o lÃ­der serÃ¡ notificado.
                     </p>
                 </div>
                 <div className="pg-input-copiar">
                   <div className="pg-input-incon">
-                    <span className="pg-icon">ðŸ”—</span>
-                    <input type="text" value="https://divideaqui.vercel.app" readOnly className="input-link" />
+                    <span className="pg-icon">Ã°Å¸â€â€”</span>
+                    <input type="text" value="https://divide-aqui.vercel.app/" readOnly className="input-link" />
                   </div>
                   <button className="pg-btn-copiar">Copiar</button>
                 </div>
@@ -89,20 +89,20 @@ const buscarPart = async() =>{
                   <h3 className="lkc-titulo">Compartilhar grupo</h3>
                  </div>
                    <p className="lkc-subtitulo">
-                     Convide pessoas para participar da divisão atraves do link.
+                     Convide pessoas para participar da divisÃ£o atraves do link.
                     </p>
                 </div>
                 <div className="lkc-input-copiar">
                   <div className="lkc-input-incon">
-                    <span className="lkc-icon">ðŸ”—</span>
-                    <input type="text" value="https://divideaqui.vercel.app" readOnly className="input-link" />
+                    <span className="lkc-icon">Ã°Å¸â€â€”</span>
+                    <input type="text" value="https://divide-aqui.vercel.app/" readOnly className="input-link" />
                   </div>
                   <button className="lkc-btn-copiar">Copiar</button>
                 </div>
              </div>
              <div className="lkc-right">
               <p className="lkc-text-rigth">
-                      Percebeu alguma irregularidade? Relate o problema para a análise. 
+                      Percebeu alguma irregularidade? Relate o problema para a anÃ¡lise. 
                     </p>
               <button className="lkc-rlt-problema">Relatar Problema</button>
              </div>
