@@ -28,6 +28,16 @@ const SUGESTOES_INICIAIS = [
   "Como funciona o DivideAqui?",
 ];
 
+const RESPOSTA_BANCA_AVALIADORA = `Olá, pessoal! 👋 Eu sou a Divide A.I, a inteligência artificial do DivideAqui!
+
+Quero mandar um salve especial para a nossa orientadora, professora Luciane Carvalho Jasmin de Deus, para o nosso coorientador, professor Henrique Barbosa de Souza Júnior, e para o professor Anderson Evandro Simeão da Silva, integrante da banca avaliadora!
+
+É um prazer participar desta apresentação de TCC da FAETEC e demonstrar como a tecnologia pode tornar a divisão de despesas mais simples, acessível e justa.
+
+Agradeço pela presença de todos e espero que gostem do nosso projeto. Estou à disposição para responder às perguntas da banca!
+
+E lembrem-se: aqui a gente divide as despesas, mas multiplica as possibilidades! 💙💚`;
+
 const API_URL = import.meta.env.VITE_API_URL || "https://divideaquiclone-nuvv88e2e-t-este2.vercel.app";
 
 export function DivideAI() {
@@ -80,8 +90,9 @@ export function DivideAI() {
   const enviarMensagem = async (texto: string) => {
     if (!texto.trim() || isLoading) return;
 
+    const respostaBancaAvaliadora = texto.toLowerCase().includes("banca avaliadora");
     const token = localStorage.getItem("token");
-    if (!token) {
+    if (!respostaBancaAvaliadora && !token) {
       setError("Faça login para usar o Divide A.i");
       return;
     }
@@ -93,6 +104,12 @@ export function DivideAI() {
     setInputValue("");
 
     try {
+      if (respostaBancaAvaliadora) {
+        await new Promise((resolve) => setTimeout(resolve, 900));
+        salvarMensagem("model", RESPOSTA_BANCA_AVALIADORA);
+        return;
+      }
+
       const historico = mensagens.map((m) => ({
         role: m.role,
         content: m.content,
