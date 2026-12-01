@@ -1,0 +1,327 @@
+
+:root {
+  --pad-x: clamp(16px, 4vw, 48px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+.perfil-page {
+  min-height: 100vh;
+  background-color: #f5f5f0;
+  background-image:
+    linear-gradient(var(--azul-escuro), var(--azul-escuro)),
+    linear-gradient(var(--verde-claro), var(--verde-claro));
+  background-repeat: no-repeat;
+  background-position: top left, bottom left;
+  position: relative;
+  overflow-x: clip;
+  font-family: var(--fonte-texto);
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(250px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
+
+.perfil-header {
+  background-color: var(--azul-escuro);
+  background-image: url("../assets/Imgs/texturaBlurAzul.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-blend-mode: lighten;
+  border-bottom-right-radius: clamp(28px, 6vw, 75px);
+  position: relative;
+  height: clamp(220px, 45vh, 320px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+  padding: clamp(10px, 2vw, 30px) 0 0;
+}
+
+.perfil-header-top {
+  display: flex;
+  width: 100%;
+  max-width: 1600px;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1;
+  min-height: 50px;
+  padding: 0 var(--pad-x);
+}
+
+.logobranco {
+  width: auto;
+  height: clamp(70px, 8vw, 120px);
+  max-width: 45%;
+  object-fit: contain;
+  margin: 0;
+}
+
+.perfil-close:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.perfil-close:active {
+  transform: scale(0.92);
+}
+
+.ola-usuario {
+  z-index: 1;
+  margin-top: clamp(20px, 4vw, 36px);
+  font-size: clamp(24px, 5.5vw, 60px);
+  font-weight: 400;
+  color: #fff;
+  text-align: center;
+  font-family: var(--fonte-titulo);
+  max-width: 95%;
+  overflow-wrap: anywhere;
+  animation: aparecer 1s ease-out both;
+}
+
+.nome-usuario-color {
+  color: var(--verde-claro);
+  font-weight: 800;
+  animation: neon-glow 4s ease-in-out infinite;
+}
+
+/* AVATAR */
+
+.avatar-wrapper {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(18px, 1vw, 34px);
+  margin-bottom: clamp(-60px, -6vw, -45px);
+  animation: scaleIn 0.5s ease-out both;
+}
+
+.avatar-img,
+.avatar-fallback {
+  width: clamp(110px, 19vw, 250px);
+  height: clamp(110px, 19vw, 250px);
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 5px solid var(--verde-claro);
+  object-fit: cover;
+  cursor: pointer;
+  position: relative;
+}
+
+.avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--azul-escuro);
+  font-family: var(--fonte-texto);
+  background-color: var(--verde-claro);
+}
+
+.avatar-editar {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: clamp(36px, 4.5vw, 48px);
+  height: clamp(36px, 4.5vw, 48px);
+  border-radius: 50%;
+  background-color: var(--azul-claro);
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.avatar-editar:hover {
+  background-color: var(--azul-escuro);
+  transform: scale(1.05);
+}
+
+/* CONTEXT */
+
+.context {
+  min-height: 100vh;
+  background: #f5f5f0;
+  padding: clamp(40px, 7vw, 90px) var(--pad-x) clamp(32px, 4vw, 40px);
+  border-bottom-left-radius: clamp(28px, 6vw, 75px);
+  border-top-left-radius: clamp(28px, 6vw, 75px);
+}
+
+/* CARD */
+
+.perfil-card {
+  position: relative;
+  width: min(100%, 1200px);
+  margin: 25px auto 0;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: clamp(60px, 9vw, 75px) var(--pad-x) clamp(32px, 5vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.5vw, 22px);
+  animation: fadeSlideUp 0.5s ease-out 0.2s both;
+  animation: aparecer 1s ease-out both;
+}
+
+.form-group {
+  width: 100%;
+  min-width: 0;
+}
+
+.form-group label {
+  display: block;
+  font-family: var(--fonte-texto);
+  font-size: clamp(14px, 1.5vw, 17px);
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  background-color: #f5f5f0;
+  border-radius: 4px;
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.15);
+  min-height: 48px;
+  height: clamp(48px, 5.5vw, 58px);
+  transition: box-shadow 0.2s ease;
+}
+
+.input-wrapper:hover {
+  box-shadow: inset 0 4px 8px rgba(24, 97, 255, 0.15);
+}
+
+.input-wrapper:focus-within {
+  box-shadow: inset 0 0 0 2px var(--verde-claro);
+}
+
+input[type="date"] {
+  font-family: var(--fonte-texto);
+  color: var(--preto);
+}
+
+input[type="date"]:not(:valid)::-webkit-datetime-edit {
+  color: #757575;
+}
+
+input[type="date"]:valid::-webkit-datetime-edit {
+  color: var(--preto);
+}
+
+.input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 0 clamp(38px, 4vw, 44px) 0 16px;
+  font-family: var(--fonte-texto);
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 500;
+  color: #333;
+}
+
+.icone-caneta {
+  position: absolute;
+  right: 16px;
+  color: #1a1a1a;
+  font-size: 15px;
+  pointer-events: auto;
+  transition: transform 0.2s ease;
+}
+
+.input-wrapper:hover .icone-caneta {
+  transform: rotate(-12deg);
+  color: var(--azul-claro);
+}
+
+input[type="date"] {
+  font-family: var(--fonte-texto);
+  font-weight: 400;
+  color: var(--preto);
+  min-width: 0;
+}
+
+input[type="date"]::-webkit-datetime-edit {
+  color: #333;
+}
+
+input[type="date"]:valid::-webkit-datetime-edit {
+  color: var(--preto);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  width: 16px;
+  height: 16px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+.perfil-page footer {
+  position: relative;
+  width: 100%;
+  min-height: clamp(120px, 22vh, 180px);
+  background: var(--verde-claro)
+    url("../assets/Imgs/texturaFooterverde.png")
+    center / cover no-repeat;
+  background-blend-mode: soft-light;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ola-usuario {
+  animation: fadeSlideUp 0.5s ease-out 0.1s both;
+}

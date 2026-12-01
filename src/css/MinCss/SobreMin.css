@@ -1,0 +1,190 @@
+@media screen and (min-width: 1920px) {
+  .sctSobre {
+    padding: 5em max(3rem, calc((100% - 85rem) / 2));
+  }
+
+  .sctSobre .SobreConteudo {
+    display: grid;
+    grid-template-columns: 36em 34em;
+    grid-template-areas: "imagem texto";
+    align-items: center;
+    justify-content: center;
+    column-gap: 5em;
+    font-size: clamp(12px, 1.2vw, 18px);
+  }
+
+  .sctSobre .SobreImagem {
+    grid-column: 1;
+    grid-row: 1;
+    width: 36em;
+    max-width: none;
+    justify-self: center;
+  }
+
+  .sctSobre .ImgCelular {
+    width: 100%;
+    height: auto;
+  }
+
+  .sctSobre .DivTexto {
+    grid-column: 2;
+    grid-row: 1;
+    width: 34em;
+    max-width: none;
+    gap: 1.7em;
+  }
+
+  .sctSobre .H1Titulo-Sobre {
+    font-size: 3.9rem;
+    max-width: 18ch;
+  }
+
+  .sctSobre .PTexto {
+    width: 90%;
+    font-size: 1.6em;
+    line-height: 1.65;
+  }
+
+  .sctSobre .DivBeneficios {
+    width: 90%;
+    gap: 1.2em;
+    padding: 1.1em 1.5em;
+  }
+
+  .sctSobre .DivBeneficios p {
+    font-size: 1.35em;
+  }
+
+  .BolinhaSuperior {
+    inset-block-start: 5rem;
+    inset-inline-start: -8%;
+  }
+
+  .BolinhaInferior {
+    inset-block-end: 5rem;
+    inset-inline-end: -8%;
+  }
+}
+
+@media (max-width: 1280px) {
+  .sctSobre .SobreConteudo {
+    gap: 1.5em;
+  }
+
+  .sctSobre .SobreImagem {
+    max-width: 24rem;
+  }
+
+     .sctSobre .DivBeneficios {
+    font-size: clamp(0.7em, 1.5vw + 0.3em, 0.95em);
+    padding: 0.7em 1em;      
+    gap: 0.6em;
+    width: fit-content;     
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .sctSobre .DivBeneficios p {
+    font-size: 1em;         
+    line-height: 1.25;
+  }
+}
+
+
+
+@media (max-width: 1032px) {
+  .sctSobre {
+    font-size: clamp(20px, 2vw, 30px);
+  }
+
+  .sctSobre .SobreImagem {
+    max-width: 20rem;
+  }
+}
+
+
+
+@media (max-width: 769px) {
+  .sctSobre {
+    font-size: 1.3vw;
+  }
+}
+
+
+
+@media (max-width: 768px) {
+  .sctSobre {
+    font-size: 16px;
+    padding-top: 3em;
+    padding-bottom: 3em;
+  }
+
+  
+  .sctSobre .SobreConteudo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "texto"
+      "imagem";
+    justify-items: center;
+    gap: 2em;
+  }
+
+  .sctSobre .DivTexto {
+    max-width: 28em;
+    align-items: center;
+    text-align: center;
+  }
+
+  .sctSobre .H1Titulo-Sobre {
+    max-width: 100%;
+    font-size: 2.2em;
+    text-align: center;
+  }
+
+  .sctSobre .PTexto {
+    max-width: 100%;
+    font-size: 1.2em;
+    text-align: center;
+  }
+
+  .sctSobre .DivBeneficios {
+    width: 100%;
+  }
+
+  .sctSobre .DivBeneficios p {
+    font-size: 1.1em;
+  }
+
+  .sctSobre .SobreImagem {
+    max-width: 18rem;
+  }
+}
+
+
+
+@media (max-width: 375px) {
+  .sctSobre {
+    font-size: clamp(11px, 3.4vw, 16px);
+    padding-inline: 4rem;
+  }
+
+  .sctSobre .SobreConteudo {
+    gap: 2em;
+  }
+
+  .sctSobre .DivTexto {
+    gap: 1em;
+  }
+
+  .sctSobre .PTexto {
+    text-align: justify;
+  }
+
+    .sctSobre .DivBeneficios {
+    padding: 1em 1.3em;
+  }
+
+  .sctSobre .SobreImagem {
+    max-width: min(14rem, 100%);
+  }
+}

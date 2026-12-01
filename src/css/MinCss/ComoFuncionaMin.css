@@ -1,0 +1,114 @@
+@media (min-width: 1920px) {
+  .sctComoFunciona {
+    font-size: 22px;
+    grid-template-columns: 30em 35em;
+    column-gap: 6em;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  .comoFuncionaConteudo {
+    width: 34em;
+  }
+
+  .ComoFuncionaIlustracao {
+    width: 35em;
+  }
+
+  .TextoPasso p {
+  margin: 0;
+  font-size: 1.2em;
+  line-height: 1.5;
+  text-align: justify;           
+  color: var(--preto);
+}
+}
+
+
+
+@media (max-width: 1280px) {
+  .sctComoFunciona {
+    min-height: 40em;
+    font-size: clamp(13px, 1.3vw, 20px);
+  }
+
+  .ImgPessoa {
+    max-height: none;
+  }
+}
+
+
+
+@media (max-width: 1032px) {
+  .ComoFuncionaIlustracao {
+    display: none;
+  }
+
+  .sctComoFunciona {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    justify-content: center;
+    justify-items: center;
+    font-size: clamp(16px, 2.4vw, 26px);
+  }
+
+  .comoFuncionaConteudo {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-width: 30em;
+    min-width: 0;
+    justify-self: center;
+    align-items: center;
+    padding-bottom: 0;
+  }
+
+  .DivTexto {
+    text-align: center;
+  }
+
+  .DivTexto h2 {
+    font-size: 2.2em;
+  }
+
+  .CardComoFunciona {
+    width: 100%;
+  }
+}
+
+
+
+@media (max-width: 768px) {
+  .sctComoFunciona {
+    font-size: clamp(16px, 2.8vw, 24px);
+    justify-content: center;
+    padding-bottom: 2em;
+  }
+
+  .comoFuncionaConteudo {
+    width: 100%;
+    max-width: 28em;
+    padding-bottom: 0;
+  }
+
+  .DivTexto h2 {
+    font-size: 2.2em;
+  }
+}
+
+
+
+@media (max-width: 375px) {
+ .sctComoFunciona {
+    font-size: clamp(11px, 3.4vw, 16px);
+  }
+
+  .ImgPessoa {
+    display: none;
+  }
+  
+  .ComoFuncionaIlustracao {
+    display: none;
+  }
+}

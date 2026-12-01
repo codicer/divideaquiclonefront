@@ -1,0 +1,334 @@
+/* ===== Base: um único valor controla a escala da página ===== */
+.login-page {
+  font-size: clamp(12px, 1vw, 20px);   /* em 1366px = 13.66px, igual ao 1vw de antes */
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;                  /* evita a barra do navegador no celular */
+  display: flex;
+}
+
+body {
+  font-family: var(--fonte-texto);
+}
+
+.login-side {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.3em;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== Lado esquerdo ===== */
+.login-side-left {
+  background: var(--azul-escuro);
+  color: var(--branco);
+  user-select: none;
+}
+
+.login-side-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/Imgs/texturaFundo.png");
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.login-shader {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.login-hero {
+  animation: text-focus-in 0.8s cubic-bezier(0.55, 0.085, 0.68, 0.53) both;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 30.7em;                   /* era 420px */
+  padding: 1.5em;
+  backdrop-filter: blur(4px);
+  box-sizing: border-box;
+}
+
+.ImgLogoLogin {
+  animation: roll-in-blurred-left 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
+  display: block;
+  width: 100%;                         /* era 80vw, que só funcionava por causa do max-width */
+  max-width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* texto ancorado no canto inferior esquerdo (antes usava margens negativas em vw/vh) */
+.DivSideTexte {
+  animation: text-focus-in 0.8s cubic-bezier(0.55, 0.085, 0.68, 0.53) both;
+  position: absolute;
+  left: 2.6em;
+  bottom: 1.5em;
+  z-index: 4;
+  text-align: left;
+}
+
+.DivSideTexte h1 {
+  font-size: 2em;
+}
+
+.DivSideTexte .SubtituloLogin {
+  margin-top: 0.5em;
+  font-weight: 400;
+  font-size: 1em;
+  line-height: 1.2;
+}
+
+/* ===== Lado direito ===== */
+.login-side-right {
+  background: var(--branco);
+  color: var(--preto);
+}
+
+.login-side-right form {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.conteudo-login {
+  width: min(100%, 25em);              /* era 25vw */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.login-card {
+  backdrop-filter: blur(8px);
+  border-radius: 1.75em;
+  padding: 0.35em;
+}
+
+.login-card p,
+.login-side p {
+  font-family: var(--fonte-texto);
+  line-height: 1.5;
+}
+
+.login-page label {
+  display: block;
+  font-size: 1.2em;
+  text-align: left;
+  font-family: var(--fonte-texto);
+}
+
+.InpLogin {
+  border: 1px solid var(--preto);
+  background: transparent;
+  box-shadow: none;
+  color: var(--preto);
+  font-size: 1em;
+  font-family: var(--fonte-texto);
+  width: 100%;
+  height: 2.9em;
+  margin: 1em 0;
+  padding: 0 0 0.2em 0.8em;
+  box-sizing: border-box;
+}
+
+/* ===== Senha ===== */
+.senha-container-login {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.senha-container-login input {
+  padding-right: 3em;
+}
+
+.senha-input-wrapper-login {
+  position: relative;
+  width: 100%;
+}
+
+.senha-input-wrapper-login .InpLogin {
+  width: 100%;
+}
+
+.eye-button-login {
+  position: absolute;
+  right: 1.3em;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--preto);
+  font-size: 1.2em;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear,
+input[type="password"]::-webkit-credentials-auto-fill-button {
+  display: none;
+}
+
+.Asenha {
+  position: relative;
+  z-index: 10;
+  display: block;
+  width: 100%;
+  margin-top: -0.5em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+  text-align: right;
+  color: var(--azul-claro);
+  font-weight: 600;
+  font-size: 0.9em;
+  font-family: var(--fonte-texto);
+  cursor: pointer;
+}
+
+.Asenha:hover {
+    text-decoration: underline;
+}
+
+/* ===== Botão Logar ===== */
+.Btn-Logar {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  margin-top: 1.4em;
+  width: 100%;
+  height: 2.4em;
+  background: var(--azul-escuro);
+  color: var(--branco);
+  font-size: 1.4em;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 0.5em;
+  overflow: hidden;
+  position: relative;
+  display: inline-block;
+}
+
+.Btn-Logar span {
+  position: relative;
+  z-index: 10;
+  transition: color 0.4s;
+}
+
+.Btn-Logar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 100%;
+  z-index: 0;
+  background: var(--azul-claro);
+  transform: skew(30deg);
+  transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
+}
+
+.Btn-Logar:hover::before {
+  transform: translate3d(100%, 0, 0);
+}
+
+/* ===== Separador "Ou" (agora centralizado com as linhas) ===== */
+.SpanLinha {
+  display: flex;
+  align-items: center;                 /* alinha o "Ou" com as linhas */
+  gap: 1em;
+  width: 100%;
+  margin-top: 1.3em;
+}
+
+.linha-login {
+  flex: 1;                             /* as duas linhas dividem o espaço igualmente */
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--preto);
+  background: none;
+}
+
+.SpanLinha span {
+  font-size: 0.95em;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ===== Botão Google (regras duplicadas unificadas, valores efetivos mantidos) ===== */
+.google-login-button {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 1em;
+}
+
+.google-login-button .Btn-Google {
+  width: 100%;
+  height: 3.2em;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d3d3d3;
+  border-radius: 0.5em;
+  background-color: var(--preto);
+  color: var(--branco);
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.google-login-button .Btn-Google:hover {
+  background-color: var(--azul-claro);
+  border-color: #bbb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.google-login-button .Btn-Google:active {
+  background-color: var(--azul-escuro);
+}
+
+.Btn-Google-Icon {
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.8em;
+}
+
+/* ===== Animações ===== */
+@keyframes roll-in-blurred-left {
+  0% {
+    transform: translateX(-1000px) rotate(-720deg);
+    filter: blur(50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+    filter: blur(0);
+    opacity: 1;
+  }
+}

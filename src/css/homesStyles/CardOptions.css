@@ -1,0 +1,35 @@
+.CardOptions{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    position: absolute;
+    top: 94vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65rem;
+    height: 12%;
+    z-index: 2;
+    background-color: var(--branco);
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 1px, rgba(0, 0, 0, 0.07) 0px 2px 2px, rgba(0, 0, 0, 0.07) 0px 4px 4px, rgba(0, 0, 0, 0.07) 0px 8px 8px, rgba(0, 0, 0, 0.07) 0px 16px 16px;
+}
+.CardOptions h1{
+    font-family: var(--fonte-titulo);
+    font-size: 1.8vw;
+    white-space: nowrap;
+    color: var(--azul-escuro);
+    display: flex;
+    align-items: center;
+    gap: 1.5vw;
+}
+
+@media (max-width: 768px) {
+    .CardOptions{
+        height: 10%;
+        width: 95%;
+    }
+    .CardOptions h1{
+        font-size: 3vw;
+        gap: 1vw;
+    }
+}

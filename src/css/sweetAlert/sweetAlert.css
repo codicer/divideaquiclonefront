@@ -1,0 +1,220 @@
+/* =========================
+   SWEET ALERT GLOBAL
+   ========================= */
+
+.swal2-popup {
+    background: #F5F5F0 !important;
+    border-radius: 4px !important;
+    font-family: var(--fonte-texto) !important;
+    padding: 2rem;
+    box-shadow:
+        rgba(50, 50, 93, 0.25) 0px 6px 12px -2px,
+        rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+}
+
+.swal2-close.recuperar-senha-fechar {
+    position: absolute !important;
+    top: 0.45rem !important;
+    right: 0.55rem !important;
+    width: 2rem !important;
+    height: 2rem !important;
+    color: var(--azul-escuro) !important;
+    font-size: 1.8rem !important;
+    line-height: 1 !important;
+}
+
+.swal2-close.recuperar-senha-fechar:hover {
+    color: var(--azul-claro) !important;
+}
+
+
+/* =========================
+   ÍCONE
+   ========================= */
+
+.swal2-icon {
+    background-color: var(--azul-claro) !important;
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+
+/* =========================
+   ERRO - X
+   ========================= */
+
+.swal2-icon.swal2-error {
+    color: white !important;
+}
+
+.swal2-icon.swal2-error [class^="swal2-x-mark-line"] {
+    background-color: white !important;
+    height: 0.35rem !important;
+}
+
+
+/* =========================
+   INFORMAÇÃO - i
+   ========================= */
+
+.swal2-icon.swal2-info {
+    color: white !important;
+    font-weight: 800 !important;
+}
+
+
+/* =========================
+   SUCESSO - ✓
+   ========================= */
+
+.swal2-icon.swal2-success {
+    color: white !important;
+    border: none !important;
+}
+
+.swal2-icon.swal2-success .swal2-success-line-tip,
+.swal2-icon.swal2-success .swal2-success-line-long {
+    background-color: white !important;
+    height: 0.35rem !important;
+}
+
+.swal2-icon.swal2-success .swal2-success-ring {
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Remove os elementos auxiliares da animação circular */
+
+.swal2-icon.swal2-success .swal2-success-circular-line-left,
+.swal2-icon.swal2-success .swal2-success-circular-line-right,
+.swal2-icon.swal2-success .swal2-success-fix {
+    display: none !important;
+}
+
+
+/* =========================
+   AVISO - !
+   ========================= */
+
+.swal2-icon.swal2-warning {
+    color: white !important;
+    font-weight: 800 !important;
+}
+
+
+/* =========================
+   PERGUNTA - ?
+   ========================= */
+
+.swal2-icon.swal2-question {
+    color: white !important;
+    font-weight: 800 !important;
+}
+
+
+/* =========================
+   TÍTULO
+   ========================= */
+
+.swal2-title {
+    color: #0C0C0C !important;
+    font-size: 1.7rem !important;
+    font-family: var(--fonte-titulo) !important;
+    margin: 0 0 0.5rem !important;
+    padding: 0 !important;
+}
+
+
+/* =========================
+   TEXTO
+   ========================= */
+
+.swal2-html-container {
+    color: #0C0C0C !important;
+    font-size: 1.2rem !important;
+    width: min(90%, 30rem) !important;
+    max-width: 30rem !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    text-align: center !important;
+}
+
+
+/* =========================
+   BOTÃO
+   ========================= */
+
+.swal2-confirm {
+    background: var(--azul-claro);
+    color: white !important;
+    border-radius: 4px !important;
+    padding: 0.8rem 5rem;
+    margin-bottom: 2rem;
+    font-family: var(--fonte-titulo) !important;
+    font-weight: 600;
+    border: none !important;
+    transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
+}
+
+
+/* =========================
+   HOVER DO BOTÃO
+   ========================= */
+
+.swal2-confirm:hover {
+    background: var(--azul-escuro);
+    transform: scale(1.05);
+    transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
+}
+
+
+/* =========================
+   EFEITO DO BOTÃO
+   ========================= */
+
+.swal2-confirm::before {
+    transform: translate3d(100%, 0, 0);
+}
+
+
+/* =========================
+   PADRÃO VERDE
+   ========================= */
+
+.swal2-icon.meu-icone-verde {
+    background-color: var(--verde-escuro) !important;
+}
+
+.swal2-confirm.meu-botao-verde {
+    background: var(--verde-escuro) !important;
+    color: var(--branco) !important;
+}
+
+.swal2-confirm.meu-botao-verde:hover {
+    background: var(--verde-escuro) !important;
+}
+
+
+/* =========================
+   BOTÕES SALVAR E CANCELAR
+   ========================= */
+
+.btn-salvar,
+.btn-cancelar {
+    margin: 0 0.5rem;
+    border-radius: 4px !important;
+    font-family: var(--fonte-titulo) !important;
+    font-weight: 600;
+    border: none !important;
+    padding: 0.8rem 3.5rem;
+    background-color: var(--azul-claro);
+    transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1) !important;
+}
+
+.btn-salvar:hover {
+    background-color: var(--verde-claro) !important;
+    color: #000 !important;
+}
+
+.btn-cancelar:hover {
+    background-color: #000 !important;
+}

@@ -1,0 +1,341 @@
+.cadastro-page {
+  font-size: clamp(12px, 1vw, 20px);  
+  width: 100%;
+  min-height: 140vh;
+  display: flex;
+}
+
+body {
+  font-family: var(--fonte-texto);
+}
+
+.cadastro-side {
+  flex: 1;
+  min-width: 0;
+  min-height: 140vh;                
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.3em;
+  position: relative;
+  overflow: hidden;
+}
+
+.cadastro-side-left {
+  color: var(--branco);
+  user-select: none;
+}
+
+.cadastro-side-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/Imgs/texturaFundo.png");
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cadastro-shader {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cadastro-hero {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 30.7em;                  
+  padding: 1.5em;
+  backdrop-filter: blur(4px);
+  box-sizing: border-box;
+}
+
+.logoCadastro {
+  animation: roll-in-blurred-left 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
+  display: block;
+  width: 100%;                         
+  max-width: 100%;
+  height: auto;
+  margin-top: -8em;                   
+  position: relative;
+  z-index: 2;
+}
+
+.DivSideTexte-cadastro {
+  animation: text-focus-in 0.8s cubic-bezier(0.55, 0.085, 0.68, 0.53) both;
+  position: absolute;
+  left: 2.6em;
+  right: 2.6em;
+  bottom: 17em;
+  z-index: 4;
+  text-align: left;
+}
+
+.DivSideTexte-cadastro h1 {
+  max-width: 20em;                 
+  font-size: 2em;
+}
+
+.cadastro-side-right {
+  background: var(--branco);
+  color: var(--preto);
+  align-items: center;
+}
+
+.conteudo-cadastro {
+  width: min(100%, 25em);            
+  margin-block: 1em;                  
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.cadastro-side p {
+  font-family: var(--fonte-texto);
+  line-height: 1.5;
+}
+
+.cadastro-page label {
+  display: block;
+  font-size: 1.2em;
+  text-align: left;
+  font-family: var(--fonte-texto);
+}
+
+.InpCadastro {
+  border: 1px solid var(--preto);
+  background: transparent;
+  box-shadow: none;
+  color: var(--preto);
+  font-size: 1em;
+  font-family: var(--fonte-texto);
+  width: 100%;
+  height: 2.9em;
+  margin: 1em 0;
+  padding: 0 0 0.2em 0.8em;
+  box-sizing: border-box;
+}
+
+.InpCadastro:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #d6fa927e inset;
+}
+
+.data-card {
+  font-family: var(--fonte-texto);
+}
+
+input[type="date"] {
+    font-family: var(--fonte-texto);
+    font-weight: 100;
+}
+
+input[type="date"]:invalid::-webkit-datetime-edit {
+    color: #767676;
+}
+
+input[type="date"]:valid::-webkit-datetime-edit {
+    color: var(--preto);
+}
+
+.senha-container-cadastro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.senha-container-cadastro input {
+  padding-right: 3em;
+}
+
+.senha-input-wrapper-cadastro {
+  position: relative;
+  width: 100%;
+}
+
+.senha-input-wrapper-cadastro .InpCadastro {
+  width: 100%;
+}
+
+.eye-icon-cadastro {
+  position: absolute;
+  right: 1.3em;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--preto);
+  font-size: 1.2em;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear,
+input[type="password"]::-webkit-credentials-auto-fill-button {
+  display: none;
+}
+
+.erro-cadastro {
+  margin: 0 0 0.5em;
+  color: #c62828;
+  font-size: 0.9em;
+  text-align: left;
+}
+
+.Btn-Cadastrar {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  margin-top: 1.4em;
+  width: 100%;                       
+  height: 2.4em;
+  background: var(--verde-escuro);
+  color: var(--preto);
+  font-size: 1.4em;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 0.5em;
+  overflow: hidden;
+  position: relative;
+  display: inline-block;
+}
+
+.Btn-Cadastrar span {
+  position: relative;
+  z-index: 10;
+  transition: color 0.4s;
+}
+
+.Btn-Cadastrar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 100%;
+  z-index: 0;
+  background: var(--verde-claro);
+  transform: skew(30deg);
+  transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
+}
+
+.Btn-Cadastrar:hover::before {
+  transform: translate3d(100%, 0, 0);
+}
+
+.Btn-Cadastrar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.Btn-Cadastrar:disabled:hover::before {
+  transform: skew(30deg);              
+}
+
+.Logar {
+  margin-top: 1em;
+  text-decoration: none;
+  color: var(--preto);
+  font-weight: 600;
+  font-size: 1.1em;
+  font-family: var(--fonte-texto);
+}
+
+.btn-logar {
+  color: var(--verde-escuro);
+  font-weight: bolder;
+  text-decoration: none;
+}
+
+.btn-logar:hover {
+  text-decoration: underline;
+}
+
+.cadastro-page .SpanLinha {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  width: 100%;
+  margin-top: 1.3em;
+}
+
+.cadastro-page .linha {
+  flex: 1;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--preto);
+  background: none;
+}
+
+.cadastro-page .SpanLinha span {
+  font-size: 0.95em;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.google-cadastro-button {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 1em;
+}
+
+.google-cadastro-button .Btn-Google {
+  width: 100%;
+  height: 3.2em;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d3d3d3;
+  border-radius: 0.5em;
+  background-color: var(--preto);
+  color: var(--branco);
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.google-cadastro-button .Btn-Google:hover {
+  background-color: var(--verde-claro);
+  color: var(--preto);
+  border-color: #bbb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.google-cadastro-button .Btn-Google:active {
+  background-color: var(--verde-escuro);
+  color: var(--preto);
+}
+
+.google-cadastro-button .Btn-Google-Icon {
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.8em;
+}
+
+@keyframes roll-in-blurred-left {
+  0% {
+    transform: translateX(-1000px) rotate(-720deg);
+    filter: blur(50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+    filter: blur(0);
+    opacity: 1;
+  }
+}

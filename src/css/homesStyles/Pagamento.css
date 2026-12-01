@@ -1,0 +1,266 @@
+
+.sctPagamento {
+  background: var(--azul-escuro);
+  background-image:
+    url("./../../assets/Imgs/texturaFooter.png"),
+    url("./../../assets/Imgs/texturaBlurAzul.png"),
+    linear-gradient(to top, rgb(184, 251, 60), transparent 30%);
+  background-size: cover;
+  background-position: center;
+  background-attachment: absolute;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  color: var(--branco);
+  margin-top: -2rem;
+  padding-top: 5rem;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sctPagamento::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 20vh;
+  background: linear-gradient(to top, var(--verde-claro), transparent);
+  animation: gradient-pulse 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes gradient-pulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.PagamentoConteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.DivTexto-Pagamento {
+  width: 100%;
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--branco);
+  font-family: var(--fonte-titulo);
+  line-height: 1.3;
+}
+
+.DivTexto-Pagamento strong {
+  color: var(--verde-claro);
+  font-weight: 800;
+}
+
+.DivCardsPagamento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(0.75rem, 1.4vw, 2rem);
+  width: 100%;
+  max-width: 1080px;
+  min-width: 0;
+  padding: clamp(0.55rem, 1vw, 1.2rem);
+  background-color: var(--branco);
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.DivCardsPagamento > article {
+  min-width: 0;
+  width: 100%;
+}
+
+.PagamentoConteudo .CardCategoria {
+  aspect-ratio: 1.1 / 1;
+  min-height: 0;
+}
+
+.CardCategoria {
+  position: relative;
+  display: block;
+  border-radius: 5px;
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(150px, 13vw, 230px);
+  padding: 0;
+  border: 0;
+  box-sizing: border-box;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.CardCategoria:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.DivCardsPagamento article:nth-child(1) .CardCategoria {
+  background: #A8E438;
+}
+
+.DivCardsPagamento article:nth-child(2) .CardCategoria {
+  background: var(--azul-claro);
+}
+
+.DivCardsPagamento article:nth-child(3) .CardCategoria {
+  background: var(--verde-escuro);
+}
+
+.DivCardsPagamento article:nth-child(4) .CardCategoria {
+  background: var(--azul-escuro);
+}
+
+.DivCardsPagamento article:nth-child(1) .SetaInfo,
+.DivCardsPagamento article:nth-child(2) .SetaInfo,
+.DivCardsPagamento article:nth-child(3) .SetaInfo,
+.DivCardsPagamento article:nth-child(4) .SetaInfo {
+  border-radius: 50%;
+  color: var(--branco);
+  width: clamp(1rem, 2.5vw, 1.5rem);
+  height: clamp(1rem, 2.5vw, 1.5rem);
+  margin-left: auto;
+  flex-shrink: 0;
+  transform: rotate(1220deg);
+  font-size: 0.9rem;
+  padding: 0.3rem;
+  box-sizing: content-box;
+}
+
+.DivCardsPagamento article:nth-child(1) .SetaInfo {
+  background: #A8E438;
+}
+
+.DivCardsPagamento article:nth-child(2) .SetaInfo {
+  background: var(--azul-claro);
+}
+
+.DivCardsPagamento article:nth-child(3) .SetaInfo {
+  background: var(--verde-escuro);
+}
+
+.DivCardsPagamento article:nth-child(4) .SetaInfo {
+  background: var(--azul-escuro);
+}
+
+.CardCategoria h2 {
+  font-family: var(--fonte-texto);
+  font-size: clamp(0.85rem, 1.4vw, 1.4rem);
+  line-height: 1.15;
+  color: var(--branco);
+  margin: 0;
+  padding: clamp(0.6rem, 1.4vw, 1.1rem);
+  max-width: calc(100% - 2.5rem);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.CardCategoria h2:nth-child(2) {
+  position: absolute;
+  bottom: -0.15em;
+  left: 0;
+  font-family: var(--fonte-texto);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 0.9;
+  padding: clamp(0.5rem, 1.4vw, 1rem);
+  color: var(--branco);
+  opacity: 0.4;
+  margin: 0;
+}
+
+.DivInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+  background: var(--branco);
+  padding: clamp(0.7rem, 1.5vw, 1rem) 0.6rem;
+  border-radius: 0 0 5px 5px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.DivInfo h3 {
+  min-width: 0;
+  color: #000000a2;
+  font-family: var(--fonte-texto);
+  font-size: clamp(0.7rem, 1vw, 1rem);
+  line-height: 1.4;
+  padding: 0.5rem 0 0 0.4rem;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.CardCategoria,
+.CardCategoria:focus,
+.CardCategoria:focus-visible,
+.CardCategoria:active {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.CardCategoria::-moz-focus-inner {
+  border: 0;
+}
+
+.dialog-title {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  color: var(--verde-claro);
+  margin: 0 0 0.8rem;
+  padding-top: 1rem;
+  padding-bottom: 0.3rem;
+}
+
+.dialog-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: min(95%, 42rem);
+  min-width: 0;
+  box-sizing: border-box;
+  font-weight: 500;
+  font-family: var(--fonte-texto);
+}
+
+.dialog-description {
+  line-height: 1.5 !important;
+}
+
+.dialog-content.pagamento-dialog {
+  position: relative !important;
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.dialog-icon {
+  position: absolute;
+  bottom: -25px;
+  right: -25px;
+  font-size: clamp(4rem, 12vw, 8rem);
+  color: var(--azul-claro);
+  pointer-events: none;
+}

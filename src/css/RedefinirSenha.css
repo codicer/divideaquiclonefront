@@ -1,0 +1,111 @@
+.redefinir-login-page {
+  overflow-x: hidden;
+}
+
+.redefinir-side-right {
+  position: relative;
+}
+
+.redefinir-card {
+  width: 100%;
+}
+
+.redefinir-intro {
+  margin: 0 0 1.5em;
+  text-align: left;
+}
+
+.redefinir-intro > span {
+  display: inline-block;
+  margin-bottom: .8em;
+  color: var(--azul-claro);
+  font-size: .78em;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.redefinir-intro h1 {
+  margin: 0;
+  color: var(--azul-escuro);
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.8em, 3vw, 2.35em);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.redefinir-intro p {
+  margin: .75em 0 0;
+  color: #687188;
+  font-size: .92em;
+  line-height: 1.5;
+}
+
+.redefinir-requisitos {
+  margin: -.35em 0 0;
+  color: #747d90;
+  font-size: .78em;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.redefinir-erro {
+  margin: .8em 0 0;
+  color: #b42318;
+  font-size: .82em;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.redefinir-submit {
+  margin-top: 1.2em;
+}
+
+.redefinir-link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.redefinir-link-btn span {
+  z-index: 2;
+}
+
+.redefinir-form-shell {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.redefinir-voltar {
+  margin-top: 1.3em;
+  color: #687188;
+  font-size: .85em;
+  text-align: center;
+}
+
+.redefinir-voltar a {
+  color: var(--azul-claro);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.redefinir-voltar a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1032px) {
+  .redefinir-intro h1 {
+    font-size: clamp(1.55em, 4vw, 2em);
+  }
+}
+
+@media (max-width: 768px) {
+  .redefinir-side-right form {
+    align-items: center;
+  }
+
+  .redefinir-card {
+    width: 100%;
+  }
+}

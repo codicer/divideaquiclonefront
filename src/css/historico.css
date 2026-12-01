@@ -1,0 +1,1122 @@
+/* =========================================================
+   DIVIDEAQUI | HISTÓRICO
+   Layout fluido. Todas as media queries ficam no final.
+   Classes alinhadas ao Historico.tsx enviado.
+   ========================================================= */
+
+.historico-main,
+.historico-main * {
+  box-sizing: border-box;
+}
+
+.historico-main {
+  --hist-azul: var(--azul-escuro, #03045e);
+  --hist-azul-claro: var(--azul-claro, #053cc8);
+  --hist-verde: var(--verde-claro, #b8fb3c);
+  --hist-fundo: var(--branco, #f5f5f0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(30px, 3.6vw, 44px);
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: clamp(105px, 9vw, 145px) clamp(14px, 3vw, 32px) 76px;
+  background: var(--hist-fundo);
+  font-family: var(--font-texto, 'Montserrat', sans-serif);
+}
+
+.historico-main > .historico-topo,
+.historico-main > .div-suasdivisoes,
+.historico-main > .Sct-suasdivisoes,
+.historico-main > .section-tabela-historico {
+  width: min(100%, 1200px);
+  min-width: 0;
+}
+
+/* ====================== 1. VISÃO GERAL ====================== */
+
+.historico-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 2.08fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 20px;
+}
+
+.container-graficos {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(16px, 2vw, 28px);
+  width: 100%;
+  min-width: 0;
+  min-height: 305px;
+  padding: 35px clamp(24px, 3.5vw, 48px) 42px clamp(50px, 5.4vw, 92px);
+  overflow: hidden;
+  border-radius: 36px;
+  background: var(--hist-azul);
+  box-shadow: 3px 5px 8px rgba(0, 0, 0, .23);
+}
+
+.container-graficos::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(to top, rgba(113, 222, 41, .65), transparent 74px);
+  animation: hist-pulsar 3s ease-in-out infinite;
+}
+
+.container-graficos::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: -110px -15% -95px -35%;
+  pointer-events: none;
+  transform: rotate(-20deg);
+  border: 70px solid rgba(68, 77, 173, .12);
+  border-radius: 48%;
+}
+
+@keyframes hist-pulsar {
+  0%, 100% { opacity: .25; }
+  50% { opacity: 1; }
+}
+
+.gra-bolinhasbr,
+.gra-bolinhasbr2 {
+  position: absolute;
+  z-index: 1;
+  width: clamp(75px, 10vw, 145px);
+  height: auto;
+  transform: rotate(90deg);
+  filter: blur(3px);
+  opacity: .5;
+  pointer-events: none;
+}
+
+.gra-bolinhasbr  { left: -8%; bottom: 12%; }
+.gra-bolinhasbr2 { right: -8%; top: 7%; }
+
+.container-infograf {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.p-infograf {
+  margin: 0;
+  color: #fff;
+  line-height: 1.23;
+}
+
+.txt-infograf {
+  font-size: clamp(18px, 1.8vw, 26px);
+  font-weight: 700;
+}
+
+.txt-verde {
+  color: var(--hist-verde);
+  font-size: clamp(29px, 2.8vw, 40px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.txt-infograf3 {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 16px;
+  color: #fff;
+  font-size: clamp(12px, 1.14vw, 16px);
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.grafico-comparativo {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-width: 0;
+  max-width: 340px;
+  justify-self: center;
+}
+
+.grafico-area {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: clamp(162px, 16vw, 204px);
+  border-bottom: 1px solid #fff;
+}
+
+.grafico-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  flex: 0 1 47%;
+  min-width: 0;
+  height: 100%;
+}
+
+.grafico-valor {
+  margin-bottom: 7px;
+  color: #fff;
+  font-size: clamp(11px, 1.1vw, 17px);
+  white-space: nowrap;
+}
+
+.grafico-barra {
+  flex-shrink: 0;
+  width: min(70%, 100px);
+  transition: height .45s ease;
+}
+
+/* As alturas vêm dos valores recebidos da API, não de percentuais fixos. */
+.barra-azul  { background-color: #1042c9; }
+.barra-verde { background-color: #adff35; }
+
+.grafico-legendas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 8px;
+  margin-top: 9px;
+  color: #fff;
+  text-align: center;
+  font-size: clamp(10px, .86vw, 13px);
+  line-height: 1.25;
+}
+
+.grafico-legendas span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.btn-upload {
+  position: absolute;
+  z-index: 4;
+  right: 3.5%;
+  bottom: 7%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hist-azul-claro);
+  color: #fff;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.icon-upload { font-size: 20px; }
+.btn-upload:hover { transform: scale(1.08); box-shadow: 0 0 12px rgba(33, 101, 255, .45); }
+.btn-upload:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.container-status {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.container-totaldiv,
+.container-atrasados {
+  display: grid;
+  grid-template-columns: clamp(70px, 7vw, 104px) minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  column-gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 9px -5px rgba(0, 0, 0, .3);
+}
+
+.icon-dividediv,
+.icon-alertdiv {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+}
+
+.icon-dividediv { background: var(--hist-azul-claro); }
+.icon-alertdiv { background: #343434; }
+.icon-divide,
+.icon-alert { color: #fff; font-size: clamp(36px, 3.4vw, 58px); }
+
+.p-totaldiv,
+.p-atrasados {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  min-width: 0;
+  margin: 0 0 3px;
+  color: #151515;
+  font-size: clamp(14px, 1.25vw, 20px);
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.num-totaldiv,
+.num-atrasados {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  margin: 0;
+  color: #151515;
+  font-size: clamp(26px, 2.1vw, 35px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* ======================== 2. FILTROS ======================== */
+
+.h1-suasdivisoes,
+.resumo-financeiro {
+  margin: 0 0 22px;
+  color: var(--preto, #111);
+  font-size: clamp(23px, 2vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.h1-suasdivisoes { padding-left: 12px; }
+
+/* Estas são as classes REAIS dos filtros no TSX recebido. */
+.historico-main .DivServicos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 18px;
+  row-gap: 18px;
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  margin-inline: auto;
+  justify-content: center;
+  justify-items: stretch;
+}
+
+.historico-main .DivServicos { -ms-overflow-style: none; scrollbar-width: none; }
+.historico-main .DivServicos::-webkit-scrollbar { display: none; }
+
+.historico-main .DivServicos > button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  background: #fff;
+  color: var(--hist-azul);
+  box-shadow: 0 4px 7px rgba(0, 0, 0, .17);
+  font: 700 clamp(12px, 1.05vw, 16px) var(--font-texto, 'Montserrat', sans-serif);
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 0;
+  transform: translateY(0);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.historico-main .DivServicos > button svg { flex: 0 0 auto; font-size: 1.23em; }
+.historico-main .DivServicos > button.is-active,
+.historico-main .DivServicos > button[aria-pressed='true'] { color: #fff; background: #104ee3; border-color: #5285ff; }
+.historico-main .DivServicos > button:hover { z-index: 2; transform: translateY(-2px); box-shadow: 0 6px 10px rgba(0, 0, 0, .2); }
+.historico-main .DivServicos > button:focus-visible { z-index: 3; outline: 3px solid #5285ff; outline-offset: 3px; }
+
+/* ======================== 3. CARTÕES ======================= */
+
+.Sct-suasdivisoes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  align-content: start;
+  height: auto;
+  min-height: 0;
+  gap: 49px 18px;
+  padding: 22px 2px 0;
+}
+
+.Sct-suasdivisoes.sem-grupos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100px;
+  padding-top: 0;
+  color: #777;
+  text-align: center;
+}
+.Sct-suasdivisoes.sem-grupos > p { margin: 0; }
+
+.card-divisao,
+.card-alto {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 246px;
+  padding: 100px 20px 56px;
+  border: 1px solid #dedede;
+  border-radius: 7px;
+  background: #fdfdfa;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, .22);
+  cursor: pointer;
+}
+
+.card-divisao:focus-visible,
+.card-alto:focus-visible { outline: 3px solid var(--hist-azul-claro); outline-offset: 4px; }
+
+.card-icone {
+  position: absolute;
+  z-index: 2;
+  top: -22px;
+  left: 20px;
+  display: grid;
+  place-items: center;
+  width: clamp(76px, 6.8vw, 90px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 20px;
+  color: #fff;
+}
+.card-icone svg { font-size: clamp(36px, 3.2vw, 48px); stroke-width: 1.8; }
+.icone-prime { background: #087cff; }
+.icone-verde { background: #80cf36; }
+
+.card-cadeado {
+  position: absolute;
+  z-index: 3;
+  top: -29px;
+  left: clamp(81px, calc(8vw - 4px), 100px);
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: 50%;
+  background: #080808;
+  color: #fff;
+  stroke-width: 2.5;
+}
+
+.card-participantes {
+  position: absolute;
+  z-index: 1;
+  top: 23px;
+  right: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: calc(100% - 118px);
+  white-space: nowrap;
+}
+
+.historico-participante-avatar {
+  display: block;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  margin-left: -9px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #fdfdfa;
+  border-radius: 50%;
+  background: #b8ddf3;
+  cursor: pointer;
+}
+.historico-participante-avatar:first-child { margin-left: 0; }
+.historico-participante-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.historico-participante-avatar:disabled { cursor: default; }
+.historico-participante-avatar:focus-visible { outline: 2px solid var(--hist-azul-claro); outline-offset: 2px; }
+
+.card-conteudo { min-width: 0; }
+.card-informacoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: start;
+  gap: 9px;
+  min-width: 0;
+}
+
+.card-informacoes h3 {
+  min-width: 0;
+  min-height: 2.3em;
+  margin: 0;
+  color: var(--hist-azul);
+  font-size: clamp(17px, 1.5vw, 23px);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.card-informacoes strong {
+  align-self: start;
+  min-width: 0;
+  font-size: clamp(16px, 1.37vw, 21px);
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.preco-azul { color: #0346d8; }
+.preco-verde { color: #80cf36; }
+.card-conteudo p { margin: 8px 0 0; color: #404b8c; font-size: clamp(12px, 1.03vw, 15px); line-height: 1.35; }
+
+.card-opcoes {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+}
+.card-opcoes svg { font-size: 23px; }
+.opcoes-azul { background: #0346d8; }
+.opcoes-verde { background: #80cf36; }
+.card-opcoes:focus-visible { outline: 2px solid var(--hist-azul-claro); outline-offset: 3px; }
+
+/* ==================== 4. RESUMO FINANCEIRO ================== */
+
+.section-tabela-historico {
+  display: block;
+  height: auto;
+  min-height: 0;
+  margin-top: 0;
+}
+.resumo-financeiro {
+  display: block;
+  width: 100%;
+  margin: 0 0 24px;
+  padding: 0 0 0 4px;
+  text-align: left;
+}
+
+.container-tabela-historico {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d3d3d3;
+  border-radius: 7px;
+  background: #fff;
+  overscroll-behavior-x: contain;
+}
+
+.tabela-historico {
+  width: 100%;
+  min-width: 750px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: center;
+  color: #000;
+}
+
+.tabela-historico thead { background: #f5f5f0; }
+.tabela-historico th {
+  height: 60px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #d3d3d3;
+  font-size: clamp(12px, 1.12vw, 16px);
+  font-weight: 700;
+  white-space: normal;
+}
+
+.tabela-historico td {
+  height: 43px;
+  padding: 7px 12px;
+  font-size: clamp(12px, 1.02vw, 15px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabela-historico tbody tr:first-child td { padding-top: 13px; }
+.tabela-historico th:nth-child(1) { width: 22%; }
+.tabela-historico th:nth-child(2) { width: 17%; }
+.tabela-historico th:nth-child(3) { width: 23%; }
+.tabela-historico th:nth-child(4) { width: 20%; }
+.tabela-historico th:nth-child(5) { width: 18%; }
+.tabela-historico tbody td:first-child { white-space: normal; overflow-wrap: anywhere; }
+.tabela-historico .sem-movimentacoes { padding: 22px 16px; color: #777; font-weight: 400; }
+.tabela-historico .status-atrasado { color: #111; font-weight: 700; }
+.tabela-historico .status-pendente { color: #333; font-weight: 700; }
+.tabela-historico .status-pago { color: #66bf30; font-weight: 700; }
+.valor-destaque { text-decoration-color: var(--hist-azul-claro); }
+
+/* Rótulos de cada valor: ocultos na tabela desktop, visíveis nas fichas móveis. */
+.historico-campo-label { display: none; }
+.historico-campo-valor { overflow-wrap: anywhere; }
+
+
+.container-seta-tabela {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 19px 0 22px;
+}
+.historico-lista-feedback {
+  color: #586078;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+.btn-seta-tabela {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hist-azul-claro);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.btn-seta-tabela:hover { background: #2165ff; transform: translateY(2px); }
+.btn-seta-tabela:focus-visible { outline: 3px solid #5285ff; outline-offset: 3px; }
+.container-tabela-historico:focus-visible { outline: 2px solid #5285ff; outline-offset: 2px; }
+
+/* =============== 5. MODAL DE DETALHES DO GRUPO ============== */
+
+.historico-grupo-dialog {
+  width: min(calc(100vw - 32px), 600px);
+  max-width: 600px;
+  max-height: min(85vh, calc(100dvh - 24px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 28px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--hist-azul, #03045e);
+  box-sizing: border-box;
+}
+
+.historico-grupo-dialog [data-slot='dialog-title'] { font-size: clamp(20px, 2.5vw, 24px); font-weight: 800; overflow-wrap: anywhere; }
+.historico-grupo-detalhes { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; min-width: 0; }
+.historico-grupo-detalhes p { margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
+.historico-grupo-membros { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.historico-grupo-membros-lista { display: flex; flex-direction: column; gap: 8px; }
+.historico-grupo-membro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(5, 60, 200, .05);
+  color: var(--hist-azul, #03045e);
+  text-align: left;
+  cursor: pointer;
+}
+.historico-grupo-membro img { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.historico-grupo-membro span { min-width: 0; overflow-wrap: anywhere; }
+.historico-grupo-membro:disabled { opacity: .8; cursor: default; }
+.historico-grupo-btn-detalhe {
+  display: block;
+  width: min(100%, 360px);
+  min-height: 44px;
+  margin: 20px auto 0;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 11px;
+  background: #053cc8;
+  color: #fff;
+  font: 700 14px var(--font-texto, 'Montserrat', sans-serif);
+  cursor: pointer;
+  transition: background-color .18s ease;
+}
+.historico-grupo-btn-detalhe:hover { background: #03045e; }
+
+/* =========================================================
+   6. RESPONSIVIDADE (todas as media queries ao final)
+   ========================================================= */
+
+/* Desktop: título à esquerda e filtros menores, centralizados como na referência. */
+@media (min-width: 801px) {
+  .historico-main > .div-suasdivisoes {
+    width: min(100%, 1200px);
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  /* Título do mesmo tamanho e posição da referência marcada de vermelho. */
+  .historico-main .div-suasdivisoes > .h1-suasdivisoes {
+    margin: 0 0 34px;
+    padding: 0 0 0 12px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  /* Respiro superior impede que a animação de subida corte o topo dos botões. */
+  .historico-main .div-suasdivisoes > .DivServicos {
+    display: grid;
+    width: 92%;
+    max-width: 1100px;
+    min-width: 0;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 15px;
+    row-gap: 15px;
+    margin-inline: auto;
+    padding: 8px 0 12px;
+    overflow: visible;
+    justify-content: center;
+    justify-items: stretch;
+  }
+
+  .historico-main .div-suasdivisoes > .DivServicos > button {
+    width: 100%;
+    height: 56px;
+    min-height: 56px;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 10px 14px;
+  }
+
+}
+
+/* Desktop e tablets: título financeiro junto à margem esquerda da tabela. */
+@media (min-width: 681px) {
+  .historico-main > .section-tabela-historico > .resumo-financeiro {
+    width: 100%;
+    margin: 0 0 24px;
+    padding-left: 4px;
+    text-align: left;
+  }
+}
+
+/* Notebooks menores: o painel mantém a hierarquia, sem comprimir colunas */
+@media (max-width: 1150px) {
+  .historico-topo { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .container-graficos { min-height: 300px; padding-inline: clamp(26px, 6vw, 70px); }
+  .container-status { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 16px; }
+  .container-totaldiv, .container-atrasados { min-height: 126px; grid-template-columns: 90px minmax(0, 1fr); }
+  .grafico-area { height: 198px; }
+  .Sct-suasdivisoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-informacoes h3 { font-size: clamp(19px, 2.1vw, 24px); }
+  .card-informacoes strong { font-size: clamp(18px, 1.9vw, 22px); }
+}
+
+/* Tablets: filtros roláveis horizontalmente para não esmagar rótulos */
+@media (max-width: 800px) {
+  .historico-main { padding: 104px 20px 58px; gap: 36px; }
+  .container-graficos { border-radius: 28px; padding: 32px 34px 44px; }
+  .txt-infograf { font-size: clamp(19px, 3vw, 25px); }
+  .txt-verde { font-size: clamp(31px, 4.8vw, 40px); }
+  .txt-infograf3 { font-size: clamp(13px, 2vw, 16px); }
+  /* No tablet, a rolagem horizontal permanece, com folga para o hover e o foco. */
+  .historico-main .DivServicos { display: flex; justify-content: flex-start; justify-items: normal; width: 100%; max-width: 100%; gap: 10px; overflow-x: auto; padding: 10px 8px 15px; margin-inline: 0; overscroll-behavior-inline: contain; }
+  .historico-main .DivServicos > button:last-child { grid-column: auto; justify-self: auto; width: auto; }
+  .historico-main .DivServicos > button { flex: 0 0 auto; min-width: 130px; min-height: 48px; padding: 10px 15px; font-size: 12px; }
+  .Sct-suasdivisoes { gap: 50px 14px; }
+  .card-divisao, .card-alto { padding-inline: 17px; }
+  .card-informacoes h3 { font-size: 19px; }
+  .card-informacoes strong { font-size: 18px; }
+  .tabela-historico { min-width: 750px; }
+}
+
+/* Smartphones grandes: painel e cartões passam a seguir o fluxo vertical */
+@media (max-width: 680px) {
+  .historico-main { padding: 92px 16px 50px; gap: 33px; }
+  .historico-topo { gap: 16px; }
+  /* O DIV AZUL também fica menor: largura limitada e altura natural. */
+  .container-graficos {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    justify-self: center;
+    width: min(100%, clamp(290px, 86vw, 420px));
+    min-height: 0;
+    height: auto;
+    row-gap: 12px;
+    padding: 20px 16px 42px;
+    border-radius: 23px;
+  }
+  .container-infograf { width: 100%; text-align: center; }
+  /* Gráfico compacto, centralizado e independente do texto do painel. */
+  .grafico-comparativo { width: min(100%, 225px); max-width: 225px; }
+  .grafico-area { height: 125px; }
+  .grafico-valor { font-size: 12px; }
+  .grafico-barra { width: min(65%, 68px); }
+  .grafico-legendas { font-size: 11px; }
+  .btn-upload { right: 12px; bottom: 9px; width: 30px; height: 30px; }
+  .btn-upload .icon-upload { font-size: 17px; }
+  /* Mesma largura e mesmo eixo central do painel azul, em smartphones. */
+  .container-status {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, clamp(290px, 86vw, 420px));
+    justify-self: center;
+    margin-inline: auto;
+    gap: 16px;
+  }
+  .container-totaldiv, .container-atrasados { width: 100%; }
+  .container-totaldiv, .container-atrasados { min-height: 112px; grid-template-columns: 82px minmax(0, 1fr); }
+  .icon-divide, .icon-alert { font-size: 43px; }
+  .Sct-suasdivisoes { grid-template-columns: minmax(0, 1fr); gap: 49px; padding-top: 20px; }
+  .card-divisao, .card-alto { min-height: 235px; padding: 94px 18px 54px; }
+  .card-informacoes h3 { font-size: clamp(19px, 4vw, 24px); }
+  .card-informacoes strong { font-size: clamp(18px, 3.7vw, 22px); }
+  .card-conteudo p { font-size: 14px; }
+  .resumo-financeiro { margin-bottom: 18px; padding-left: 0; text-align: center; }
+
+  /* Cada registro vira uma ficha legível; a página não precisa rolar lateralmente. */
+  .container-tabela-historico { overflow-x: hidden; background: transparent; border: none; }
+  .tabela-historico, .tabela-historico tbody { display: block; width: 100%; min-width: 0; }
+  .tabela-historico thead { display: none; }
+  .tabela-historico tbody tr {
+    display: block;
+    margin-bottom: 12px;
+    padding: 10px 16px;
+    border: 1px solid #d3d3d3;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .tabela-historico td,
+  .tabela-historico tbody tr:first-child td {
+    display: grid;
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    width: 100%;
+    height: auto;
+    min-height: 34px;
+    padding: 9px 0;
+    border-bottom: 1px solid #f0f0f0;
+    white-space: normal;
+    font-size: 13px;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .tabela-historico td:last-child { border-bottom: 0; }
+  .tabela-historico .historico-campo-label {
+    display: block;
+    min-width: 0;
+    color: #303858;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .tabela-historico .historico-campo-valor {
+    display: block;
+    min-width: 0;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .tabela-historico td[colspan] { display: block !important; text-align: center; padding: 18px 4px !important; border: 0; }
+  .container-seta-tabela { padding: 7px 0 16px; }
+}
+
+/* Smartphones compactos */
+@media (max-width: 420px) {
+  .historico-main { padding: 87px 12px 43px; gap: 30px; }
+  .container-graficos { width: min(100%, 335px); padding: 17px 13px 36px; row-gap: 10px; border-radius: 21px; }
+  .container-status { width: min(100%, 335px); }
+  .txt-infograf { font-size: clamp(18px, 5vw, 21px); }
+  .txt-verde { font-size: clamp(29px, 8vw, 34px); }
+  .txt-infograf3 { margin-top: 9px; font-size: 12px; line-height: 1.3; }
+  .grafico-comparativo { width: min(100%, 205px); max-width: 205px; }
+  .grafico-area { height: 108px; }
+  .grafico-legendas { margin-top: 6px; }
+  .grafico-valor { font-size: 11px; }
+  .grafico-legendas { font-size: 11px; }
+  .grafico-barra { width: min(62%, 58px); }
+  .container-totaldiv, .container-atrasados { grid-template-columns: 70px minmax(0, 1fr); padding: 13px; min-height: 100px; }
+  .icon-divide, .icon-alert { font-size: 35px; }
+  .p-totaldiv, .p-atrasados { font-size: 15px; }
+  .num-totaldiv, .num-atrasados { font-size: 29px; }
+  .h1-suasdivisoes, .resumo-financeiro { font-size: 23px; }
+  .historico-main .DivServicos > button { min-width: 120px; font-size: 12px; }
+  .card-divisao, .card-alto { min-height: 244px; padding: 86px 14px 53px; }
+  .card-icone { left: 14px; width: 74px; border-radius: 17px; }
+  .card-cadeado { left: 74px; }
+  .card-participantes { top: 21px; right: 10px; max-width: calc(100% - 105px); }
+  .historico-participante-avatar { width: 29px; height: 29px; margin-left: -7px; }
+  .card-informacoes h3 { font-size: 18px; }
+  .card-informacoes strong { font-size: 17px; }
+  .card-opcoes { right: 13px; bottom: 12px; width: 34px; height: 34px; }
+  .historico-grupo-dialog { padding: 20px; }
+  .historico-grupo-membro img { width: 36px; height: 36px; }
+}
+
+/* Tela muito estreita: preço abaixo do nome, nunca sobreposto a ele. */
+@media (max-width: 350px) {
+  .container-graficos { width: min(100%, 290px); padding: 16px 11px 34px; row-gap: 8px; }
+  .container-status { width: min(100%, 290px); }
+  .grafico-comparativo { width: min(100%, 185px); max-width: 185px; }
+  .grafico-area { height: 96px; }
+  .grafico-legendas { font-size: 10px; }
+  .card-informacoes { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .card-informacoes h3 { min-height: 0; }
+  .card-divisao, .card-alto { padding-bottom: 60px; }
+  .tabela-historico td, .tabela-historico tbody tr:first-child td { grid-template-columns: minmax(0, 48%) minmax(0, 1fr); gap: 7px; }
+  .tabela-historico tbody tr { padding-inline: 12px; }
+}
+
+/* Desktop/notebooks: aproxima o gráfico do texto e afasta suas legendas
+   do botão de exportação. A versão mobile continua centralizada. */
+@media (min-width: 801px) {
+  .container-graficos > .grafico-comparativo {
+    transform: translateX(clamp(-30px, -2.3vw, -18px));
+  }
+}
+
+/* Celulares: baixa suavemente o bloco completo das barras e legendas.
+   Não altera a posição do botão de exportar nem o gráfico no desktop. */
+@media (max-width: 680px) {
+  .container-graficos > .grafico-comparativo {
+    transform: translateY(8px);
+  }
+}
+
+
+/* =========================================================
+   TABLETS: retrato e paisagem (681px–1024px)
+   O layout de celulares (<=680px) e desktop (>1024px) permanece intacto.
+   ========================================================= */
+@media (min-width: 681px) and (max-width: 1024px) {
+  .historico-main {
+    padding: 102px clamp(20px, 3vw, 30px) 64px;
+    gap: 38px;
+  }
+
+  /* Painel principal: texto e gráfico lado a lado, sem comprimir os dois. */
+  .historico-topo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+
+  .container-graficos {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    column-gap: clamp(14px, 2.3vw, 24px);
+    min-height: 292px;
+    padding: 30px clamp(25px, 4vw, 43px) 44px;
+    border-radius: 29px;
+  }
+
+  .container-infograf,
+  .grafico-comparativo {
+    min-width: 0;
+  }
+
+  .txt-infograf { font-size: clamp(21px, 2.7vw, 27px); }
+  .txt-verde { font-size: clamp(31px, 4.1vw, 41px); }
+  .txt-infograf3 { font-size: clamp(13px, 1.55vw, 16px); }
+
+  .container-graficos > .grafico-comparativo { max-width: 330px; transform: none; }
+  .grafico-area { height: clamp(160px, 19vw, 195px); }
+  .grafico-valor { font-size: clamp(12px, 1.4vw, 15px); }
+  .grafico-legendas { font-size: clamp(10px, 1.2vw, 12px); }
+  .btn-upload { right: 15px; bottom: 14px; }
+
+  /* Os dois cartões ocupam uma única linha abaixo do gráfico. */
+  .container-status {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, auto);
+    gap: clamp(12px, 2vw, 20px);
+  }
+  .container-totaldiv,
+  .container-atrasados {
+    min-height: 116px;
+    grid-template-columns: clamp(74px, 9vw, 92px) minmax(0, 1fr);
+    padding: 13px clamp(12px, 2vw, 18px);
+  }
+  .p-totaldiv, .p-atrasados { font-size: clamp(14px, 1.7vw, 18px); }
+  .num-totaldiv, .num-atrasados { font-size: clamp(27px, 3vw, 33px); }
+
+  /* Quatro botões em cima e "Outros" centralizado, sem rolagem lateral. */
+  .historico-main .div-suasdivisoes > .h1-suasdivisoes {
+    margin-bottom: 25px;
+    padding-left: 12px;
+    font-size: clamp(25px, 3vw, 28px);
+    text-align: left;
+  }
+  .historico-main .div-suasdivisoes > .DivServicos {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: min(100%, 920px);
+    max-width: 920px;
+    gap: 9px;
+    justify-content: center;
+    justify-items: stretch;
+    margin-inline: auto;
+    padding: 9px 0 12px;
+    overflow: visible;
+  }
+  .historico-main .div-suasdivisoes > .DivServicos > button {
+    flex: initial;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    min-height: 56px;
+    margin: 0;
+    padding: 9px 8px;
+    gap: 6px;
+    font-size: clamp(12px, 1.45vw, 15px);
+    white-space: normal;
+  }
+  .Sct-suasdivisoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 43px 16px;
+    padding-top: 22px;
+  }
+  .card-divisao, .card-alto { padding-inline: 16px; }
+
+  /* Toda a tabela fica visível, sem esconder "Vencimento" nem "Status". */
+  .container-tabela-historico { overflow-x: auto; }
+  .tabela-historico { width: 100%; min-width: 0; }
+  .tabela-historico th {
+    height: 60px;
+    padding: 9px 6px;
+    font-size: clamp(11px, 1.4vw, 13px);
+  }
+  .tabela-historico td {
+    padding: 8px 6px;
+    font-size: clamp(11px, 1.35vw, 13px);
+  }
+  .resumo-financeiro { text-align: left; }
+}
+
+/* Tablets menores: mais espaço para nomes e valores dos cartões. */
+@media (min-width: 681px) and (max-width: 820px) {
+  .card-informacoes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .card-informacoes h3 { min-height: 0; }
+  .card-informacoes strong { justify-self: start; }
+}
+
+
+/* =========================================================
+   CELULARES (<= 680px): filtros em 2 colunas centralizadas.
+   A disposição segue a referência: 2 + 2 + 1 ("Outros" no centro).
+   Não modifica tablets ou computadores.
+   ========================================================= */
+@media (max-width: 680px) {
+  .historico-main .div-suasdivisoes > .h1-suasdivisoes {
+    width: 100%;
+    margin: 0 0 15px;
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .historico-main .div-suasdivisoes > .DivServicos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: center;
+    gap: 0.55rem;
+    width: min(100% - 1.5rem, 520px);
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 8px 0 12px;
+    overflow: visible;
+    overflow-y: visible;
+    scrollbar-width: none;
+  }
+
+  .historico-main .div-suasdivisoes > .DivServicos > button {
+    flex: initial;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    min-height: 56px;
+    padding: 8px 7px;
+    flex-direction: row;
+    gap: 6px;
+    font-size: clamp(11px, 3.2vw, 13px);
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .historico-main .div-suasdivisoes > .DivServicos > button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.3rem);
+  }
+
+  .historico-main .div-suasdivisoes > .DivServicos > button svg {
+    font-size: clamp(12px, 3.5vw, 16px);
+    flex-shrink: 0;
+  }
+
+}
+
+/* CELULAR: aproxima a área dos grupos do Resumo Financeiro.
+   Os cartões continuam no fluxo normal e a tabela desce conforme surgem linhas. */
+@media (max-width: 680px) {
+  /* Com grupos: reduz somente o excesso de espaço entre as seções. */
+  .historico-main > .Sct-suasdivisoes {
+    margin-top: -10px;
+    margin-bottom: -12px;
+  }
+
+  /* Sem grupos: remove o bloco vazio de 100px e compensa os dois gaps
+     do flex container (30px em celulares compactos). */
+  .historico-main > .Sct-suasdivisoes.sem-grupos {
+    min-height: 0;
+    padding: 0;
+    margin-top: -28px;
+    margin-bottom: -27px;
+  }
+
+  .historico-main > .Sct-suasdivisoes.sem-grupos > p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container-graficos::before { animation: none; opacity: .65; }
+  .btn-upload, .historico-main .DivServicos > button, .btn-seta-tabela, .historico-grupo-btn-detalhe, .grafico-barra { transition: none; }
+}
+
+/* Com as divisões no topo, reduz o espaço entre os cartões e o resumo. */
+.historico-main > .section-tabela-historico {
+  margin-top: calc(12px - clamp(30px, 3.6vw, 44px));
+}
+
+@media (min-width: 681px) and (max-width: 1024px) {
+  .historico-main > .section-tabela-historico { margin-top: -26px; }
+}
+
+@media (max-width: 680px) {
+  .historico-main > .section-tabela-historico { margin-top: -8px; }
+}

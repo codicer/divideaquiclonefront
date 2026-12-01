@@ -1,0 +1,113 @@
+.sctSobre {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 4em max(1.5rem, calc((100% - 75rem) / 2));
+  background-color: var(--branco);
+  color: #000;
+  font-family: var(--fonte-titulo, sans-serif);
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  box-sizing: border-box;
+}
+
+.sctSobre .SobreConteudo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "imagem texto";
+  align-items: center;
+  gap: 1em;
+  width: 100%;
+}
+
+.sctSobre .DivTexto {
+  --largura-conteudo:90%;          
+  grid-area: texto;
+  min-width: 0;
+  width: 100%;
+  max-width: 30em;                 
+  display: flex;
+  flex-direction: column;
+  align-items: center;         
+  gap: 1.5em;
+}
+
+.sctSobre .H1Titulo-Sobre {
+  width: 100%;
+  max-width: 18ch;                 
+  margin: 0;
+  color: var(--preto);
+  font-size: clamp(2rem, 1.20rem + 2vw, 3.5rem); 
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;               
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.sctSobre .BDestaque-Azul {
+  background: var(--azul-claro);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+}
+
+.sctSobre .PTexto {
+  width: var(--largura-conteudo);
+  margin: 0;
+  font-size: 1.4em;              
+  font-weight: 600;
+  line-height: 1.65;
+  text-align: justify;
+  overflow-wrap: anywhere;
+}
+
+.sctSobre .DivBeneficios {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;                         
+  width: var(--largura-conteudo);
+  padding: 1em 1.3em;              
+  font-size: 1em;                   
+  background: var(--verde-claro);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.sctSobre .DivBeneficios p {
+  margin: 0;
+  font-family: var(--fonte-texto, sans-serif);
+  font-size: 1.3em;                
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.sctSobre .SobreImagem {
+  grid-area: imagem;
+  min-width: 0;
+  width: 100%;
+  max-width: 28rem;                
+  justify-self: center;
+}
+
+.sctSobre .ImgCelular {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.BolinhaSuperior {
+  inset-block-start: clamp(2rem, 6vw, 6rem);
+  inset-inline-start: -8%;
+}
+
+.BolinhaInferior {
+  inset-block-end: clamp(2rem, 6vw, 6rem);
+  inset-inline-end: -8%;
+}

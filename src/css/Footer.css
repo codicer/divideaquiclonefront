@@ -1,0 +1,145 @@
+footer {
+  position: relative;
+  z-index: -1;
+  margin-top: -4rem;
+  font-family: var(--fonte-texto);
+  background: url("../assets/Imgs/texturaFooter.png"),
+    linear-gradient(
+      to bottom,
+      var(--azul-escuro) 70%,
+      #000143 30%
+    );
+  background-size: cover;
+  background-position: center;
+  color: var(--branco);
+}
+
+/* =====================================
+   PRIMEIRA SEÇÃO
+===================================== */
+
+#sctFooter1 {
+  padding: clamp(0.8rem, 2vw, 2rem) clamp(1.5rem, 6vw, 6rem) 0;
+  max-height: 24.3125rem;
+  box-sizing: border-box;
+}
+
+#divFooter1 {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 2.5vw, 4rem);
+}
+
+/* =====================================
+   LOGO E DESCRIÇÃO
+===================================== */
+
+#art1 {
+  flex: 1;
+  margin: 0;
+}
+
+#art1 img {
+  width: 20rem;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+#art1 p {
+  font-size: 1.2rem;
+  padding-left: 1.7rem;
+  margin-bottom: 0;
+  line-height: 1.6rem;
+  letter-spacing: 0.08rem;
+}
+
+/* =====================================
+   COLUNAS
+===================================== */
+
+#art2 {
+  min-width: 11.25rem; /* 180px */
+  margin: 0;
+}
+
+#art3 {
+  min-width: 11.25rem; /* 180px */
+  margin: 0;
+}
+
+.artLinks h1 {
+  font-size: 1.4rem;
+  color: #ffffff6c;
+  font-weight: 300;
+  margin-top: 0;
+  margin-bottom: 0.2rem;
+}
+
+.linkFooter {
+  color: var(--branco);
+  font-size: 1.3rem;
+  margin-bottom: 0.2rem;
+  display: block;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.linkFooter:hover {
+  color: var(--verde-claro);
+  font-weight: bold;
+}
+
+/* =====================================
+   REDES SOCIAIS
+===================================== */
+
+#artIcon {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.iconFooter {
+  color: var(--branco);
+  font-size: 2rem;
+  transition: 0.3s;
+}
+
+.iconFooter:hover {
+  color: var(--verde-claro);
+}
+
+/* =====================================
+   SEGUNDA SEÇÃO
+===================================== */
+
+#sctFooter2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: clamp(0.4rem, 0.8vw, 0.75rem) clamp(1rem, 4vw, 2rem) clamp(0.5rem, 1.2vw, 1rem);
+  max-height: 11.25rem; /* 180px */
+  box-sizing: border-box;
+}
+
+#sctFooter2 hr {
+  border: none;
+  height: 1px;
+  width: 90%;
+  background-color: rgb(255, 255, 255);
+  margin-top: 0;
+  margin-bottom: 0.7rem;
+}
+
+#sctFooter2 h1 {
+  font-size: 1.3rem;
+  font-weight: 300;
+  letter-spacing: 0.05rem;
+  text-align: center;
+  margin: 0;
+}
+
