@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+﻿import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import "../css/DetalheDivisão.css";
+import "../css/DetalheDivisÃ£o.css";
 import "../css/Global.css";
 import { LoadingScreen } from "../components/LoadingScreen";
 import BtnClose from "../components/btnClose";
@@ -27,7 +27,7 @@ import {
 import QRCode from "react-qr-code";
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "https://divideaquiclone-nuvv88e2e-t-este2.vercel.app"
+  ((import.meta.env.VITE_API_URL || "https://divideaquiclone-nuvv88e2e-t-este2.vercel.app").replace(/\/+$/, ""))
 ).replace(/\/$/, "");
 
 type Usuario = {
@@ -288,10 +288,10 @@ function RateioDespesaEditor({
       </div>
       <p className={`rateio-validacao ${rateios ? "valido" : "invalido"}`} aria-live="polite">
         {modo === "valor"
-          ? `Distribuído: ${formatarBRL((somaValores ?? 0) / 100)} de ${formatarBRL(total)}${rateios ? "" : " — ajuste os valores para fechar a soma."}`
+          ? `DistribuÃ­do: ${formatarBRL((somaValores ?? 0) / 100)} de ${formatarBRL(total)}${rateios ? "" : " â€” ajuste os valores para fechar a soma."}`
           : modo === "percentual"
-            ? `Percentuais: ${(somaPercentual ?? 0).toFixed(2)}% de 100%${rateios ? "" : " — ajuste os percentuais para fechar 100%."}`
-            : `Total distribuído: ${formatarBRL(total)}.`}
+            ? `Percentuais: ${(somaPercentual ?? 0).toFixed(2)}% de 100%${rateios ? "" : " â€” ajuste os percentuais para fechar 100%."}`
+            : `Total distribuÃ­do: ${formatarBRL(total)}.`}
       </p>
     </div>
   );
@@ -301,8 +301,8 @@ const lerImagemComoDataUrl = (arquivo: File) => new Promise<string>((resolve, re
   const leitor = new FileReader();
   leitor.onload = () => typeof leitor.result === "string"
     ? resolve(leitor.result)
-    : reject(new Error("Não foi possível ler a imagem."));
-  leitor.onerror = () => reject(new Error("Não foi possível ler a imagem."));
+    : reject(new Error("NÃ£o foi possÃ­vel ler a imagem."));
+  leitor.onerror = () => reject(new Error("NÃ£o foi possÃ­vel ler a imagem."));
   leitor.readAsDataURL(arquivo);
 });
 
@@ -321,7 +321,7 @@ const obterIcone = (nomeCategoria?: string | null, icone?: string | null) => {
   return <FaEllipsisH />;
 };
 
-export function DetalheDivisão() {
+export function DetalheDivisÃ£o() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -367,7 +367,7 @@ export function DetalheDivisão() {
         });
 
         if (!resposta.ok) {
-          throw new Error(`Erro ${resposta.status} ao buscar a divisão.`);
+          throw new Error(`Erro ${resposta.status} ao buscar a divisÃ£o.`);
         }
 
         const dados: Grupo = await resposta.json();
@@ -396,7 +396,7 @@ export function DetalheDivisão() {
         });
 
         if (!resposta.ok) {
-          throw new Error(`Erro ${resposta.status} ao buscar a divisão.`);
+          throw new Error(`Erro ${resposta.status} ao buscar a divisÃ£o.`);
         }
 
         const dados: Grupo = await resposta.json();
@@ -480,14 +480,14 @@ export function DetalheDivisão() {
       const data = await resposta.json().catch(() => ({}));
 
       if (!resposta.ok) {
-        throw new Error(data.erro || "Erro ao responder a solicitação.");
+        throw new Error(data.erro || "Erro ao responder a solicitaÃ§Ã£o.");
       }
 
       Swal.fire({
         title:
           acao === "aprovar"
             ? "Participante adicionado!"
-            : "Solicitação recusada",
+            : "SolicitaÃ§Ã£o recusada",
         text: data.mensagem || "",
         icon: acao === "aprovar" ? "success" : "info",
         confirmButtonText: "OK",
@@ -505,7 +505,7 @@ export function DetalheDivisão() {
         text:
           error instanceof Error
             ? error.message
-            : "Não foi possível responder a solicitação.",
+            : "NÃ£o foi possÃ­vel responder a solicitaÃ§Ã£o.",
         icon: "error",
         confirmButtonText: "Entendi",
         customClass: {
@@ -541,7 +541,7 @@ export function DetalheDivisão() {
       return;
     }
     if (arquivo.size > 3 * 1024 * 1024) {
-      setErroDespesa("A imagem deve ter no máximo 3 MB.");
+      setErroDespesa("A imagem deve ter no mÃ¡ximo 3 MB.");
       return;
     }
     try {
@@ -550,7 +550,7 @@ export function DetalheDivisão() {
     } catch (error) {
       setComprovanteDespesa(null);
       setPreviewComprovante("");
-      setErroDespesa(error instanceof Error ? error.message : "Não foi possível ler a imagem.");
+      setErroDespesa(error instanceof Error ? error.message : "NÃ£o foi possÃ­vel ler a imagem.");
     }
   };
 
@@ -599,7 +599,7 @@ export function DetalheDivisão() {
         pagamentos?: PagamentoGrupo[];
       } = await resposta.json().catch(() => ({}));
       if (!resposta.ok || !dados.despesa) {
-        throw new Error(dados.erro || "Não foi possível adicionar a despesa.");
+        throw new Error(dados.erro || "NÃ£o foi possÃ­vel adicionar a despesa.");
       }
 
       setGrupo((atual) => atual
@@ -622,7 +622,7 @@ export function DetalheDivisão() {
       setMostrarFormularioDespesa(false);
       void buscarGrupo(true);
     } catch (error) {
-      setErroDespesa(error instanceof Error ? error.message : "Não foi possível adicionar a despesa.");
+      setErroDespesa(error instanceof Error ? error.message : "NÃ£o foi possÃ­vel adicionar a despesa.");
     } finally {
       setEnviandoDespesa(false);
     }
@@ -654,7 +654,7 @@ export function DetalheDivisão() {
     event.preventDefault();
     setErroDespesa("");
     if (!user?.token || !grupo) {
-      setErroDespesa("Entre na sua conta para editar a divisão da despesa.");
+      setErroDespesa("Entre na sua conta para editar a divisÃ£o da despesa.");
       return;
     }
 
@@ -675,7 +675,7 @@ export function DetalheDivisão() {
       });
       const dados: { erro?: string; rateios?: RateioDespesa[] } = await resposta.json().catch(() => ({}));
       if (!resposta.ok || !dados.rateios) {
-        throw new Error(dados.erro || "Não foi possível atualizar a divisão da despesa.");
+        throw new Error(dados.erro || "NÃ£o foi possÃ­vel atualizar a divisÃ£o da despesa.");
       }
       setGrupo((atual) => atual ? {
         ...atual,
@@ -686,7 +686,7 @@ export function DetalheDivisão() {
       setDespesaEditando(null);
       void buscarGrupo(true);
     } catch (error) {
-      setErroDespesa(error instanceof Error ? error.message : "Não foi possível atualizar a divisão.");
+      setErroDespesa(error instanceof Error ? error.message : "NÃ£o foi possÃ­vel atualizar a divisÃ£o.");
     } finally {
       setSalvandoRateio(false);
     }
@@ -708,7 +708,7 @@ export function DetalheDivisão() {
       showLoaderOnConfirm: true,
       inputValidator: (valor) => {
         const v = valor?.trim() ?? "";
-        if (!v) return "Você precisa descrever o problema.";
+        if (!v) return "VocÃª precisa descrever o problema.";
         if (v.length < 10)
           return "Descreva o problema com pelo menos 10 caracteres.";
         return null;
@@ -725,7 +725,7 @@ export function DetalheDivisão() {
       Swal.fire({
         icon: "success",
         title: "Problema relatado!",
-        text: "Recebemos o seu relato e ele será analisado pela nossa equipe.",
+        text: "Recebemos o seu relato e ele serÃ¡ analisado pela nossa equipe.",
         timer: 1800,
         showConfirmButton: false,
       });
@@ -739,14 +739,14 @@ export function DetalheDivisão() {
   if (erro || !grupo) {
     return (
       <div className="detalheDivisao-bg">
-        <p role="alert">{erro || "Divisão não encontrada."}</p>
+        <p role="alert">{erro || "DivisÃ£o nÃ£o encontrada."}</p>
       </div>
     );
   }
 
   const participantes = (grupo.participacoes ?? []).map((p) => ({
     id: p.usuario?.usu_id ?? p.usu_id,
-    nome: p.usuario?.usu_nome || `Usuário ${p.usu_id}`,
+    nome: p.usuario?.usu_nome || `UsuÃ¡rio ${p.usu_id}`,
     foto: p.usuario?.usu_foto,
   }));
   const participaDoGrupo = souLider || participantes.some(
@@ -778,12 +778,12 @@ export function DetalheDivisão() {
 
   const nomeGrupo =
     grupo.gru_nome?.trim() ||
-    `${grupo.categoria?.cat_nome || "Divisão"} ${grupo.gru_id}`;
+    `${grupo.categoria?.cat_nome || "DivisÃ£o"} ${grupo.gru_id}`;
 
   const idLider = grupo.criador?.usu_id ?? grupo.gru_criador_id;
 
   const nomeLider =
-    grupo.criador?.usu_nome || grupo.gru_criador_nome || "Criador da divisão";
+    grupo.criador?.usu_nome || grupo.gru_criador_nome || "Criador da divisÃ£o";
 
   const pagamentoAtual = grupo.pagamentos?.find(
     (pagamento) => String(pagamento.usu_id) === String(user?.dbId ?? user?.id ?? ""),
@@ -794,13 +794,13 @@ export function DetalheDivisão() {
     .toLowerCase()
     .includes("stream");
 
-  const SITE_URL = "https://divide-aqui-secret.vercel.app";
+  const SITE_URL = "https://divide-aqui.vercel.app";
   const linkPagamento = `${window.location.origin}/pagamento/${grupo.gru_id}`;
   const linkConvite = `${SITE_URL}/convite/${grupo.gru_id}`;
 
   const textoComoFunciona = ehStreaming
-    ? "O líder assina o plano e paga o valor integral primeiro, anexando o comprovante. Depois, o valor é dividido igualmente entre os participantes, que pagam sua parte pelo link da plataforma."
-    : "Pagou uma despesa? Cadastre o gasto. Quem criou a despesa paga o valor integral primeiro e anexa o comprovante. Depois, o sistema divide o valor entre os participantes, que pagarão sua parte diretamente a quem arcou com o custo.";
+    ? "O lÃ­der assina o plano e paga o valor integral primeiro, anexando o comprovante. Depois, o valor Ã© dividido igualmente entre os participantes, que pagam sua parte pelo link da plataforma."
+    : "Pagou uma despesa? Cadastre o gasto. Quem criou a despesa paga o valor integral primeiro e anexa o comprovante. Depois, o sistema divide o valor entre os participantes, que pagarÃ£o sua parte diretamente a quem arcou com o custo.";
 
   return (
     <>
@@ -821,7 +821,7 @@ export function DetalheDivisão() {
               <div className="tituloBloco">
                 <h1 className="titulo">{nomeGrupo}</h1>
                 <p className="subtitulo">
-                  Divisão criada por{" "}
+                  DivisÃ£o criada por{" "}
                   {idLider != null ? (
                     <Link
                       to={`/perfilparticipante/${idLider}`}
@@ -836,9 +836,9 @@ export function DetalheDivisão() {
               </div>
 
               <div className="infoValor">
-                <div className="rotuloValorTotal">Valor total da divisão</div>
+                <div className="rotuloValorTotal">Valor total da divisÃ£o</div>
                 <div className="valor">{formatarBRL(valorTotal)}</div>
-                <div className="vencimento">Vencimento não informado</div>
+                <div className="vencimento">Vencimento nÃ£o informado</div>
               </div>
             </div>
 
@@ -865,7 +865,7 @@ export function DetalheDivisão() {
                   <div>
                     <span>Pagamento registrado</span>
                     <h3>Tudo certo por aqui!</h3>
-                    <p>Sua parte de {formatarBRL(Number(pagamentoAtual?.men_valor_pago ?? 0))} consta como paga nesta divisão.</p>
+                    <p>Sua parte de {formatarBRL(Number(pagamentoAtual?.men_valor_pago ?? 0))} consta como paga nesta divisÃ£o.</p>
                   </div>
                 </div>
               ) : (
@@ -874,10 +874,10 @@ export function DetalheDivisão() {
                 <div className="pagamento-heard">
                   <div className="pagamento-titulo-box">
                     <h3 className="pagamento-titulo">Link do pagamento</h3>
-                    <span className="pagamento-status">Disponível</span>
+                    <span className="pagamento-status">DisponÃ­vel</span>
                   </div>
                   <p className="pagamento-subtitulo">
-                    Acesse o checkout para pagar sua parte da divisão.
+                    Acesse o checkout para pagar sua parte da divisÃ£o.
                   </p>
                 </div>
                 <div className="pg-input-copiar">
@@ -923,7 +923,7 @@ export function DetalheDivisão() {
                     <h3 className="lkc-titulo">Compartilhar grupo</h3>
                   </div>
                   <p className="lkc-subtitulo">
-                    Convide pessoas para participar da divisão através do link.
+                    Convide pessoas para participar da divisÃ£o atravÃ©s do link.
                   </p>
                 </div>
                 <div className="lkc-input-copiar">
@@ -947,13 +947,13 @@ export function DetalheDivisão() {
                 {grupo.gru_visibilidade === false && (
                   <div className="lkc-senha">
                     <p className="lkc-senha-titulo">
-                      <FaLock aria-hidden="true" /> Grupo privado — senha de convite
+                      <FaLock aria-hidden="true" /> Grupo privado â€” senha de convite
                     </p>
                     <div className="lkc-senha-linha">
                       <code className="lkc-senha-codigo">
                         {mostrarSenha
                           ? gerarSenhaGrupo(grupo.gru_id)
-                          : "••••-••••"}
+                          : "â€¢â€¢â€¢â€¢-â€¢â€¢â€¢â€¢"}
                       </code>
                       <div className="lkc-senha-acoes">
                         <button
@@ -993,7 +993,7 @@ export function DetalheDivisão() {
               <div className="lkc-right">
                 <p className="lkc-text-rigth">
                   Percebeu alguma irregularidade? Relate o problema para a
-                  análise.
+                  anÃ¡lise.
                 </p>
                 <button
                   type="button"
@@ -1040,7 +1040,7 @@ export function DetalheDivisão() {
                       <strong>{p.nome}</strong>
                       <small>
                         {String(p.id) === String(grupo.criador?.usu_id ?? "")
-                          ? "Líder"
+                          ? "LÃ­der"
                           : "Participante"}
                       </small>
                     </div>
@@ -1062,7 +1062,7 @@ export function DetalheDivisão() {
               <section className="despesas-grupo" aria-labelledby="despesas-grupo-titulo">
                 <div className="despesas-grupo-cabecalho">
                   <div>
-                    <h2 id="despesas-grupo-titulo">Despesas da divisão</h2>
+                    <h2 id="despesas-grupo-titulo">Despesas da divisÃ£o</h2>
                     <p>Consulte valores e comprovantes ou registre uma nova despesa.</p>
                   </div>
                   <button
@@ -1094,7 +1094,7 @@ export function DetalheDivisão() {
                         value={nomeDespesa}
                         onChange={(event) => setNomeDespesa(event.target.value)}
                         maxLength={100}
-                        placeholder="Ex.: Pedágio, hospedagem, gás..."
+                        placeholder="Ex.: PedÃ¡gio, hospedagem, gÃ¡s..."
                         required
                       />
                     </label>
@@ -1139,12 +1139,12 @@ export function DetalheDivisão() {
                       />
                       {comprovanteDespesa && previewComprovante ? (
                         <div className="despesa-arquivo-selecionado">
-                          <img src={previewComprovante} alt="Prévia do comprovante anexado" />
+                          <img src={previewComprovante} alt="PrÃ©via do comprovante anexado" />
                           <span title={comprovanteDespesa.name}>{comprovanteDespesa.name}</span>
                           <button type="button" onClick={() => void selecionarComprovanteDespesa(null)}>Remover</button>
                         </div>
                       ) : (
-                        <small className="despesa-ajuda-comprovante">Sem o comprovante, a validação da conta é feita pelos usuários.</small>
+                        <small className="despesa-ajuda-comprovante">Sem o comprovante, a validaÃ§Ã£o da conta Ã© feita pelos usuÃ¡rios.</small>
                       )}
                     </div>
                     {erroDespesa && <p className="despesa-erro" role="alert">{erroDespesa}</p>}
@@ -1190,7 +1190,7 @@ export function DetalheDivisão() {
                             )}
                             {rateioPersonalizado && rateiosExibidos.length > 0 && (
                               <div className="despesa-rateio-resumo">
-                                <strong>Divisão:</strong>
+                                <strong>DivisÃ£o:</strong>
                                 {rateiosExibidos.map((rateio) => (
                                   <span key={`${despesa.ite_id}-${rateio.id}`}>
                                     {rateio.nome}: {formatarBRL(rateio.valor)} ({(rateio.valor * 100 / Number(despesa.ite_valor)).toFixed(2)}%)
@@ -1206,13 +1206,13 @@ export function DetalheDivisão() {
                                   ? setDespesaEditando(null)
                                   : iniciarEdicaoRateio(despesa)}
                               >
-                                {despesaEditando === despesa.ite_id ? "Fechar divisão" : "Ajustar divisão"}
+                                {despesaEditando === despesa.ite_id ? "Fechar divisÃ£o" : "Ajustar divisÃ£o"}
                               </button>
                             )}
                           </article>
                           {despesaEditando === despesa.ite_id && (
                             <form className="despesa-rateio-form" onSubmit={(event) => void salvarEdicaoRateio(event, despesa)}>
-                              <h3>Divisão de {despesa.ite_nome}</h3>
+                              <h3>DivisÃ£o de {despesa.ite_nome}</h3>
                               <RateioDespesaEditor
                                 membros={membrosRateio}
                                 total={Number(despesa.ite_valor)}
@@ -1224,7 +1224,7 @@ export function DetalheDivisão() {
                               />
                               {erroDespesa && <p className="despesa-erro" role="alert">{erroDespesa}</p>}
                               <button type="submit" className="despesa-salvar-botao" disabled={salvandoRateio}>
-                                {salvandoRateio ? "Salvando divisão..." : "Salvar divisão"}
+                                {salvandoRateio ? "Salvando divisÃ£o..." : "Salvar divisÃ£o"}
                               </button>
                             </form>
                           )}
@@ -1251,7 +1251,7 @@ export function DetalheDivisão() {
                 <div className="Participantes Part-solicitacoes">
                   <div className="Part-cabecalho">
                     <h3>
-                      Solicitações de participação ({solicitacoesVisiveis.length})
+                      SolicitaÃ§Ãµes de participaÃ§Ã£o ({solicitacoesVisiveis.length})
                     </h3>
                   </div>
 
@@ -1274,7 +1274,7 @@ export function DetalheDivisão() {
                         </div>
                         <div className="Part-user-info">
                           <strong>{s.usuario.usu_nome}</strong>
-                          <small>Quer participar da divisão</small>
+                          <small>Quer participar da divisÃ£o</small>
                         </div>
                       </div>
 
