@@ -38,7 +38,24 @@ Agradeço pela presença de todos e espero que gostem do nosso projeto. Estou à
 
 E lembrem-se: aqui a gente divide as despesas, mas multiplica as possibilidades! 💙💚`;
 
+const RESPOSTAS_PRONTAS: Record<string, string> = {
+  "onde eu crio uma divisao":
+    "Para criar uma divisão, clique em “Criar Divisão” no topo da tela. Escolha o tipo de divisão, preencha as informações do grupo e avance pelas etapas até concluir.",
+  "quantas divisoes tenho ativas agora":
+    "Não consigo consultar a quantidade atual sem acessar seus dados. Para conferir suas divisões, abra “Histórico” e veja a seção “Suas Divisões”.",
+  "como funciona o divideaqui":
+    "O DivideAqui ajuda você a criar ou encontrar grupos para dividir despesas, como assinaturas de streaming, viagens e custos domésticos. No grupo, os participantes compartilham os custos, registram despesas e acompanham os valores e o histórico. Para começar, crie uma divisão ou procure uma em “Divisões”.",
+};
+
 const API_URL = import.meta.env.VITE_API_URL || "https://divideaquiclone-nuvv88e2e-t-este2.vercel.app";
+
+const normalizarPergunta = (texto: string) =>
+  texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[?!.,]/g, "")
+    .trim();
 
 export function DivideAI() {
   const [isOpen, setIsOpen] = useState(false);
@@ -90,9 +107,14 @@ export function DivideAI() {
   const enviarMensagem = async (texto: string) => {
     if (!texto.trim() || isLoading) return;
 
-    const respostaBancaAvaliadora = texto.toLowerCase().includes("banca avaliadora");
+    const perguntaNormalizada = normalizarPergunta(texto);
+    const respostaPronta = perguntaNormalizada.includes("banca avaliadora")
+      ? RESPOSTA_BANCA_AVALIADORA
+      : Object.entries(RESPOSTAS_PRONTAS).find(([pergunta]) =>
+          perguntaNormalizada.includes(pergunta),
+        )?.[1];
     const token = localStorage.getItem("token");
-    if (!respostaBancaAvaliadora && !token) {
+    if (!respostaPronta && !token) {
       setError("Faça login para usar o Divide A.i");
       return;
     }
@@ -104,9 +126,9 @@ export function DivideAI() {
     setInputValue("");
 
     try {
-      if (respostaBancaAvaliadora) {
+      if (respostaPronta) {
         await new Promise((resolve) => setTimeout(resolve, 900));
-        salvarMensagem("model", RESPOSTA_BANCA_AVALIADORA);
+        salvarMensagem("model", respostaPronta);
         return;
       }
 
