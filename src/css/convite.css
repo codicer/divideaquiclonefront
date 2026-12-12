@@ -367,3 +367,82 @@
 .convite-card-erro .convite-botao {
   width: 100%;
 }
+
+/* ---------------------------------------------------------
+   MODAL DE CONVITE (exibido sobre a página de divisões)
+--------------------------------------------------------- */
+.dialog-content.convite-dialog {
+  position: relative;
+  width: min(720px, 92vw);
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  padding-top: clamp(3rem, 6vw, 3.6rem);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(14px, 2.5vw, 20px);
+  font-family: var(--fonte-texto, "Segoe UI", sans-serif);
+}
+
+.convite-dialog__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--preto, #0c0c0c);
+  font-size: 22px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.convite-dialog__close:hover {
+  background: rgba(3, 4, 94, 0.07);
+  transform: rotate(90deg);
+}
+
+.convite-dialog__close:focus-visible {
+  outline: 2px solid var(--azul-claro, #053cc8);
+  outline-offset: 2px;
+}
+
+.convite-dialog__aviso {
+  margin: 0;
+  padding: clamp(24px, 6vw, 48px) 0;
+  text-align: center;
+  font-size: clamp(14px, 3vw, 16px);
+  color: #4a4a4a;
+}
+
+.convite-dialog__erro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.convite-dialog__erro h2 {
+  font-family: var(--fonte-titulo, inherit);
+  font-size: clamp(20px, 5vw, 26px);
+  font-weight: 800;
+  color: #0a0a2c;
+}
+
+.convite-dialog__erro p {
+  font-size: clamp(13px, 2.6vw, 15px);
+  color: #4a4a4a;
+  line-height: 1.5;
+}
+
+.convite-dialog__erro .convite-botao {
+  width: 100%;
+}

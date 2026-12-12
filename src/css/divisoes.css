@@ -1308,12 +1308,62 @@ body {
     padding: 0 8px;
   }
 
-  .vagas-card {
+  /* Uma divisão por vez, com setas abaixo do cartão para não cobri-lo. */
+  .vagas-row__stage {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 0 0;
+  }
+
+  .vagas-row__track {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
     min-width: 0;
+    gap: 0;
+    padding: 26px 2px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .vagas-card {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    min-height: 220px;
+    padding: 18px 18px 58px;
+    scroll-snap-align: center;
   }
 
   .vagas-row__arrow {
-    width: 34px;
-    height: 34px;
+    position: static;
+    grid-row: 2;
+    width: 38px;
+    height: 38px;
+    justify-self: center;
+    transform: none;
+  }
+
+  .vagas-row__arrow:hover,
+  .vagas-row__arrow:active,
+  .vagas-row__arrow.is-visible,
+  .vagas-row__arrow.is-hidden {
+    transform: none;
+  }
+
+  .vagas-row__arrow--left {
+    grid-column: 2;
+    left: auto;
+  }
+
+  .vagas-row__arrow--right {
+    grid-column: 3;
+    right: auto;
+  }
+
+  .vagas-row__title {
+    margin-bottom: 0;
   }
 }
