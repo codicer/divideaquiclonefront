@@ -79,7 +79,9 @@ export function Cadastro() {
     wireframe: false,
   } as any;
 
-  const regexNome = /^[\\p{L}\\s]+$/u;
+  const regexNome = /^[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u;
+  const normalizarNome = (valor: string) =>
+    valor.normalize("NFC").replace(/\p{Cf}/gu, "").trim().replace(/\s+/gu, " ");
   const regexTelefone = /^\(\d{2}\)\s\d{5}-\d{4}$/;
   const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const regexSenha = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_])[A-Za-z\d@$!%*?&_]{8,}$/;
@@ -117,7 +119,9 @@ export function Cadastro() {
     e.preventDefault();
     setErro(null);
 
-    if (!nome || !dataNascimento || !cpf || !telefone || !email || !senha) {
+    const nomeNormalizado = normalizarNome(nome);
+
+    if (!nomeNormalizado || !dataNascimento || !cpf || !telefone || !email || !senha) {
       Swal.fire({
         icon: "warning",
         title: "Atenção!",
@@ -128,7 +132,7 @@ export function Cadastro() {
       return;
     }
 
-    if (!regexNome.test(nome)) {
+    if (!regexNome.test(nomeNormalizado)) {
       Swal.fire({
         icon: "error",
         title: "Nome inválido",
@@ -192,7 +196,7 @@ export function Cadastro() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: nome,
+          name: nomeNormalizado,
           email,
           cpf,
           password: senha,
